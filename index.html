@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KARA 20th 聴きたい曲TOP10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* レイアウト：パールピーチの地に、白いパールの面（TOP10）が浮く2カラム。数字と英字はボドニのイタリックで雑誌風に。スマホは1カラム＋下部固定バー */
+:root{
+  --wine:#F8D6C8;         /* 文字・塗りのボタン（パールピーチ） */
+  --pearl-hi:#1C0B15;     /* パールピーチの塗りの上の文字 */
+  --pearl:#F6C9B8;        /* ペンライトの色 */
+  --wine-soft:#C7A3A6;    /* 補足の文字 */
+  --line:rgba(248,214,200,.16);
+  --glass:rgba(14,14,17,.66);
+  --glass-strong:rgba(28,27,31,.82);
+  --gold:#E6BC74;         /* 1位・タイトル曲 */
+  --err:#FF8E8E; --ok:#86D9A8;
+  --f-serif:"Bodoni Moda","Didot","Times New Roman",serif;
+  --f-body:"Zen Kaku Gothic New","Noto Sans KR","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#08080A;color:var(--wine);font-family:var(--f-body);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(180deg,#060607 0%,#09090B 40%,#0D0C0F 75%,#111014 100%);}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+[hidden]{display:none!important}
+::selection{background:var(--wine);color:var(--pearl-hi)}
+
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* ヘッダー */
+header{padding-block:40px 6px;position:relative}
+.lang{position:absolute;top:12px;right:0;display:inline-flex;padding:3px;border-radius:999px;background:rgba(10,10,12,.6);border:1px solid rgba(255,220,205,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:3}
+.lang button{border:0;background:none;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;color:var(--wine-soft)}
+.lang button[aria-pressed="true"]{background:var(--wine);color:var(--pearl-hi)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.32em;font-weight:500}
+.eyebrow::after{content:"";flex:1;max-width:120px;height:1px;background:var(--wine);opacity:.4}
+.hero{display:flex;align-items:flex-end;gap:4px 18px;flex-wrap:wrap;margin:14px 0 10px}
+.big20{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(84px,20vw,148px);line-height:.82;letter-spacing:-.04em;
+  background:linear-gradient(115deg,#FFE6DB 5%,var(--pearl) 40%,var(--gold) 75%,#FFE6DB 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-txt{padding-bottom:6px;min-width:0}
+.hero-txt .en{font-family:var(--f-serif);font-style:italic;font-size:clamp(20px,4.6vw,30px);line-height:1.1;display:block}
+
+.lead.wish{white-space:pre-line;color:var(--wine);font-weight:700;margin-bottom:6px}
+h1{font-size:clamp(19px,4.4vw,25px);font-weight:700;margin:6px 0 0;letter-spacing:.04em;text-wrap:balance;word-break:auto-phrase}
+.lead{color:var(--wine-soft);margin:6px 0 0;max-width:58ch;font-size:14px}
+
+.cats{display:flex;gap:10px;margin-top:22px;max-width:560px}
+.cats button{flex:1 1 0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 16px;border-radius:16px;border:1px solid rgba(248,214,200,.28);background:var(--glass);color:var(--wine-soft);font-weight:700;font-size:15px;letter-spacing:.04em;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .15s,border-color .15s}
+.cats button[aria-pressed="true"]{background:linear-gradient(135deg,rgba(248,214,200,.95),rgba(230,188,170,.9));color:var(--pearl-hi);border-color:var(--wine)}
+.cats .ck{font-size:11px;font-weight:700;letter-spacing:.06em;opacity:.85}
+.tabs{display:inline-flex;gap:4px;margin-top:24px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tab{border:0;background:none;padding:8px 22px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.06em;color:var(--wine-soft);white-space:nowrap;flex:none}
+.tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+@media (max-width:460px){.tab{padding:8px 13px;font-size:13px;letter-spacing:.02em}}
+.tab[aria-selected="true"]{background:var(--wine);color:var(--pearl-hi)}
+
+main{padding-block:20px 120px}
+
+/* 投票：2カラム */
+.vote{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:32px;align-items:start}
+@media (max-width:860px){.vote{grid-template-columns:minmax(0,1fr)}}
+
+/* 曲リスト */
+.tools{display:flex;flex-direction:column;gap:10px;position:sticky;top:0;z-index:2;padding-block:10px;
+  background:rgba(10,10,12,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 0 18px 18px}
+#song-list{background:rgba(13,13,16,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:2px 18px 14px;margin-top:6px}
+.rank-list{background:rgba(13,13,16,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:4px 18px}
+.ri:last-child{border-bottom:0}
+#crowd{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media (max-width:1019px){header{padding-top:216px}}
+.eyebrow::after{background:var(--pearl)}
+.lead,.hero,.eyebrow{text-shadow:0 1px 3px rgba(6,6,8,.9),0 0 16px rgba(6,6,8,.9)}
+.lead{color:#E9D2CB}
+.hero .big20{text-shadow:none;filter:drop-shadow(0 0 18px rgba(246,190,170,.25))}
+.search{width:100%;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:var(--glass-strong)}
+.search::placeholder{color:var(--wine-soft);opacity:.75}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid rgba(248,214,200,.35);background:transparent;border-radius:999px;padding:4px 13px;font-size:12.5px;letter-spacing:.04em}
+.chip[aria-pressed="true"]{background:var(--wine);color:var(--pearl-hi);border-color:var(--wine)}
+.year{display:flex;align-items:baseline;gap:12px;font-family:var(--f-serif);font-style:italic;font-size:34px;line-height:1;margin:26px 0 6px}
+.year::after{content:"";flex:1;height:1px;background:var(--line)}
+.songs{list-style:none;margin:0;padding:0}
+.song{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 6px;border-radius:0;transition:background .15s}
+.song:hover{background:rgba(255,220,205,.07)}
+.song .meta{flex:1;min-width:0}
+.song .t{font-weight:700;display:block;overflow-wrap:anywhere;letter-spacing:.02em}
+.song .s{font-size:12px;color:var(--wine-soft);display:block;overflow-wrap:anywhere;margin-top:1px}
+.badge{font-size:10px;letter-spacing:.08em;border-radius:999px;padding:1px 8px;margin-left:7px;vertical-align:2px;font-weight:500;white-space:nowrap;border:1px solid currentColor}
+.badge.kr,.badge.jp{color:var(--wine-soft)}
+.badge.lead{color:var(--gold);border-color:var(--gold)}
+.pick{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(248,214,200,.35);display:grid;place-items:center;font-family:var(--f-serif);font-style:italic;font-size:19px;color:var(--wine-soft);background:rgba(255,230,220,.06)}
+.song.on .pick{background:var(--wine);border-color:var(--wine);color:var(--pearl-hi)}
+.song.on .t{color:var(--wine)}
+.song.full:not(.on){opacity:.42}
+.empty{color:var(--wine-soft);padding:24px 4px}
+
+/* あなたのTOP10：パールの面 */
+.mine{position:sticky;top:16px;background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:22px;padding:22px 20px;
+  box-shadow:0 24px 60px -24px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,230,220,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.mine h2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:30px;line-height:1;margin:0}
+.mine h2 small{font-family:var(--f-body);font-style:normal;font-size:12px;letter-spacing:.12em;margin-left:8px;color:var(--wine-soft)}
+.mine .hint{font-size:12px;color:var(--wine-soft);margin:8px 0 12px}
+.slots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.slot{display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 2px;border-bottom:1px solid var(--line)}
+.slot:last-child{border-bottom:0}
+.slot .r{font-family:var(--f-serif);font-style:italic;width:34px;text-align:center;font-size:24px;line-height:1;flex:none}
+.slot:first-child .r{color:var(--gold)}
+.slot .n{flex:1;min-width:0;font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.slot.blank .r{opacity:.35}
+.slot.blank .n{color:var(--wine-soft);font-weight:400;opacity:.6;font-size:13px}
+.mini{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,230,220,.08);font-size:13px;line-height:1;flex:none}
+.mini:hover:not(:disabled){background:var(--wine);color:var(--pearl-hi)}
+.mini:disabled{opacity:.25;cursor:default}
+.form{display:flex;flex-direction:column;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.form label{font-size:12px;font-weight:700;letter-spacing:.08em}
+.form input,.form textarea{width:100%;margin-top:4px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,230,220,.07)}
+.form textarea{min-height:64px;resize:vertical}
+.opt{font-weight:400;color:var(--wine-soft)}
+.btn{border:0;border-radius:999px;padding:14px 20px;font-weight:700;letter-spacing:.08em;background:var(--wine);color:var(--pearl-hi);font-size:14.5px;
+  box-shadow:0 0 28px -6px rgba(246,190,170,.55);transition:transform .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:disabled{background:rgba(248,214,200,.14);color:var(--wine-soft);box-shadow:none;cursor:default}
+.btn.ghost{background:transparent;border:1px solid rgba(248,214,200,.35);color:var(--wine);box-shadow:none}
+.msg{font-size:13px;margin:0}
+.msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
+
+/* リクエスト */
+.req{max-width:780px;display:flex;flex-direction:column;gap:16px}
+.req-form{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:22px;padding:22px 20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.req-form h2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:30px;line-height:1;margin:0}
+.req-form h2 small{display:block;font-family:var(--f-body);font-style:normal;font-size:12px;letter-spacing:.12em;margin-top:8px;color:var(--wine-soft)}
+.req-p{margin:12px 0;font-size:13.5px;color:var(--wine-soft)}
+.req-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(20,18,23,.9);color:var(--wine);font:inherit;font-size:15px;resize:vertical;min-height:84px}
+.req-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.req-count{font-size:12px;color:var(--wine-soft);font-variant-numeric:tabular-nums}
+.req-pending{margin:6px 0 0;font-size:12.5px;color:var(--wine-soft)}
+.req-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.req-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.req-item{display:flex;gap:14px;align-items:flex-start;background:rgba(13,13,16,.7);border:1px solid rgba(255,220,205,.14);border-radius:18px;padding:14px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.req-item .tx{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.7}
+.req-item .dt{display:block;margin-top:4px;font-size:11.5px;color:var(--wine-soft)}
+.like{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;padding:8px 6px;border-radius:14px;border:1px solid rgba(248,214,200,.3);background:transparent;color:var(--wine-soft);font-weight:700}
+.like .hz{font-size:20px;line-height:1}
+.like .n{font-size:13px;font-variant-numeric:tabular-nums}
+.like[aria-pressed="true"]{background:rgba(248,214,200,.16);border-color:var(--wine);color:var(--wine)}
+.like:disabled{opacity:.6}
+
+/* あなたについて（投票時の選択） */
+.about{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.about legend{font-size:13px;font-weight:700;letter-spacing:.06em;padding:0;margin-bottom:2px}
+.about .hint{margin:0}
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.about-grid label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--wine-soft);letter-spacing:.04em}
+.about-grid select{color:var(--wine)}
+.about-grid select:invalid,.about-grid select.empty{color:var(--wine-soft)}
+.about-grid select,.adm select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(20,18,23,.9);color:var(--wine);font:inherit;font-size:13px}
+.about-grid select.miss{border-color:var(--err)}
+
+/* 作成者用の集計 */
+.adm{display:flex;flex-direction:column;gap:18px;max-width:1080px}
+.adm-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.adm-head h2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:30px;line-height:1;margin:0}
+.adm-head h2 small{display:block;font-family:var(--f-body);font-style:normal;font-size:12px;letter-spacing:.08em;margin-top:8px;color:var(--wine-soft)}
+.adm-card{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:20px;padding:18px 18px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-width:0}
+.adm-card h3{margin:0 0 4px;font-size:15px;letter-spacing:.04em}
+.adm-note{margin:0 0 12px;font-size:12px;color:var(--wine-soft)}
+.adm-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.adm-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:16px;padding:12px 14px}
+.tile b{display:block;font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:38px;line-height:1.05}
+.tile span{font-size:12px;color:var(--wine-soft);letter-spacing:.04em}
+.adm-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px 10px;align-items:end}
+@media (max-width:760px){.adm-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.adm-filters label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--wine-soft)}
+.adm-filters .count{font-size:12.5px;color:var(--wine);white-space:nowrap;padding-bottom:8px}
+.adm-dist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px}
+@media (max-width:900px){.adm-dist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.adm-dist{grid-template-columns:minmax(0,1fr)}}
+.dist h4{margin:0 0 6px;font-size:12.5px;letter-spacing:.04em}
+.drow{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:6px;align-items:center;font-size:11.5px;margin:3px 0}
+.drow .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--wine-soft)}
+.drow .bx{height:8px;border-radius:0 4px 4px 0;background:rgba(255,230,220,.06)}
+.drow .bx i{display:block;height:100%;border-radius:0 4px 4px 0;background:#E9B8A6}
+.drow .v{text-align:right;font-variant-numeric:tabular-nums}
+.adm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.adm table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+.adm th{font-weight:700;font-size:11px;letter-spacing:.04em;color:var(--wine-soft);text-align:right;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.adm th.l,.adm td.l{text-align:left}
+.adm td{padding:6px;border-bottom:1px solid rgba(255,220,205,.07);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm td.song{max-width:16em;overflow:hidden;text-overflow:ellipsis}
+.adm td.h{min-width:30px;border-radius:4px;border:2px solid transparent;background-clip:padding-box}
+.adm .sticky{position:sticky;left:0;background:#121014;z-index:1}
+.adm-seg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}
+.sgc{border:1px solid rgba(255,220,205,.12);border-radius:14px;padding:10px 12px;min-width:0}
+.sgc h4{margin:0 0 6px;font-size:12.5px}
+.sgc h4 small{color:var(--wine-soft);font-weight:400;margin-left:4px}
+.sgc ol{margin:0;padding-left:1.6em;font-size:12.5px;list-style:decimal}
+.sgc li{margin:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sgc .few{font-size:11px;color:var(--wine-soft);margin-top:4px}
+.adm-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-bottom:12px}
+@media (max-width:700px){.adm-cols{grid-template-columns:minmax(0,1fr)}}
+.adm-cols h4{margin:0 0 6px;font-size:12.5px}
+.adm-cols ol{margin:0;padding-left:1.6em;font-size:12.5px}
+.adm-cols li{margin:3px 0}
+.adm-cols li span{color:var(--wine-soft);margin-left:6px;font-size:11.5px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart .tip{position:absolute;pointer-events:none;background:rgba(14,13,16,.96);border:1px solid rgba(255,220,205,.22);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.55;white-space:nowrap;z-index:3;display:none}
+.chart .tip b{display:block;margin-bottom:2px}
+.chart .tip i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin:6px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.adm-co{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin:14px 0 8px}
+.adm-co label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--wine-soft);min-width:min(320px,100%)}
+.adm-err{color:var(--err);font-size:13px}
+
+/* スマホの下部バー */
+.bar{display:none}
+@media (max-width:860px){
+  .mine{position:static;order:-1}   /* スマホでは選んだ曲（My Top 10）を曲の一覧より上に */
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;align-items:center;gap:12px;
+    background:rgba(10,10,12,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,220,205,.16);
+    padding:10px max(20px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+  .bar .count{flex:1;font-weight:700;font-size:13px;letter-spacing:.06em}
+  .bar .count b{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:28px;margin-right:2px}
+}
+
+/* 投票済み */
+.done{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:22px;padding:26px 24px;max-width:560px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.done h2{margin:0 0 6px;font-size:19px;letter-spacing:.04em}
+.done-actions{display:flex;flex-wrap:wrap;gap:10px}
+.done-actions .btn{flex:1 1 200px}
+.adm-entry{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.adm-entry h3{margin:0 0 6px;font-size:17px;letter-spacing:.04em}
+.adm-entry-p{margin:0;font-size:13.5px;color:var(--wine-soft)}
+.adm-entry form{display:flex;gap:10px;margin-top:12px}
+.adm-entry input{flex:1;min-width:0;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(20,18,23,.9);color:var(--wine);font:inherit;font-size:15px}
+.adm-entry .btn{padding:12px 22px}
+.adm-entry .msg{margin-top:6px}
+.done ol{margin:12px 0 18px;padding-left:1.8em}
+.done li::marker{font-family:var(--f-serif);font-style:italic}
+
+/* ランキング */
+.rank-head{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:18px;max-width:780px}
+.total{display:flex;align-items:baseline;gap:8px}
+.total b{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(64px,15vw,96px);line-height:.9;letter-spacing:-.02em}
+.total span{font-size:14px;font-weight:700;letter-spacing:.08em}
+.rank-meta{display:flex;align-items:center;gap:12px;padding-bottom:6px}
+.btn.small{padding:6px 14px;font-size:12.5px}
+.lock{max-width:560px;background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:22px;padding:24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lock h2{margin:0 0 6px;font-size:18px;letter-spacing:.04em}
+.lock p{margin:0 0 16px;color:var(--wine-soft);font-size:13.5px}
+.ri .bd{font-size:11.5px;color:var(--wine-soft);margin-top:3px;letter-spacing:.02em}
+.ri .bd span+span::before{content:"·";margin:0 6px;opacity:.6}
+.stat{font-size:12.5px;color:var(--wine-soft);letter-spacing:.06em}
+.stat b{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:44px;line-height:1;color:var(--wine);margin-right:4px}
+.rank-list{list-style:none;margin:0;padding:0;max-width:780px}
+.ri{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.ri .no{font-family:var(--f-serif);font-style:italic;font-size:30px;line-height:1;text-align:center;color:var(--wine-soft)}
+.ri.top1,.ri.top2,.ri.top3{padding-block:18px}
+.ri.top1 .no{font-size:64px;color:var(--gold)}
+.ri.top2 .no,.ri.top3 .no{font-size:48px;color:var(--wine)}
+.ri .t{font-weight:700;overflow-wrap:anywhere;letter-spacing:.02em}
+.ri.top1 .t{font-size:21px}
+.ri.top2 .t,.ri.top3 .t{font-size:17px}
+.ri .s{font-size:12px;color:var(--wine-soft)}
+.ri .pt{display:flex;gap:14px;align-items:baseline;justify-content:flex-end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ri .pt b{font-family:var(--f-serif);font-weight:500;font-size:22px;margin-right:2px}
+.ri .pt span{font-size:12px;color:var(--wine-soft)}
+.ri .pt b{color:var(--wine)}
+.ri.top1 .pt b{font-size:28px}
+.ri .pt small{display:block;font-size:11px;color:var(--wine-soft)}
+.track{grid-column:2 / 4;height:3px;border-radius:2px;background:rgba(248,214,200,.1);overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#E79A86,var(--pearl));border-radius:2px}
+.ri.top1 .track i{background:linear-gradient(90deg,#B98B45,var(--gold),#F6DDA9)}
+@media (max-width:500px){.ri .pt{gap:10px}.ri .pt b{font-size:19px}.ri.top1 .pt b{font-size:23px}.ri{grid-template-columns:44px minmax(0,1fr) auto}.ri.top1 .no{font-size:52px}.ri.top2 .no,.ri.top3 .no{font-size:40px}}
+.anon{font-size:12px;color:var(--wine-soft);margin:0}
+.link{background:none;border:0;padding:0;color:var(--wine);text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+.how{margin:0 0 26px;background:var(--glass);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:22px 20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);scroll-margin-top:16px}
+.how h2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:28px;line-height:1;margin:0 0 16px}
+.how h2 small{font-family:var(--f-body);font-style:normal;font-size:12px;letter-spacing:.12em;margin-left:8px;color:var(--wine-soft)}
+.how-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
+@media (max-width:640px){.how-grid{grid-template-columns:minmax(0,1fr)}.how h2 small,.mine h2 small{display:block;margin:8px 0 0}}
+.how-item.wide{grid-column:1/-1}
+.how-item h3{font-size:14px;margin:0 0 4px;letter-spacing:.04em}
+.how-item p{font-size:13px;color:var(--wine-soft);margin:0}
+.how-item .ex{margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(255,230,220,.06);color:var(--wine)}
+.how-item .ex b{font-family:var(--f-serif);font-size:16px}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:end;margin-top:12px;height:96px}
+.scale span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.scale b{font-family:var(--f-serif);font-weight:500;font-size:14px;line-height:1.2}
+.scale i{display:block;width:100%;max-width:22px;height:calc(var(--p) * 5.4px);border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--pearl),rgba(246,201,184,.35))}
+.scale span:first-child i{background:linear-gradient(180deg,var(--gold),rgba(230,188,116,.35))}
+.scale em{font-style:normal;font-size:10px;color:var(--wine-soft);margin-top:4px;white-space:nowrap}
+.share{max-width:780px;margin:0 0 20px;background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:20px;padding:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);scroll-margin-top:16px}
+.share-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.share h2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:28px;line-height:1;margin:0}
+.share h2 small{font-family:var(--f-body);font-style:normal;font-size:12px;letter-spacing:.12em;margin-left:8px;color:var(--wine-soft)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid rgba(255,220,205,.18)}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--wine-soft)}
+.seg button[aria-pressed="true"]{background:var(--wine);color:var(--pearl-hi)}
+.share-text{white-space:pre-wrap;word-break:break-word;font-family:var(--f-body);font-size:13px;line-height:1.7;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(255,230,220,.05);border:1px solid rgba(255,220,205,.1);max-height:220px;overflow:auto}
+.share-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.share-btns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sbtn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;border-radius:999px;background:var(--wine);color:var(--pearl-hi);font-weight:700;font-size:13px;text-decoration:none;border:0}
+.sbtn.ghost{background:transparent;color:var(--wine);border:1px solid rgba(248,214,200,.35)}
+.share .msg{margin-top:8px}
+.imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 16px}
+.imgcard{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.imgcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid rgba(255,220,205,.16);background:rgba(255,230,220,.04)}
+.imgcard .btn{width:100%;flex:1 0 auto;padding:9px 10px;font-size:12.5px}
+@media (max-width:420px){.imgs{gap:10px}.imgcard .btn{font-size:11.5px;padding:8px 6px}}
+.insta-how h3{font-size:14px;margin:0 0 6px}
+.insta-how ol{margin:0 0 12px;padding-left:1.3em;font-size:13px;color:var(--wine-soft);display:flex;flex-direction:column;gap:6px}
+.preview-note{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:12px;padding:8px 14px;font-size:12.5px;margin-bottom:14px}
+
+@media (prefers-reduced-motion:no-preference){.track i{transition:width .7s cubic-bezier(.2,.7,.2,1)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="crowd" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="ja" aria-pressed="false">日本語</button><button data-l="en" aria-pressed="false">EN</button><button data-l="ko" aria-pressed="false">한국어</button></div>
+    <div class="eyebrow">KARA · 20th ANNIVERSARY CONCERT</div>
+    <div class="hero">
+      <div class="big20" aria-hidden="true">20</div>
+      <div class="hero-txt">
+        <span class="en">Request Your Top 10</span>
+        <h1 data-i18n="h1">20周年コンサートで聴きたい曲</h1>
+      </div>
+    </div>
+    <p class="lead wish" data-i18n="wish">20周年コンサートが開催されますように…
+発表されたら、KARAとKAMILIAで作り上げる特別なコンサートにしたい。</p>
+    <p class="lead" data-i18n="lead">KARAの曲から、ライブで聴きたい曲を10曲選んで順位をつけてください。最新のランキングは投票後に確認できます。</p>
+    <div class="cats" id="cats" role="group" aria-label="ランキングの種類" data-i18n-aria="catAria">
+      <button data-c="hear" aria-pressed="true"><span data-i18n="catHear">聴きたい曲</span><small class="ck" data-ck="hear" hidden data-i18n="votedMark">✓ 投票済み</small></button>
+      <button data-c="love" aria-pressed="false"><span data-i18n="catLove">好きな曲</span><small class="ck" data-ck="love" hidden data-i18n="votedMark">✓ 投票済み</small></button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tab-vote" role="tab" aria-selected="true" aria-controls="view-vote" data-i18n="tabVote">投票する</button>
+      <button class="tab" id="tab-rank" role="tab" aria-selected="false" aria-controls="view-rank" data-i18n="tabRank">ランキング</button>
+      <button class="tab" id="tab-req" role="tab" aria-selected="false" aria-controls="view-req" data-i18n="tabReq">リクエスト</button>
+      <button class="tab" id="tab-admin" role="tab" aria-selected="false" aria-controls="view-admin" hidden data-i18n="tabAdmin">集計</button>
+    </div>
+  </header>
+</div>
+
+<main class="wrap">
+  <!-- 投票 -->
+  <section id="view-vote" role="tabpanel" aria-labelledby="tab-vote">
+    <section class="how" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works<small data-i18n="howSub">ランキングの決まり方</small></h2>
+      <div class="how-grid">
+        <div class="how-item">
+          <h3 data-i18n="how1h">順位に点数がつきます</h3>
+          <p data-i18n="how1p">選んだ10曲には、1位＝10点から10位＝1点まで、順位に応じた点数がつきます。上位に選んだ曲ほど「より聴きたい曲」「より好きな曲」としてランキングに強く反映させるためです。</p>
+          <div class="scale" id="scale" aria-label="1位10点、2位9点、3位8点、4位7点、5位6点、6位5点、7位4点、8位3点、9位2点、10位1点">
+            <span style="--p:10"><b>10</b><i></i><em data-rank="1">1位</em></span><span style="--p:9"><b>9</b><i></i><em data-rank="2">2位</em></span><span style="--p:8"><b>8</b><i></i><em data-rank="3">3位</em></span><span style="--p:7"><b>7</b><i></i><em data-rank="4">4位</em></span><span style="--p:6"><b>6</b><i></i><em data-rank="5">5位</em></span><span style="--p:5"><b>5</b><i></i><em data-rank="6">6位</em></span><span style="--p:4"><b>4</b><i></i><em data-rank="7">7位</em></span><span style="--p:3"><b>3</b><i></i><em data-rank="8">8位</em></span><span style="--p:2"><b>2</b><i></i><em data-rank="9">9位</em></span><span style="--p:1"><b>1</b><i></i><em data-rank="10">10位</em></span>
+          </div>
+        </div>
+        <div class="how-item">
+          <h3 data-i18n="how2h">全員の点数を合計します</h3>
+          <p data-i18n="how2p">曲ごとに、全員がつけた点数を足したものが得点です。得点の高い順に並びます。</p>
+          <p class="ex" data-i18n-html="how2ex">例：ある曲を、Aさんが1位（10点）、Bさんが3位（8点）、Cさんが10位（1点）に選んだら、10＋8＋1＝<b>19点</b>。</p>
+        </div>
+        <div class="how-item">
+          <h3 data-i18n="how3h">同点のときは</h3>
+          <p data-i18n="how3p">1位に選んだ人が多い曲が上になります。それも同じなら、選んだ人（票数）が多い曲が上です。どれも同じなら同じ順位です。</p>
+        </div>
+        <div class="how-item">
+          <h3 data-i18n="how4h">最新のランキングは投票後に確認できます</h3>
+          <p data-i18n="how4p">投票すると集計し直します。聴きたい曲・好きな曲のランキングは、それぞれ投票後に確認でき、30秒ごとに更新されます。投票は匿名です。投票はあとから1回だけ変更できます。</p>
+        </div>
+        <div class="how-item wide">
+          <h3 data-i18n="how5h">選べる曲</h3>
+          <p data-i18n="how5p">KARAのグループ名義の曲（ユニット曲・イントロ・アウトロを含む）から選べます。日本語版と韓国語版がある曲は、票が分かれて順位に影響が出ないよう、1曲にまとめています。曲名が違うものは「韓国語版「With」と同じ曲」のように書いています。ソロ曲、他のアーティストの曲へのゲスト参加・コラボ曲は対象外です。</p>
+        </div>
+      </div>
+    </section>
+    <div id="voted" class="done" hidden>
+      <h2 data-i18n="votedH">投票ありがとうございました</h2>
+      <p class="msg" data-i18n-c="votedP">あなたが選んだ聴きたい曲TOP10です。</p>
+      <ol id="voted-list"></ol>
+      <p class="msg" id="edit-done" hidden data-i18n="editDone">投票の変更は済んでいます（変更は1回までです）。</p>
+      <div class="done-actions">
+        <button class="btn" id="go-rank" data-i18n="goRank">ランキングとシェア</button>
+        <button class="btn ghost" id="edit-vote" data-i18n="editVote">投票を変更する（1回まで）</button>
+        <button class="btn ghost" id="vote-other" data-i18n-c="other">好きな曲にも投票する</button>
+      </div>
+      <div class="adm-entry" id="adm-entry">
+        <h3 data-i18n="admEntry">秘密のページ</h3>
+        <p class="adm-entry-p" data-i18n="admEntryP">後日解禁される合言葉で、秘密のページにご案内します。</p>
+        <form id="adm-form" autocomplete="off">
+          <input type="text" id="adm-key" data-i18n-ph="admKeyPh" placeholder="合言葉" aria-label="合言葉" data-i18n-aria="admKeyPh" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button class="btn" data-i18n="admOpen">開く</button>
+        </form>
+        <p class="msg" id="adm-key-msg" role="status"></p>
+      </div>
+    </div>
+
+    <div class="vote" id="vote-ui">
+      <div>
+        <div class="tools">
+          <input class="search" id="q" type="search" placeholder="曲名・アルバム名で検索（例：ミスター、Step、2013）" data-i18n-ph="searchPh" autocomplete="off">
+          <div class="chips" id="chips">
+            <button class="chip" data-f="all" aria-pressed="true" data-i18n="chipAll">すべて</button>
+            <button class="chip" data-f="kr" aria-pressed="false" data-i18n="chipKr">韓国の曲</button>
+            <button class="chip" data-f="jp" aria-pressed="false" data-i18n="chipJp">日本オリジナル曲</button>
+            <button class="chip" data-f="lead" aria-pressed="false" data-i18n="chipLead">タイトル曲</button>
+            <button class="chip" data-f="picked" aria-pressed="false" data-i18n="chipPicked">選んだ曲</button>
+          </div>
+        </div>
+        <div id="song-list"></div>
+      </div>
+
+      <aside class="mine" id="mine">
+        <h2>My Top 10<small data-i18n-c="mineSub">あなたの聴きたい曲TOP10</small></h2>
+        <p class="hint"><span data-i18n="hint">曲をタップすると上から順に入ります。↑↓で順位を入れ替えられます。1位ほど高い点になります。</span> <button class="link" id="how-link" data-i18n="howSub">ランキングの決まり方</button></p>
+        <ol class="slots" id="slots"></ol>
+        <div class="form">
+          <fieldset class="about" id="about">
+            <div class="about-grid">
+              <select id="a-nat" data-a="nat" aria-label=""></select>
+              <select id="a-age" data-a="age" aria-label=""></select>
+              <select id="a-gender" data-a="gender" aria-label=""></select>
+              <select id="a-era" data-a="era" aria-label=""></select>
+            </div>
+          </fieldset>
+          <p class="anon" data-i18n="anon">名前やメールアドレスは不要です。投票はあとから1回だけ変更できます。</p>
+          <button class="btn" id="submit" disabled>あと10曲選んでください</button>
+          <p class="msg" id="submit-msg" role="status"></p>
+          <p class="msg" id="edit-warn" hidden data-i18n="editWarn">投票の変更は1回だけです。送信したあとは、もう変更できません。</p>
+          <button class="link" id="edit-cancel" hidden data-i18n="editCancel">変更をやめる</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ランキング -->
+  <section id="view-rank" role="tabpanel" aria-labelledby="tab-rank" hidden>
+    <div id="preview-note" class="preview-note" hidden><span data-i18n="previewNote">これはプレビューです。表示しているのは見た目確認用の仮の投票データです。</span><button class="link" id="preview-reset" data-i18n="previewReset">プレビューの投票をリセット</button></div>
+    <div class="rank-head">
+      <div class="total" id="total-box"><b id="total">0</b><span data-i18n="totalUnit">人が投票</span></div>
+      <div class="rank-meta"><span class="stat" id="updated"></span><button class="btn ghost small" id="refresh" data-i18n="refresh">最新にする</button></div>
+    </div>
+    <section class="share" id="share" hidden aria-labelledby="share-title">
+      <div class="share-top">
+        <h2 id="share-title">Share<small data-i18n="shareSub">投票をシェア</small></h2>
+      </div>
+      <pre class="share-text" id="share-text"></pre>
+      <div class="imgs" id="imgs">
+        <figure class="imgcard">
+          <img id="img-top10" alt="">
+          <button class="btn small" data-save="top10" data-i18n="saveTop10">TOP10の画像を保存</button>
+        </figure>
+        <figure class="imgcard">
+          <img id="img-no1" alt="">
+          <button class="btn small" data-save="no1" data-i18n-c="saveNo1">一番聴きたい曲の画像を保存</button>
+        </figure>
+      </div>
+      <div class="share-btns">
+        <a class="sbtn" id="sh-x" href="#" target="_blank" rel="noopener" data-i18n="shX">Xでシェア</a>
+        <a class="sbtn" id="sh-threads" href="#" target="_blank" rel="noopener" data-i18n="shThreads">Threadsでシェア</a>
+        <button class="sbtn" id="sh-insta" data-i18n="shInsta">Instagramでシェア</button>
+        <button class="sbtn ghost" id="sh-copy" data-i18n="shCopy">文章をコピー</button>
+      </div>
+      <p class="msg" id="share-msg" role="status"></p>
+    </section>
+    <div id="rank-lock" class="lock" hidden>
+      <h2 data-i18n="lockH">投票後に結果を見られます</h2>
+      <button class="btn" id="lock-go" data-i18n="tabVote">投票する</button>
+    </div>
+    <div id="rank-body">
+      <ol class="rank-list" id="rank-list"></ol>
+      <p class="empty" id="rank-empty" hidden data-i18n="rankEmpty">まだ投票がありません。</p>
+    </div>
+  </section>
+
+  <!-- コンサートへのリクエスト -->
+  <section id="view-req" role="tabpanel" aria-labelledby="tab-req" hidden>
+    <div class="req">
+      <div class="req-form">
+        <h2>Request<small data-i18n="reqSub">20周年コンサートへのリクエスト</small></h2>
+        <p class="req-p" data-i18n="reqP">見たい演出、衣装、ユニット曲、欲しいグッズなど、コンサートへのリクエスト（妄想）を自由に書いてください。内容は確認してから一覧に載せます。</p>
+        <form id="req-form" autocomplete="off">
+          <textarea id="req-text" maxlength="200" rows="3" data-i18n-ph="reqPh" placeholder="例：ジヨンジのステージがもう一度見たい"></textarea>
+          <div class="req-row"><span class="req-count" id="req-count">0 / 200</span><button class="btn" id="req-send" data-i18n="reqSend">リクエストを送る</button></div>
+        </form>
+        <p class="msg" id="req-msg" role="status"></p>
+        <p class="req-pending" id="req-left" hidden></p>
+        <p class="req-pending" id="req-pending" hidden></p>
+      </div>
+      <div class="req-head">
+        <div class="seg" id="req-sort" role="group"><button data-s="likes" aria-pressed="true" data-i18n="reqByLikes">いいね順</button><button data-s="new" aria-pressed="false" data-i18n="reqByNew">新着順</button></div>
+        <button class="btn ghost small" id="req-refresh" data-i18n="refresh">最新にする</button>
+      </div>
+      <ul class="req-list" id="req-list"></ul>
+      <p class="empty" id="req-empty" hidden data-i18n="reqEmpty">まだ公開されたリクエストはありません。</p>
+    </div>
+  </section>
+
+  <!-- 作成者用の集計（?admin=合言葉 で開いたときだけ表示） -->
+  <section id="view-admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
+    <div class="adm">
+      <div class="adm-head">
+        <h2>Secret Insights<small>合言葉を知っている人だけが見られる、詳しい集計です。上の「聴きたい曲｜好きな曲」で切り替えます。人数が5票未満になる絞り込みでは、投票した人を守るため集計を表示しません。</small></h2>
+        <button class="btn ghost small" id="adm-refresh">最新にする</button>
+      </div>
+      <p class="adm-note" id="adm-status"></p>
+      <div class="adm-tiles" id="adm-tiles"></div>
+      <div class="adm-card">
+        <h3>絞り込み</h3>
+        <p class="adm-note">属性を選ぶと、下の集計（推移・内訳・TOP5・比較・組み合わせ）がすべてその人たちだけで計算し直されます。</p>
+        <div class="adm-filters" id="adm-filters"></div>
+      </div>
+      <p class="adm-card adm-note" id="adm-few" hidden>この絞り込みでは投票が5票未満のため、投票した人を守るために集計を表示しません。条件をゆるめてください。</p>
+      <div class="adm-card adm-sec">
+        <h3>ランキングの推移</h3>
+        <p class="adm-note" id="adm-trend-note">今のTOP5の曲の順位の動きです。点にカーソルを合わせると、その時点の順位が出ます。</p>
+        <div class="legend" id="adm-trend-legend"></div>
+        <div class="chart" id="adm-trend"></div>
+        <h3 style="margin-top:18px">投票数の推移</h3>
+        <p class="adm-note">新しい投票の数（変更は含みません）。</p>
+        <div class="chart" id="adm-daily"></div>
+      </div>
+      <div class="adm-card adm-sec">
+        <h3>回答者の内訳</h3>
+        <p class="adm-note" id="adm-dist-note"></p>
+        <div class="adm-dist" id="adm-dist"></div>
+      </div>
+      <div class="adm-card adm-sec">
+        <h3>曲ごとの1〜10位の内訳</h3>
+        <p class="adm-note">その順位に選んだ人数。色が濃いほど多い。平均順位は、選んだ人の中での平均です。</p>
+        <div class="adm-scroll" id="adm-table"></div>
+        <button class="link" id="adm-more" style="margin-top:10px">すべての曲を表示</button>
+      </div>
+      <div class="adm-card adm-sec">
+        <h3>属性ごとのTOP5</h3>
+        <label class="adm-note" style="display:block;max-width:260px">比べる属性<select id="adm-seg-dim"><option value="nat">国籍</option><option value="age">年齢</option><option value="gender">性別</option><option value="era">ファンになった時期</option></select></label>
+        <div class="adm-seg" id="adm-seg"></div>
+      </div>
+      <div class="adm-card adm-sec">
+        <h3>聴きたい曲と好きな曲の比較</h3>
+        <p class="adm-note">同じ曲の、2つのランキングでの順位の差です（絞り込みは両方に適用）。</p>
+        <div id="adm-cmp"></div>
+      </div>
+      <div class="adm-card adm-sec">
+        <h3>よく一緒に選ばれる曲</h3>
+        <p class="adm-note">同じ人のTOP10に一緒に入っている曲の組み合わせ。割合は、絞り込み後の投票数に対する割合です。</p>
+        <div id="adm-pairs"></div>
+        <div class="adm-co"><label>この曲と一緒に選ばれる曲<select id="adm-co-song"></select></label></div>
+        <div id="adm-co"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="bar" id="bar">
+  <div class="count"><b id="bar-n">0</b> <span data-i18n="barUnit">/ 10曲</span></div>
+  <button class="btn" id="bar-go">TOP10を確認</button>
+</div>
+
+<script>
+/* 曲リスト：Apps Scriptが埋め込む。ローカルで開いたときはプレビュー用に下の値を使う */
+var API = 'https://script.google.com/macros/s/AKfycbxauaE6WTh7tzzQH1Kojzn-IeWGa1rvF6on-iiku1EmiomshW82H4S9X_sSfnL3z1D8hQ/exec';
+var SONGS = null, SHARE = null;
+var _q = new URLSearchParams(location.search);
+var INIT_CAT = _q.get('c') === 'love' ? 'love' : 'hear';
+var ADMIN = (_q.get('admin') || '').slice(0, 64);
+</script>
+<script type="text/plain" id="main-js">
+(function(){
+  var IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+  var STORE = 'kara20-vote-v1';
+  var songs = Array.isArray(SONGS) ? SONGS : [];
+  var byId = {}; songs.forEach(function(s){ byId[s.id] = s; });
+
+  /* ───── 言語（日本語・英語・韓国語） ───── */
+  var T = {
+    ja: {
+      h1:'20周年コンサートで聴きたい曲・好きな曲', wish:'20周年コンサートが開催されますように…\n発表されたら、KARAとKAMILIAで作り上げる特別なコンサートにしたい。', lead:'KARAの曲から、「20周年コンサートで聴きたい曲」と「好きな曲」をそれぞれ10曲選んで順位をつけてください。どちらか一方だけの投票もできます。最新のランキングは投票後に確認できます。',
+      tabReq:'リクエスト', reqSub:'20周年コンサートへのリクエスト', reqP:'見たい演出、衣装、ユニット曲、欲しいグッズなど、コンサートへのリクエスト（妄想）を自由に書いてください。内容は確認してから一覧に載せます。', reqPh:'例：ジヨンジのステージがもう一度見たい', reqSend:'リクエストを送る', reqSent:'送信しました。確認してから一覧に載ります。', reqPending:'あなたのリクエストのうち、確認待ち：{n}件', reqLeft:'今日あと{n}件送れます（1日5件まで）', reqNoLeft:'今日送れるのは5件までです。また明日送ってください。', reqByLikes:'いいね順', reqByNew:'新着順', reqEmpty:'まだ公開されたリクエストはありません。', reqLike:'いいね', reqUnlike:'いいねを取り消す', reqFail:'送信できませんでした。通信状態を確かめて、もう一度押してください。',
+      tabAdmin:'秘密のページ', admEntry:'秘密のページ', admEntryP:'後日解禁される合言葉で、秘密のページにご案内します。', admKeyPh:'合言葉', admOpen:'開く', admBad:'合言葉が違います。', aboutH:'あなたについて', aboutP:'傾向を見るためだけに使います。答えたくない項目は「回答しない」を選んでください。', aNat:'国籍', natTop:'ファンの多い国・地域', natRest:'その他の国・地域（五十音順）', aAge:'年齢', aGender:'性別', aEra:'ファン歴', aPick:'選んでください', needAbout:'国籍・年齢・性別・ファン歴を選んでください（答えたくない項目は「回答しない」）。',
+      catAria:'ランキングの種類', catHear:'聴きたい曲', catLove:'好きな曲', votedMark:'✓ 投票済み',
+      tabVote:'投票する', tabRank:'ランキング', howSub:'ランキングの決まり方',
+      how1h:'順位に点数がつきます', how1p:'選んだ10曲には、1位＝10点から10位＝1点まで、順位に応じた点数がつきます。上位に選んだ曲ほど「より聴きたい曲」「より好きな曲」としてランキングに強く反映させるためです。',
+      how2h:'全員の点数を合計します', how2p:'曲ごとに、全員がつけた点数を足したものが得点です。得点の高い順に並びます。',
+      how2ex:'例：ある曲を、Aさんが1位（10点）、Bさんが3位（8点）、Cさんが10位（1点）に選んだら、10＋8＋1＝<b>19点</b>。',
+      how3h:'同点のときは', how3p:'1位に選んだ人が多い曲が上になります。それも同じなら、選んだ人（票数）が多い曲が上です。どれも同じなら同じ順位です。',
+      how5h:'選べる曲', how5p:'KARAのグループ名義の曲（ユニット曲・イントロ・アウトロを含む）から選べます。日本語版と韓国語版がある曲は、票が分かれて順位に影響が出ないよう、1曲にまとめています。曲名が違うものは「韓国語版「With」と同じ曲」のように書いています。ソロ曲、他のアーティストの曲へのゲスト参加・コラボ曲は対象外です。',
+      how4h:'最新のランキングは投票後に確認できます', how4p:'投票すると集計し直します。聴きたい曲・好きな曲のランキングは、それぞれ投票後に確認でき、30秒ごとに更新されます。投票は匿名です。投票はあとから1回だけ変更できます。',
+      votedH:'投票ありがとうございました', votedPH:'あなたが選んだ聴きたい曲TOP10です。', votedPL:'あなたが選んだ好きな曲TOP10です。', otherH:'好きな曲にも投票する', otherL:'聴きたい曲にも投票する', goRank:'ランキングとシェア',
+      editVote:'投票を変更する（1回まで）', editCancel:'変更をやめる', readyEdit:'この10曲に変更する（1回だけ）', editWarn:'投票の変更は1回だけです。送信したあとは、もう変更できません。', editDone:'投票の変更は済んでいます（変更は1回までです）。',
+      searchPh:'曲名・アルバム名で検索（例：ミスター、Step、2013）',
+      chipAll:'すべて', chipKr:'韓国の曲', chipJp:'日本オリジナル曲', chipLead:'タイトル曲', chipPicked:'選んだ曲',
+      mineSubH:'あなたの聴きたい曲TOP10', mineSubL:'あなたの好きな曲TOP10', hint:'曲をタップすると上から順に入ります。↑↓で順位を入れ替えられます。1位ほど高い点になります。',
+      anon:'名前やメールアドレスは不要です。投票はあとから1回だけ変更できます。',
+      previewNote:'これはプレビューです。表示しているのは見た目確認用の仮の投票データです。', previewReset:'プレビューの投票をリセット',
+      totalUnit:'人が投票', refresh:'最新にする', shareSub:'投票をシェア',
+      segTop10:'画像：My TOP10', segNo1:'画像：一番聴きたい曲', segNone:'画像なし',
+      shX:'Xでシェア', shThreads:'Threadsでシェア', shInsta:'Instagramでシェア', shCopy:'文章をコピー', shSave:'画像を保存する', saveTop10:'TOP10の画像を保存', saveNo1H:'一番聴きたい曲の画像を保存', saveNo1L:'一番好きな曲の画像を保存',
+      lockH:'投票後に結果を見られます',
+      rankEmpty:'まだ投票がありません。', barUnit:'/ 10曲', barCheck:'TOP10を確認', barGo:'投票へ進む',
+      noPicks:'まだ曲を選んでいません。', notFound:'見つかりませんでした。',
+      empty:'未選択', up:'{t}を上へ', down:'{t}を下へ', remove:'{t}を外す',
+      left:'あと{n}曲選んでください', ready:'この10曲で投票する', sending:'送信中…',
+      full:'10曲選び終わっています。入れ替えるときは、TOP10の×で外してください。',
+      sendFail:'送信できませんでした。通信状態を確かめて、もう一度押してください。',
+      copied:'コピーしました。', copyFail:'コピーできませんでした。上の文章を選んでコピーしてください。', textCopied:'文章をコピーしました。',
+      asOf:'{t} 時点', loadFail:'読み込めませんでした。「最新にする」を押してください。',
+      pts:'点', votes:'票', bd:'{r} {n}人', rank:'{n}位',
+      kTitle:'タイトル曲', kJp:'日本', kKr:'韓国', kBoth:'韓国・日本',
+      shareH:'KARA 20周年コンサートで聴きたい曲に投票しました🎤\nあなたがライブで聴きたい曲は？\n\nあなたも投票してね\n{url}\n{tags}',
+      shareL:'KARAの好きな曲に投票しました💗\nあなたが好きなKARAの曲は？\n\nあなたも投票してね\n{url}\n{tags}',
+      imgTitleH:'20周年コンサートで聴きたい曲', imgTitleL:'KARAの好きな曲', imgNo1H:'私がいちばん聴きたい曲', imgNo1L:'私がいちばん好きな曲', imgFoot:'投票はリンクから', imgMaking:'画像を作っています…',
+      altTop10H:'あなたの聴きたい曲TOP10のシェア用画像', altTop10L:'あなたの好きな曲TOP10のシェア用画像', altNo1H:'あなたが一番聴きたい曲のシェア用画像', altNo1L:'あなたが一番好きな曲のシェア用画像', locale:'ja-JP'
+    },
+    en: {
+      h1:'Songs to Hear at the 20th Concert & Favorite Songs', wish:"Here's hoping KARA's 20th Anniversary Concert comes true…\nOnce it's announced, we want it to be a special concert that KARA and KAMILIA create together.", lead:"Pick and rank 10 KARA songs for each list: the songs you want to hear at the 20th Anniversary Concert, and your favorite songs. You can vote in just one if you like. You can see the latest ranking after you vote.",
+      tabReq:'Requests', reqSub:'Requests for the 20th Anniversary Concert', reqP:'Write any request (or dream!) for the concert — staging, outfits, unit songs, merch you want and more. Requests appear in the list after they are reviewed.', reqPh:'e.g. I want to see the Jiyoung & Youngji stage again', reqSend:'Send request', reqSent:'Sent! It will appear in the list after review.', reqPending:'Your requests waiting for review: {n}', reqLeft:'You can send {n} more today (up to 5 a day).', reqNoLeft:'You can send up to 5 requests a day. Please try again tomorrow.', reqByLikes:'Most liked', reqByNew:'Newest', reqEmpty:'No requests have been published yet.', reqLike:'Like', reqUnlike:'Remove like', reqFail:"Couldn't send. Check your connection and try again.",
+      tabAdmin:'Secret page', admEntry:'Secret page', admEntryP:'A passphrase will be revealed later to unlock the secret page.', admKeyPh:'Passphrase', admOpen:'Open', admBad:'Wrong passphrase.', aboutH:'About you', aboutP:'Used only to see overall trends. Choose “Prefer not to say” for anything you would rather not answer.', aNat:'Nationality', natTop:'Most fans', natRest:'Other countries & regions (A–Z)', aAge:'Age', aGender:'Gender', aEra:'Fan since', aPick:'Select', needAbout:'Please choose your nationality, age, gender and fan since (“Prefer not to say” is OK).',
+      catAria:'Ranking type', catHear:'Want to hear', catLove:'Favorites', votedMark:'✓ Voted',
+      tabVote:'Vote', tabRank:'Ranking', howSub:'How the ranking works',
+      how1h:'Each rank earns points', how1p:'Your 10 songs earn points by rank: 10 points for 1st, down to 1 point for 10th. Songs you rank higher count as the ones you want to hear more (or love more), so they weigh more in the ranking.',
+      how2h:"Everyone's points are added up", how2p:"A song's score is the total of the points everyone gave it. Songs are listed from the highest score.",
+      how2ex:'Example: if A ranks a song 1st (10 pts), B ranks it 3rd (8 pts) and C ranks it 10th (1 pt), it gets 10 + 8 + 1 = <b>19 pts</b>.',
+      how3h:'Ties', how3p:"The song more people ranked 1st comes first. If that's tied too, the song with more votes comes first. If everything is equal, they share the rank.",
+      how5h:'Which songs', how5p:'You can choose from songs released under the KARA name (including unit songs, intros and outros). Songs with both Japanese and Korean versions count as one song, so that votes are not split between versions and the ranking stays fair; when the titles differ, the note says so (e.g. "Includes the Japanese version …"). Solo songs and guest/collaboration songs with other artists are not included.',
+      how4h:'See the latest ranking after you vote', how4p:'The ranking is recalculated when you vote. You can check each ranking (want to hear / favorites) after voting in it, and it updates every 30 seconds. Voting is anonymous. You can change your vote once later.',
+      votedH:'Thank you for voting!', votedPH:"Here's your Top 10 songs to hear.", votedPL:"Here's your Top 10 favorite songs.", otherH:'Vote for favorites too', otherL:'Vote for songs to hear too', goRank:'Ranking & Share',
+      editVote:'Change my vote (once)', editCancel:'Cancel', readyEdit:'Change to these 10 songs (once only)', editWarn:'You can change your vote only once. After sending, it cannot be changed again.', editDone:'You have already changed your vote (only one change is allowed).',
+      searchPh:'Search by song or album (e.g. Mister, Step, 2013)',
+      chipAll:'All', chipKr:'Korean songs', chipJp:'Japanese originals', chipLead:'Title tracks', chipPicked:'My picks',
+      mineSubH:'Your Top 10 to hear', mineSubL:'Your Top 10 favorites', hint:'Tap a song to add it from the top. Use ↑↓ to reorder. Higher ranks earn more points.',
+      anon:"No name or email address is needed. You can change your vote once later.",
+      previewNote:'This is a preview. The votes shown are sample data for checking the design.', previewReset:'Reset preview vote',
+      totalUnit:'people voted', refresh:'Refresh', shareSub:'Share your vote',
+      segTop10:'Image: My Top 10', segNo1:'Image: My No.1', segNone:'No image',
+      shX:'Share on X', shThreads:'Share on Threads', shInsta:'Share on Instagram', shCopy:'Copy text', shSave:'Save image', saveTop10:'Save Top 10 image', saveNo1H:'Save No.1 image', saveNo1L:'Save No.1 image',
+      lockH:'You can see the results after voting',
+      rankEmpty:'No votes yet.', barUnit:'/ 10 songs', barCheck:'Check Top 10', barGo:'Go to vote',
+      noPicks:"You haven't picked any songs yet.", notFound:'No matches.',
+      empty:'Empty', up:'Move {t} up', down:'Move {t} down', remove:'Remove {t}',
+      left:'Pick {n} more', ready:'Vote with these 10 songs', sending:'Sending…',
+      full:"You've already picked 10 songs. To swap one, remove it with × in your Top 10.",
+      sendFail:"Couldn't send your vote. Check your connection and try again.",
+      copied:'Copied.', copyFail:"Couldn't copy. Select the text above and copy it.", textCopied:'Text copied.',
+      asOf:'as of {t}', loadFail:"Couldn't load. Press Refresh.",
+      pts:'pts', votes:'votes', bd:'{r}: {n}', rank:'{o}',
+      kTitle:'Title track', kJp:'Japan', kKr:'Korea', kBoth:'Korea · Japan',
+      shareH:"I voted for the songs I want to hear at KARA's 20th Anniversary Concert 🎤\nWhich songs do you want to hear live?\n\nCast your vote too\n{url}\n{tags}",
+      shareL:"I voted for my favorite KARA songs 💗\nWhat are your favorite KARA songs?\n\nCast your vote too\n{url}\n{tags}",
+      imgTitleH:'Songs I want to hear at the 20th concert', imgTitleL:'My favorite KARA songs', imgNo1H:'The song I want to hear most', imgNo1L:'My favorite song', imgFoot:'Vote via the link', imgMaking:'Creating image…',
+      altTop10H:'Share image of your Top 10 songs to hear', altTop10L:'Share image of your Top 10 favorite songs', altNo1H:'Share image of the song you most want to hear', altNo1L:'Share image of your favorite song', locale:'en-US'
+    },
+    ko: {
+      h1:'20주년 콘서트에서 듣고 싶은 곡 · 좋아하는 곡', wish:'20주년 콘서트가 열리기를 바라며…\n발표된다면, KARA와 KAMILIA가 함께 만들어 가는 특별한 콘서트로 만들고 싶어요.', lead:'KARA의 곡 중에서 "20주년 콘서트에서 듣고 싶은 곡"과 "좋아하는 곡"을 각각 10곡 골라 순위를 매겨 주세요. 한쪽만 투표해도 돼요. 최신 랭킹은 투표 후에 확인할 수 있어요.',
+      tabReq:'리퀘스트', reqSub:'20주년 콘서트에 바라는 리퀘스트', reqP:'보고 싶은 연출, 의상, 유닛곡, 갖고 싶은 굿즈 등 콘서트에 바라는 리퀘스트(망상)를 자유롭게 적어 주세요. 내용은 확인한 뒤 목록에 올려요.', reqPh:'예: 지영·영지의 무대를 다시 보고 싶어요', reqSend:'리퀘스트 보내기', reqSent:'보냈어요. 확인한 뒤 목록에 올라가요.', reqPending:'확인을 기다리는 내 리퀘스트: {n}건', reqLeft:'오늘 {n}건 더 보낼 수 있어요 (하루 5건까지)', reqNoLeft:'하루에 5건까지 보낼 수 있어요. 내일 다시 보내 주세요.', reqByLikes:'좋아요순', reqByNew:'최신순', reqEmpty:'아직 공개된 리퀘스트가 없어요.', reqLike:'좋아요', reqUnlike:'좋아요 취소', reqFail:'보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',
+      tabAdmin:'비밀 페이지', admEntry:'비밀 페이지', admEntryP:'나중에 공개되는 암호로 비밀 페이지에 안내해 드려요.', admKeyPh:'암호', admOpen:'열기', admBad:'암호가 틀렸어요.', aboutH:'당신에 대해', aboutP:'전체 경향을 보는 데만 사용해요. 답하고 싶지 않은 항목은 "응답 안 함"을 골라 주세요.', aNat:'국적', natTop:'팬이 많은 나라·지역', natRest:'기타 나라·지역 (가나다순)', aAge:'나이', aGender:'성별', aEra:'팬 경력', aPick:'선택해 주세요', needAbout:'국적·나이·성별·팬 경력을 골라 주세요 (답하고 싶지 않으면 "응답 안 함").',
+      catAria:'랭킹 종류', catHear:'듣고 싶은 곡', catLove:'좋아하는 곡', votedMark:'✓ 투표 완료',
+      tabVote:'투표하기', tabRank:'랭킹', howSub:'랭킹 결정 방법',
+      how1h:'순위에 따라 점수가 붙어요', how1p:'고른 10곡에는 1위 10점부터 10위 1점까지 순위에 따라 점수가 붙어요. 높은 순위로 고른 곡일수록 "더 듣고 싶은 곡", "더 좋아하는 곡"으로 랭킹에 더 크게 반영하기 위해서예요.',
+      how2h:'모든 사람의 점수를 더해요', how2p:'곡마다 모든 사람이 준 점수를 더한 것이 득점이에요. 득점이 높은 순서로 정렬돼요.',
+      how2ex:'예: 어떤 곡을 A님이 1위(10점), B님이 3위(8점), C님이 10위(1점)로 골랐다면 10＋8＋1＝<b>19점</b>.',
+      how3h:'동점일 때는', how3p:'1위로 고른 사람이 많은 곡이 위로 가요. 그것도 같으면 고른 사람(표 수)이 많은 곡이 위예요. 모두 같으면 같은 순위예요.',
+      how5h:'고를 수 있는 곡', how5p:'KARA 그룹 명의의 곡(유닛곡·인트로·아웃트로 포함)에서 고를 수 있어요. 일본어 버전과 한국어 버전이 있는 곡은 표가 나뉘어 순위에 영향을 주지 않도록 한 곡으로 묶었고, 제목이 다른 곡은 "일본어 버전 … 포함"처럼 적어 두었어요. 솔로곡, 다른 아티스트 곡의 게스트 참여·콜라보곡은 대상이 아니에요.',
+      how4h:'최신 랭킹은 투표 후에 확인할 수 있어요', how4p:'투표하면 다시 집계해요. 듣고 싶은 곡·좋아하는 곡 랭킹은 각각 투표 후에 확인할 수 있고 30초마다 업데이트돼요. 투표는 익명이며, 나중에 한 번만 변경할 수 있어요.',
+      votedH:'투표해 주셔서 감사합니다', votedPH:'당신이 고른 듣고 싶은 곡 TOP10이에요.', votedPL:'당신이 고른 좋아하는 곡 TOP10이에요.', otherH:'좋아하는 곡에도 투표하기', otherL:'듣고 싶은 곡에도 투표하기', goRank:'랭킹 & 공유',
+      editVote:'투표 변경하기 (1회)', editCancel:'변경 취소', readyEdit:'이 10곡으로 변경하기 (1회만)', editWarn:'투표 변경은 한 번만 할 수 있어요. 보낸 뒤에는 다시 변경할 수 없어요.', editDone:'이미 투표를 변경했어요 (변경은 1회까지예요).',
+      searchPh:'곡명·앨범명으로 검색 (예: 미스터, Step, 2013)',
+      chipAll:'전체', chipKr:'한국 곡', chipJp:'일본 오리지널 곡', chipLead:'타이틀곡', chipPicked:'고른 곡',
+      mineSubH:'나의 듣고 싶은 곡 TOP10', mineSubL:'나의 좋아하는 곡 TOP10', hint:'곡을 탭하면 위에서부터 순서대로 들어가요. ↑↓로 순위를 바꿀 수 있어요. 순위가 높을수록 점수가 높아요.',
+      anon:'이름이나 이메일 주소는 필요 없어요. 투표는 나중에 한 번만 변경할 수 있어요.',
+      previewNote:'미리보기입니다. 표시된 투표는 디자인 확인용 샘플 데이터예요.', previewReset:'미리보기 투표 초기화',
+      totalUnit:'명이 투표', refresh:'새로고침', shareSub:'투표 공유하기',
+      segTop10:'이미지: My TOP10', segNo1:'이미지: 가장 듣고 싶은 곡', segNone:'이미지 없음',
+      shX:'X에 공유', shThreads:'Threads에 공유', shInsta:'Instagram에 공유', shCopy:'텍스트 복사', shSave:'이미지 저장', saveTop10:'TOP10 이미지 저장', saveNo1H:'No.1 이미지 저장', saveNo1L:'No.1 이미지 저장',
+      lockH:'투표 후에 결과를 볼 수 있어요',
+      rankEmpty:'아직 투표가 없어요.', barUnit:'/ 10곡', barCheck:'TOP10 확인', barGo:'투표하러 가기',
+      noPicks:'아직 곡을 고르지 않았어요.', notFound:'찾을 수 없어요.',
+      empty:'미선택', up:'{t} 위로', down:'{t} 아래로', remove:'{t} 빼기',
+      left:'{n}곡 더 골라 주세요', ready:'이 10곡으로 투표하기', sending:'보내는 중…',
+      full:'이미 10곡을 골랐어요. 바꾸려면 TOP10에서 ×로 빼 주세요.',
+      sendFail:'보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',
+      copied:'복사했어요.', copyFail:'복사하지 못했어요. 위의 텍스트를 선택해서 복사해 주세요.', textCopied:'텍스트를 복사했어요.',
+      asOf:'{t} 기준', loadFail:"불러오지 못했어요. '새로고침'을 눌러 주세요.",
+      pts:'점', votes:'표', bd:'{r} {n}명', rank:'{n}위',
+      kTitle:'타이틀곡', kJp:'일본', kKr:'한국', kBoth:'한국·일본',
+      shareH:'KARA 20주년 콘서트에서 듣고 싶은 곡에 투표했어요🎤\n당신이 라이브로 듣고 싶은 곡은?\n\n당신도 투표해 주세요\n{url}\n{tags}',
+      shareL:'KARA의 좋아하는 곡에 투표했어요💗\n당신이 좋아하는 KARA의 곡은?\n\n당신도 투표해 주세요\n{url}\n{tags}',
+      imgTitleH:'20주년 콘서트에서 듣고 싶은 곡', imgTitleL:'내가 좋아하는 KARA의 곡', imgNo1H:'내가 가장 듣고 싶은 곡', imgNo1L:'내가 가장 좋아하는 곡', imgFoot:'투표는 링크에서', imgMaking:'이미지를 만드는 중…',
+      altTop10H:'나의 듣고 싶은 곡 TOP10 공유 이미지', altTop10L:'나의 좋아하는 곡 TOP10 공유 이미지', altNo1H:'가장 듣고 싶은 곡 공유 이미지', altNo1L:'가장 좋아하는 곡 공유 이미지', locale:'ko-KR'
+    }
+  };
+  // サーバーからのエラー（日本語）を各言語に置き換える
+  var ERR = {
+    '10曲選んでから投票してください。': { en:'Pick 10 songs before voting.', ko:'10곡을 고른 뒤 투표해 주세요.' },
+    '同じ曲が2回選ばれています。': { en:'The same song is selected twice.', ko:'같은 곡이 두 번 선택되어 있어요.' },
+    '曲リストにない曲が含まれています。ページを再読み込みしてください。': { en:'A song not in the list is included. Please reload the page.', ko:'목록에 없는 곡이 포함되어 있어요. 페이지를 새로고침해 주세요.' },
+    '管理用の合言葉が違います。': { en:'Wrong admin key.', ko:'관리용 키가 틀렸어요.' },
+    'リクエストを入力してください。': { en:'Please write a request.', ko:'리퀘스트를 입력해 주세요.' },
+    'リクエストは1日5件までです。また明日送ってください。': { en:'You can send up to 5 requests a day. Please try again tomorrow.', ko:'하루에 5건까지 보낼 수 있어요. 내일 다시 보내 주세요.' },
+    'リクエストは200文字までです。': { en:'Requests can be up to 200 characters.', ko:'리퀘스트는 200자까지예요.' },
+    '続けて送るときは少し時間をあけてください。': { en:'Please wait a moment before sending another request.', ko:'이어서 보낼 때는 잠시 기다려 주세요.' },
+    'このリクエストにはいいねできません。': { en:"You can't like this request.", ko:'이 리퀘스트에는 좋아요를 할 수 없어요.' },
+    'いいねできませんでした。ページを再読み込みしてください。': { en:"Couldn't like. Please reload the page.", ko:'좋아요를 하지 못했어요. 페이지를 새로고침해 주세요.' },
+    '投票の変更は1回までです。': { en:'You can change your vote only once.', ko:'투표 변경은 한 번만 할 수 있어요.' },
+  };
+  // 収録作品・メモの英語・韓国語（ないものは日本語のまま、メモは出さない）
+  var REL = {
+    '花より男子 OST':['Boys Over Flowers OST','꽃보다 남자 OST'], 'デジタルシングル':['Digital single','디지털 싱글'], '星をとって OST':['Stars Falling from the Sky OST','별을 따다줘 OST'],
+    'ジェットコースターラブ':['Jet Coaster Love','Jet Coaster Love'], 'GO GO サマー！':['GO GO Summer!','GO GO Summer!'], 'ウィンターマジック':['Winter Magic','Winter Magic'],
+    'スーパーガール':['Super Girl','Super Girl'], 'スピードアップ / ガールズパワー':['Speed Up / Girls Power','Speed Up / Girls Power'], 'エレクトリックボーイ':['Electric Boy','Electric Boy'],
+    'ガールズフォーエバー':['Girls Forever','Girls Forever'], 'バイバイハッピーデイズ！':['Bye Bye Happy Days!','Bye Bye Happy Days!'], 'サンキューサマーラブ':['Thank You Summer Love','Thank You Summer Love'],
+    'ファンタスティックガールズ':['Fantastic Girls','Fantastic Girls'], 'フレンチキス':['French Kiss','French Kiss'], 'マンマミーア！':['Mamma Mia! (Japanese single)','Mamma Mia! (일본 싱글)'],
+    'サマー☆ジック / Sunshine Miracle / SUNNY DAYS':['Summer☆gic / Sunshine Miracle / SUNNY DAYS','Summer☆gic / Sunshine Miracle / SUNNY DAYS'], 'ガールズストーリー':["Girl's Story","Girl's Story"],
+    '江南ママに追いつけ OST':['Keeping Up with Gangnam Mom OST','강남엄마 따라잡기 OST'], 'NARUTO疾風伝（韓国版）':['Naruto Shippuden (Korean ver.)','나루토 질풍전'],
+    'White Letter（DSPスペシャルアルバム）':['White Letter (DSP special album)','White Letter (DSP 스페셜 앨범)'],
+    '大物 OST':['The Great Politician OST','대물 OST'], 'アイアンマン OST':['Iron Man OST','아이언맨 OST']
+  };
+  var NOTE = {
+    'Season 2 のアレンジ版あり':['Also has a Season 2 arrangement','Season 2 편곡 버전 있음'], 'リパッケージ「Honey」のタイトル曲':['Title track of the "Honey" repackage','리패키지 "Honey" 타이틀곡'],
+    '日本デビュー曲':['Japan debut song','일본 데뷔곡'], '「URAKARA」主題歌':['Theme song of "URAKARA"','"URAKARA" 주제가'], '韓国語版あり':['Also has a Korean version','한국어 버전 있음'],
+    '初回限定盤C':['Limited edition C','초회 한정판 C'], 'アニメ主題歌':['Anime theme song','애니메이션 주제가'], '日本シングル初回盤':['Japanese single (first press)','일본 싱글 초회판'],
+    'ユニット曲（ギュリ・ヨンジ）':['Unit song (Gyuri & Youngji)','유닛곡 (규리·영지)'], 'ユニット曲（ギュリ・スンヨン）':['Unit song (Gyuri & Seungyeon)','유닛곡 (규리·승연)'],
+    'Fin.K.L のカバー':['Fin.K.L cover','핑클 리메이크'], '15周年':['15th anniversary','15주년'], 'ハラの声も収録':["Includes Hara's vocals",'하라의 목소리도 수록'], 'アニメのエンディング曲':['Anime ending theme','애니메이션 엔딩곡'],
+    '韓国語版「With」と同じ曲':['Includes the Japanese version "Sweet Days"','일본어 버전 "Sweet Days(スウィートデイズ)" 포함'],
+    '韓国語版「내 마음을 담아서（Dear Kamilia）」と同じ曲':['Japanese original "Ima, Okuritai Arigatou"; includes the Korean version','일본어 원곡 "今、贈りたい「ありがとう」" 포함'],
+    '韓国語版「Date (My Boy)」と同じ曲':['Includes the Japanese version "My Boy"','일본어 버전 "My Boy(マイボーイ)" 포함'],
+    'ユニット曲（ギュリ・ジヨン）':['Unit song (Gyuri & Jiyoung)','유닛곡 (규리·지영)'],
+    'ユニット曲（ギュリ・スンヨン）・2024年の「Hello」とは別の曲':['Unit song (Gyuri & Seungyeon); not the 2024 "Hello"','유닛곡 (규리·승연) · 2024년 "Hello"와는 다른 곡'],
+    'ハラの声も収録・2014年の「Hello」とは別の曲':["Includes Hara's vocals; not the 2014 \"Hello\" (Iron Man OST)",'하라의 목소리도 수록 · 2014년 "Hello"(아이언맨 OST)와는 다른 곡']
+  };
+  // 投票時に選んでもらう項目：[日本語（シートに保存する値）, 英語, 韓国語]。コード.gs の ATTRS と同じ並び
+  var ATTR_OPT = {
+    nat: [['日本', 'Japan', '일본'], ['韓国', 'South Korea', '한국'], ['台湾', 'Taiwan', '대만'], ['香港', 'Hong Kong', '홍콩'], ['中国', 'China', '중국'], ['タイ', 'Thailand', '태국'], ['フィリピン', 'Philippines', '필리핀'], ['インドネシア', 'Indonesia', '인도네시아'], ['ベトナム', 'Vietnam', '베트남'], ['マレーシア', 'Malaysia', '말레이시아'], ['シンガポール', 'Singapore', '싱가포르'], ['アメリカ合衆国', 'United States', '미국'], ['アイスランド', 'Iceland', '아이슬란드'], ['アイルランド', 'Ireland', '아일랜드'], ['アゼルバイジャン', 'Azerbaijan', '아제르바이잔'], ['アフガニスタン', 'Afghanistan', '아프가니스탄'], ['アラブ首長国連邦', 'United Arab Emirates', '아랍에미리트'], ['アルジェリア', 'Algeria', '알제리'], ['アルゼンチン', 'Argentina', '아르헨티나'], ['アルバ', 'Aruba', '아루바'], ['アルバニア', 'Albania', '알바니아'], ['アルメニア', 'Armenia', '아르메니아'], ['アンギラ', 'Anguilla', '앵귈라'], ['アンゴラ', 'Angola', '앙골라'], ['アンティグア・バーブーダ', 'Antigua & Barbuda', '앤티가 바부다'], ['アンドラ', 'Andorra', '안도라'], ['イエメン', 'Yemen', '예멘'], ['イギリス', 'United Kingdom', '영국'], ['イスラエル', 'Israel', '이스라엘'], ['イタリア', 'Italy', '이탈리아'], ['イラク', 'Iraq', '이라크'], ['イラン', 'Iran', '이란'], ['インド', 'India', '인도'], ['ウォリス・フツナ', 'Wallis & Futuna', '왈리스-푸투나 제도'], ['ウガンダ', 'Uganda', '우간다'], ['ウクライナ', 'Ukraine', '우크라이나'], ['ウズベキスタン', 'Uzbekistan', '우즈베키스탄'], ['ウルグアイ', 'Uruguay', '우루과이'], ['エクアドル', 'Ecuador', '에콰도르'], ['エジプト', 'Egypt', '이집트'], ['エストニア', 'Estonia', '에스토니아'], ['エスワティニ', 'Eswatini', '에스와티니'], ['エチオピア', 'Ethiopia', '에티오피아'], ['エリトリア', 'Eritrea', '에리트리아'], ['エルサルバドル', 'El Salvador', '엘살바도르'], ['オマーン', 'Oman', '오만'], ['オランダ', 'Netherlands', '네덜란드'], ['オランダ領カリブ', 'Caribbean Netherlands', '네덜란드령 카리브'], ['オーストラリア', 'Australia', '오스트레일리아'], ['オーストリア', 'Austria', '오스트리아'], ['オーランド諸島', 'Åland Islands', '올란드 제도'], ['カザフスタン', 'Kazakhstan', '카자흐스탄'], ['カタール', 'Qatar', '카타르'], ['カナダ', 'Canada', '캐나다'], ['カメルーン', 'Cameroon', '카메룬'], ['カンボジア', 'Cambodia', '캄보디아'], ['カーボベルデ', 'Cape Verde', '카보베르데'], ['ガイアナ', 'Guyana', '가이아나'], ['ガボン', 'Gabon', '가봉'], ['ガンビア', 'Gambia', '감비아'], ['ガーナ', 'Ghana', '가나'], ['ガーンジー', 'Guernsey', '건지'], ['キプロス', 'Cyprus', '키프로스'], ['キュラソー', 'Curaçao', '퀴라소'], ['キューバ', 'Cuba', '쿠바'], ['キリバス', 'Kiribati', '키리바시'], ['キルギス', 'Kyrgyzstan', '키르기스스탄'], ['ギニア', 'Guinea', '기니'], ['ギニアビサウ', 'Guinea-Bissau', '기니비사우'], ['ギリシャ', 'Greece', '그리스'], ['クウェート', 'Kuwait', '쿠웨이트'], ['クック諸島', 'Cook Islands', '쿡 제도'], ['クリスマス島', 'Christmas Island', '크리스마스섬'], ['クロアチア', 'Croatia', '크로아티아'], ['グアテマラ', 'Guatemala', '과테말라'], ['グアドループ', 'Guadeloupe', '과들루프'], ['グアム', 'Guam', '괌'], ['グリーンランド', 'Greenland', '그린란드'], ['グレナダ', 'Grenada', '그레나다'], ['ケイマン諸島', 'Cayman Islands', '케이맨 제도'], ['ケニア', 'Kenya', '케냐'], ['ココス(キーリング)諸島', 'Cocos (Keeling) Islands', '코코스 제도'], ['コスタリカ', 'Costa Rica', '코스타리카'], ['コソボ', 'Kosovo', '코소보'], ['コモロ', 'Comoros', '코모로'], ['コロンビア', 'Colombia', '콜롬비아'], ['コンゴ共和国(ブラザビル)', 'Congo - Brazzaville', '콩고-브라자빌'], ['コンゴ民主共和国(キンシャサ)', 'Congo - Kinshasa', '콩고-킨샤사'], ['コートジボワール', 'Côte d’Ivoire', '코트디부아르'], ['サウジアラビア', 'Saudi Arabia', '사우디아라비아'], ['サモア', 'Samoa', '사모아'], ['サントメ・プリンシペ', 'São Tomé & Príncipe', '상투메 프린시페'], ['サンピエール島・ミクロン島', 'St. Pierre & Miquelon', '생피에르 미클롱'], ['サンマリノ', 'San Marino', '산마리노'], ['サン・バルテルミー', 'St. Barthélemy', '생바르텔레미'], ['サン・マルタン', 'St. Martin', '생마르탱'], ['ザンビア', 'Zambia', '잠비아'], ['シエラレオネ', 'Sierra Leone', '시에라리온'], ['シリア', 'Syria', '시리아'], ['シント・マールテン', 'Sint Maarten', '신트마르턴'], ['ジブチ', 'Djibouti', '지부티'], ['ジブラルタル', 'Gibraltar', '지브롤터'], ['ジャマイカ', 'Jamaica', '자메이카'], ['ジャージー', 'Jersey', '저지'], ['ジョージア', 'Georgia', '조지아'], ['ジンバブエ', 'Zimbabwe', '짐바브웨'], ['スイス', 'Switzerland', '스위스'], ['スウェーデン', 'Sweden', '스웨덴'], ['スバールバル諸島・ヤンマイエン島', 'Svalbard & Jan Mayen', '스발바르제도-얀마웬섬'], ['スペイン', 'Spain', '스페인'], ['スリナム', 'Suriname', '수리남'], ['スリランカ', 'Sri Lanka', '스리랑카'], ['スロバキア', 'Slovakia', '슬로바키아'], ['スロベニア', 'Slovenia', '슬로베니아'], ['スーダン', 'Sudan', '수단'], ['セネガル', 'Senegal', '세네갈'], ['セルビア', 'Serbia', '세르비아'], ['セントクリストファー・ネーヴィス', 'St. Kitts & Nevis', '세인트키츠 네비스'], ['セントビンセント及びグレナディーン諸島', 'St. Vincent & Grenadines', '세인트빈센트그레나딘'], ['セントヘレナ', 'St. Helena', '세인트헬레나'], ['セントルシア', 'St. Lucia', '세인트루시아'], ['セーシェル', 'Seychelles', '세이셸'], ['ソマリア', 'Somalia', '소말리아'], ['ソロモン諸島', 'Solomon Islands', '솔로몬 제도'], ['タジキスタン', 'Tajikistan', '타지키스탄'], ['タンザニア', 'Tanzania', '탄자니아'], ['タークス・カイコス諸島', 'Turks & Caicos Islands', '터크스 케이커스 제도'], ['チェコ', 'Czechia', '체코'], ['チャド', 'Chad', '차드'], ['チュニジア', 'Tunisia', '튀니지'], ['チリ', 'Chile', '칠레'], ['ツバル', 'Tuvalu', '투발루'], ['デンマーク', 'Denmark', '덴마크'], ['トケラウ', 'Tokelau', '토켈라우'], ['トリニダード・トバゴ', 'Trinidad & Tobago', '트리니다드 토바고'], ['トルクメニスタン', 'Turkmenistan', '투르크메니스탄'], ['トルコ', 'Türkiye', '튀르키예'], ['トンガ', 'Tonga', '통가'], ['トーゴ', 'Togo', '토고'], ['ドイツ', 'Germany', '독일'], ['ドミニカ共和国', 'Dominican Republic', '도미니카 공화국'], ['ドミニカ国', 'Dominica', '도미니카'], ['ナイジェリア', 'Nigeria', '나이지리아'], ['ナウル', 'Nauru', '나우루'], ['ナミビア', 'Namibia', '나미비아'], ['ニウエ', 'Niue', '니우에'], ['ニカラグア', 'Nicaragua', '니카라과'], ['ニジェール', 'Niger', '니제르'], ['ニューカレドニア', 'New Caledonia', '뉴칼레도니아'], ['ニュージーランド', 'New Zealand', '뉴질랜드'], ['ネパール', 'Nepal', '네팔'], ['ノルウェー', 'Norway', '노르웨이'], ['ノーフォーク島', 'Norfolk Island', '노퍽섬'], ['ハイチ', 'Haiti', '아이티'], ['ハンガリー', 'Hungary', '헝가리'], ['バチカン市国', 'Vatican City', '바티칸 시국'], ['バヌアツ', 'Vanuatu', '바누아투'], ['バハマ', 'Bahamas', '바하마'], ['バミューダ', 'Bermuda', '버뮤다'], ['バルバドス', 'Barbados', '바베이도스'], ['バングラデシュ', 'Bangladesh', '방글라데시'], ['バーレーン', 'Bahrain', '바레인'], ['パキスタン', 'Pakistan', '파키스탄'], ['パナマ', 'Panama', '파나마'], ['パプアニューギニア', 'Papua New Guinea', '파푸아뉴기니'], ['パラオ', 'Palau', '팔라우'], ['パラグアイ', 'Paraguay', '파라과이'], ['パレスチナ', 'Palestine', '팔레스타인'], ['ピトケアン諸島', 'Pitcairn Islands', '핏케언 제도'], ['フィジー', 'Fiji', '피지'], ['フィンランド', 'Finland', '핀란드'], ['フェロー諸島', 'Faroe Islands', '페로 제도'], ['フォークランド諸島 (マルビーナス諸島)', 'Falkland Islands (Islas Malvinas)', '포클랜드 제도(말비나스 군도)'], ['フランス', 'France', '프랑스'], ['ブラジル', 'Brazil', '브라질'], ['ブルガリア', 'Bulgaria', '불가리아'], ['ブルキナファソ', 'Burkina Faso', '부르키나파소'], ['ブルネイ', 'Brunei', '브루나이'], ['ブルンジ', 'Burundi', '부룬디'], ['ブータン', 'Bhutan', '부탄'], ['プエルトリコ', 'Puerto Rico', '푸에르토리코'], ['ベナン', 'Benin', '베냉'], ['ベネズエラ', 'Venezuela', '베네수엘라'], ['ベラルーシ', 'Belarus', '벨라루스'], ['ベリーズ', 'Belize', '벨리즈'], ['ベルギー', 'Belgium', '벨기에'], ['ペルー', 'Peru', '페루'], ['ホンジュラス', 'Honduras', '온두라스'], ['ボスニア・ヘルツェゴビナ', 'Bosnia & Herzegovina', '보스니아 헤르체고비나'], ['ボツワナ', 'Botswana', '보츠와나'], ['ボリビア', 'Bolivia', '볼리비아'], ['ポルトガル', 'Portugal', '포르투갈'], ['ポーランド', 'Poland', '폴란드'], ['マカオ', 'Macao', '마카오'], ['マダガスカル', 'Madagascar', '마다가스카르'], ['マヨット', 'Mayotte', '마요트'], ['マラウイ', 'Malawi', '말라위'], ['マリ', 'Mali', '말리'], ['マルタ', 'Malta', '몰타'], ['マルティニーク', 'Martinique', '마르티니크'], ['マン島', 'Isle of Man', '맨섬'], ['マーシャル諸島', 'Marshall Islands', '마셜 제도'], ['ミクロネシア連邦', 'Micronesia', '미크로네시아'], ['ミャンマー (ビルマ)', 'Myanmar (Burma)', '미얀마'], ['メキシコ', 'Mexico', '멕시코'], ['モザンビーク', 'Mozambique', '모잠비크'], ['モナコ', 'Monaco', '모나코'], ['モルディブ', 'Maldives', '몰디브'], ['モルドバ', 'Moldova', '몰도바'], ['モロッコ', 'Morocco', '모로코'], ['モンゴル', 'Mongolia', '몽골'], ['モンテネグロ', 'Montenegro', '몬테네그로'], ['モントセラト', 'Montserrat', '몬트세라트'], ['モーリシャス', 'Mauritius', '모리셔스'], ['モーリタニア', 'Mauritania', '모리타니'], ['ヨルダン', 'Jordan', '요르단'], ['ラオス', 'Laos', '라오스'], ['ラトビア', 'Latvia', '라트비아'], ['リトアニア', 'Lithuania', '리투아니아'], ['リヒテンシュタイン', 'Liechtenstein', '리히텐슈타인'], ['リビア', 'Libya', '리비아'], ['リベリア', 'Liberia', '라이베리아'], ['ルクセンブルク', 'Luxembourg', '룩셈부르크'], ['ルワンダ', 'Rwanda', '르완다'], ['ルーマニア', 'Romania', '루마니아'], ['レソト', 'Lesotho', '레소토'], ['レバノン', 'Lebanon', '레바논'], ['レユニオン', 'Réunion', '레위니옹'], ['ロシア', 'Russia', '러시아'], ['中央アフリカ共和国', 'Central African Republic', '중앙 아프리카 공화국'], ['仏領ギアナ', 'French Guiana', '프랑스령 기아나'], ['仏領ポリネシア', 'French Polynesia', '프랑스령 폴리네시아'], ['北マケドニア', 'North Macedonia', '북마케도니아'], ['北マリアナ諸島', 'Northern Mariana Islands', '북마리아나제도'], ['北朝鮮', 'North Korea', '북한'], ['南アフリカ', 'South Africa', '남아프리카'], ['南スーダン', 'South Sudan', '남수단'], ['東ティモール', 'Timor-Leste', '동티모르'], ['米領サモア', 'American Samoa', '아메리칸 사모아'], ['米領ヴァージン諸島', 'U.S. Virgin Islands', '미국령 버진아일랜드'], ['英領ヴァージン諸島', 'British Virgin Islands', '영국령 버진아일랜드'], ['西サハラ', 'Western Sahara', '서사하라'], ['赤道ギニア', 'Equatorial Guinea', '적도 기니'], ['回答しない', 'Prefer not to say', '응답 안 함']],
+    age: [['10代以下','Under 20','10대 이하'],['20代','20s','20대'],['30代','30s','30대'],['40代','40s','40대'],['50代以上','50+','50대 이상'],['回答しない','Prefer not to say','응답 안 함']],
+    gender: [['女性','Female','여성'],['男性','Male','남성'],['その他','Other','기타'],['回答しない','Prefer not to say','응답 안 함']],
+    era: [['2007〜2008年（韓国デビュー期）','2007–2008 (Korean debut era)','2007~2008년 (한국 데뷔 시기)'],['2009年〜2010年7月（韓国ブレイク期）','2009–Jul 2010 (Korean breakthrough)','2009년~2010년 7월 (한국 브레이크 시기)'],['2010年8月〜2013年（日本デビュー、ブレイク期）','Aug 2010–2013 (Japan debut & breakthrough)','2010년 8월~2013년 (일본 데뷔·브레이크 시기)'],
+          ['2014〜2015年（ヨンジ加入新体制期）','2014–2015 (new lineup with Youngji)','2014~2015년 (영지 합류 새 체제)'],['2016〜2021年（活動休止中）','2016–2021 (hiatus)','2016~2021년 (활동 휴식기)'],['2022年以降（再始動後）','2022 or later (after the comeback)','2022년 이후 (재결합 후)'],['回答しない','Prefer not to say','응답 안 함']]
+  };
+  var NAT_TOP = 12;   // 国籍の先頭の何件を「ファンの多い国・地域」として上に出すか
+  var ATTR_KEYS = ['nat', 'age', 'gender', 'era'];
+  var ATTR_NAME = { nat:'国籍', age:'年齢', gender:'性別', era:'ファンになった時期' };
+  var LANG = 'ja';
+  (function(){
+    var s = null; try{ s = localStorage.getItem('kara20-lang'); }catch(e){}
+    var nav = (navigator.language || '').toLowerCase();
+    LANG = (s && T[s]) ? s : nav.indexOf('ko') === 0 ? 'ko' : nav.indexOf('ja') === 0 ? 'ja' : 'en';
+  })();
+  function tr(k, v){
+    var s = (T[LANG] && T[LANG][k] != null) ? T[LANG][k] : T.ja[k];
+    if(v) Object.keys(v).forEach(function(x){ s = s.split('{' + x + '}').join(v[x]); });
+    return s;
+  }
+  // 種類（聴きたい曲＝H、好きな曲＝L）で文が変わるもの
+  function suf(){ return CAT === 'love' ? 'L' : 'H'; }
+  function trc(k, v){ return tr(k + suf(), v); }
+  function ordinal(n){ var s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function rankLabel(n){ return tr('rank', { n: n, o: ordinal(n) }); }
+  function li2(map, key){ var m = map[key]; return LANG === 'ja' ? key : (m ? m[LANG === 'en' ? 0 : 1] : null); }
+  var reKana = /[぀-ヿ㐀-鿿]/, reHangul = /[가-힣]/;
+  function names(s){ var a = [s.title].concat(String(s.sub || '').split(' / ')); var out = []; a.forEach(function(x){ x = x.trim(); if(x && out.indexOf(x) < 0) out.push(x); }); return out; }
+  function isLatin(x){ return !reKana.test(x) && !reHangul.test(x); }
+  // 言語ごとの曲名：日本語は今の曲名、英語は英字の名前、韓国語はハングルの名前（なければ英字）
+  function dispTitle(s){
+    if(!s) return '';
+    if(LANG === 'ja') return s.title;
+    var n = names(s), lat = n.filter(isLatin), han = n.filter(function(x){ return reHangul.test(x); });
+    if(LANG === 'ko' && han.length) return han[0];
+    if(isLatin(s.title)) return s.title;
+    return lat[0] || s.title;
+  }
+  function dispSub(s){
+    var d = dispTitle(s), nt = dispNote(s);
+    var list = LANG === 'ja' ? names(s).slice(1) : names(s).filter(function(x){ return x !== d && !reKana.test(x); });
+    // メモに名前が出ている曲（言語違いで曲名が違う曲）は、副題で同じ名前を繰り返さない
+    return list.filter(function(x){ return !nt || nt.indexOf(x) < 0; }).join(' / ');
+  }
+  function dispRelease(s){ var r = li2(REL, s.release); return r == null ? s.release : r; }
+  function dispNote(s){ return s.note ? (li2(NOTE, s.note) || '') : ''; }
+  var byTitle = {}; songs.forEach(function(s){ byTitle[s.title] = s; });
+
+  var picks = [];          // 選んだ曲のID（順位順）
+  var filter = 'all', query = '';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function store(get, val){
+    try{
+      if(get) return JSON.parse(localStorage.getItem(STORE) || 'null');
+      localStorage.setItem(STORE, JSON.stringify(val));
+    }catch(e){ return null; }
+  }
+  var saved = store(true) || {};
+  var editing = false;
+  // 以前の形（聴きたい曲だけ）の記録を「聴きたい曲」に移す
+  if(saved.voted || saved.draft){ saved.hear = saved.hear || {}; if(saved.voted) saved.hear.voted = saved.voted; if(saved.draft) saved.hear.draft = saved.draft; delete saved.voted; delete saved.draft; }
+  saved.hear = saved.hear || {}; saved.love = saved.love || {};
+  if(!saved.token) saved.token = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2,10);
+  store(false, saved);
+  var CAT = (typeof INIT_CAT === 'string' && INIT_CAT === 'love') ? 'love' : 'hear';
+  if(location.hash === '#love') CAT = 'love';
+  function cur(){ return saved[CAT]; }
+  function otherCat(){ return CAT === 'love' ? 'hear' : 'love'; }
+  function loadPicks(){ var d = cur().draft; picks = Array.isArray(d) ? d.filter(function(id){ return byId[id]; }).slice(0,10) : []; }
+  loadPicks();
+
+  function isKR(s){ return s.lang.indexOf('韓国') === 0; }
+  function isJP(s){ return s.lang === '日本語'; }
+  function norm(t){ return String(t).toLowerCase().normalize('NFKC').replace(/[\s・☆!！?？'’\-]/g,''); }
+
+  /* 曲リスト描画 */
+  function renderSongs(){
+    var q = norm(query), box = $('song-list'), frag = document.createDocumentFragment();
+    var list = songs.filter(function(s){
+      if(filter === 'kr' && !isKR(s)) return false;
+      if(filter === 'jp' && !isJP(s)) return false;
+      if(filter === 'lead' && !s.lead) return false;
+      if(filter === 'picked' && picks.indexOf(s.id) < 0) return false;
+      if(q && norm(s.title + s.sub + s.release + dispRelease(s) + s.year + s.note).indexOf(q) < 0) return false;
+      return true;
+    });
+    if(filter === 'picked') list.sort(function(a,b){ return picks.indexOf(a.id) - picks.indexOf(b.id); });
+    var lastYear = null, ul = null, full = picks.length >= 10;
+    list.forEach(function(s){
+      if(filter !== 'picked' && s.year !== lastYear){
+        var h = document.createElement('div'); h.className = 'year'; h.textContent = s.year; frag.appendChild(h);
+        lastYear = s.year; ul = null;
+      }
+      if(!ul){ ul = document.createElement('ul'); ul.className = 'songs'; frag.appendChild(ul); }
+      var idx = picks.indexOf(s.id);
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.className = 'song' + (idx >= 0 ? ' on' : '') + (full ? ' full' : '');
+      b.dataset.id = s.id;
+      b.setAttribute('aria-pressed', idx >= 0 ? 'true' : 'false');
+      var meta = document.createElement('span'); meta.className = 'meta';
+      var t = document.createElement('span'); t.className = 't'; t.textContent = dispTitle(s);
+      if(s.lead){ var bl = document.createElement('span'); bl.className='badge lead'; bl.textContent=tr('kTitle'); t.appendChild(bl); }
+      var bg = document.createElement('span'); bg.className = 'badge ' + (isJP(s) ? 'jp' : 'kr'); bg.textContent = isJP(s) ? tr('kJp') : (s.lang.indexOf('日本') > 0 ? tr('kBoth') : tr('kKr')); t.appendChild(bg);
+      var sub = document.createElement('span'); sub.className = 's';
+      sub.textContent = [dispSub(s), dispRelease(s), dispNote(s)].filter(Boolean).join('　·　');
+      meta.appendChild(t); meta.appendChild(sub);
+      var p = document.createElement('span'); p.className = 'pick'; p.textContent = idx >= 0 ? (idx + 1) : '＋';
+      p.setAttribute('aria-hidden','true');
+      b.appendChild(meta); b.appendChild(p); li.appendChild(b); ul.appendChild(li);
+    });
+    box.innerHTML = '';
+    if(!list.length){
+      var e = document.createElement('p'); e.className = 'empty';
+      e.textContent = filter === 'picked' ? tr('noPicks') : tr('notFound');
+      box.appendChild(e);
+    } else box.appendChild(frag);
+  }
+
+  /* TOP10 描画 */
+  function renderSlots(){
+    var ol = $('slots'); ol.innerHTML = '';
+    for(var i = 0; i < 10; i++){
+      var id = picks[i], li = document.createElement('li');
+      li.className = 'slot' + (id ? '' : ' blank');
+      var r = document.createElement('span'); r.className = 'r'; r.textContent = i + 1;
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = id ? dispTitle(byId[id]) : tr('empty');
+      li.appendChild(r); li.appendChild(n);
+      if(id){
+        li.appendChild(mini('↑', 'up', i, i === 0, tr('up', { t: dispTitle(byId[id]) })));
+        li.appendChild(mini('↓', 'down', i, i === picks.length - 1, tr('down', { t: dispTitle(byId[id]) })));
+        li.appendChild(mini('×', 'del', i, false, tr('remove', { t: dispTitle(byId[id]) })));
+      }
+      ol.appendChild(li);
+    }
+    var left = 10 - picks.length, sb = $('submit');
+    sb.disabled = left > 0;
+    sb.textContent = left > 0 ? tr('left', { n: left }) : tr(editing ? 'readyEdit' : 'ready');
+    $('bar-n').textContent = picks.length;
+    $('bar-go').textContent = left > 0 ? tr('barCheck') : tr('barGo');
+    cur().draft = picks.slice(); store(false, saved);
+  }
+  function mini(label, act, i, dis, aria){
+    var b = document.createElement('button'); b.className = 'mini'; b.textContent = label;
+    b.dataset.act = act; b.dataset.i = i; b.disabled = dis; b.setAttribute('aria-label', aria); return b;
+  }
+  function renderAll(){ renderSongs(); renderSlots(); }
+
+  /* 操作 */
+  $('song-list').addEventListener('click', function(e){
+    var b = e.target.closest('.song'); if(!b) return;
+    var id = b.dataset.id, i = picks.indexOf(id);
+    if(i >= 0) picks.splice(i, 1);
+    else if(picks.length < 10) picks.push(id);
+    else { flash(tr('full'), true); return; }
+    flash('');
+    renderAll();
+  });
+  $('slots').addEventListener('click', function(e){
+    var b = e.target.closest('.mini'); if(!b) return;
+    var i = +b.dataset.i, a = b.dataset.act;
+    if(a === 'del') picks.splice(i, 1);
+    if(a === 'up' && i > 0){ var t = picks[i-1]; picks[i-1] = picks[i]; picks[i] = t; }
+    if(a === 'down' && i < picks.length - 1){ var u = picks[i+1]; picks[i+1] = picks[i]; picks[i] = u; }
+    renderAll();
+  });
+  $('q').addEventListener('input', function(e){ query = e.target.value; renderSongs(); });
+  $('chips').addEventListener('click', function(e){
+    var c = e.target.closest('.chip'); if(!c) return;
+    filter = c.dataset.f;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+    renderSongs();
+  });
+  $('bar-go').addEventListener('click', function(){ $('mine').scrollIntoView({behavior:'smooth', block:'start'}); });
+
+  function flash(text, err){ var m = $('submit-msg'); m.textContent = text; m.className = 'msg' + (text ? (err ? ' err' : ' ok') : ''); }
+
+  /* あなたについて（国籍・年齢・性別・ファンになった時期） */
+  saved.attrs = saved.attrs || {};
+  function renderAbout(){
+    var li = LANG === 'en' ? 1 : LANG === 'ko' ? 2 : 0;
+    ATTR_KEYS.forEach(function(k){
+      var sel = $('a-' + k), v = saved.attrs[k] || '';
+      sel.innerHTML = '';
+      var nm = tr({nat:'aNat', age:'aAge', gender:'aGender', era:'aEra'}[k]); sel.setAttribute('aria-label', nm);
+      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = nm; sel.appendChild(o0);
+      function opt(o, parent){ var op = document.createElement('option'); op.value = o[0]; op.textContent = o[li]; parent.appendChild(op); }
+      if(k === 'nat'){
+        // ファンの多い国・地域を上に、残りは今の言語の順（日本語なら五十音順）で並べる
+        var list = ATTR_OPT.nat, last = list[list.length - 1];
+        var g1 = document.createElement('optgroup'); g1.label = tr('natTop');
+        list.slice(0, NAT_TOP).forEach(function(o){ opt(o, g1); }); sel.appendChild(g1);
+        var g2 = document.createElement('optgroup'); g2.label = tr('natRest');
+        list.slice(NAT_TOP, -1).slice().sort(function(a, b){ return a[li].localeCompare(b[li], LANG); }).forEach(function(o){ opt(o, g2); }); sel.appendChild(g2);
+        opt(last, sel);
+      } else ATTR_OPT[k].forEach(function(o){ opt(o, sel); });
+      if(v && !ATTR_OPT[k].some(function(o){ return o[0] === v; })){ v = ''; delete saved.attrs[k]; store(false, saved); }
+      sel.value = v;
+    });
+  }
+  $('about').addEventListener('change', function(e){
+    var k = e.target.dataset.a; if(!k) return;
+    saved.attrs[k] = e.target.value; e.target.classList.toggle('miss', !e.target.value); store(false, saved);
+  });
+  function aboutOk(){
+    var miss = ATTR_KEYS.filter(function(k){ return !saved.attrs[k]; });
+    ATTR_KEYS.forEach(function(k){ $('a-' + k).classList.toggle('miss', miss.indexOf(k) >= 0); });
+    return !miss.length;
+  }
+
+  /* 投票 */
+  $('submit').addEventListener('click', function(){
+    if(picks.length !== 10) return;
+    if(!aboutOk()){ flash(tr('needAbout'), true); $('about').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    var b = $('submit'); b.disabled = true; b.textContent = tr('sending'); flash('');
+    var c = CAT, sent = picks.slice(), wasEdit = !!saved[c].voted;
+    var payload = { token: saved.token, cat: c, picks: sent, attrs: saved.attrs };
+    call('submitVote', payload, function(r){
+      if(wasEdit) saved[c].edits = (saved[c].edits || 0) + 1;
+      saved[c].voted = sent; saved[c].draft = []; store(false, saved);
+      lastRanking[c] = r;
+      if(c !== CAT) return;
+      editing = false; delete $('share').dataset.ready;
+      showVoteView(); renderRanking(r); showTab('rank');
+    }, function(err){
+      var em = (err && err.message) ? err.message.replace(/^Error:\s*/, '') : '';
+      if(em === '投票の変更は1回までです。'){ saved[c].edits = 1; store(false, saved); }
+      flash(em ? ((LANG !== 'ja' && ERR[em]) ? ERR[em][LANG] : em) : tr('sendFail'), true);
+      renderSlots();
+    });
+  });
+
+  /* ───── シェア ───── */
+  var imgGen = 0;
+  var SH = (typeof SHARE === 'object' && SHARE) ? SHARE : { url: '', tags: '' };
+  if(!SH.url || /\?\!=/.test(String(SH.url))) SH = { url: 'https://script.google.com/macros/s/（公開後のURL）/exec', tags: '' };
+  if(!SH.tags || typeof SH.tags === 'string') SH.tags = {
+    hear: '#KARA_20th_Anniversary #KARA聴きたい曲投票 #KARASIA #KARA #KAMILIA',
+    love: '#KARA_20th_Anniversary #KARA好きな曲投票 #KARASIA #KARA #KAMILIA' };
+  function tags(){ return SH.tags[CAT] || ''; }
+  // 好きな曲のシェアは、開くと「好きな曲」が選ばれた状態になるURLにする
+  function shareUrl(){ return CAT === 'love' ? SH.url + (SH.url.indexOf('?') < 0 ? '?' : '&') + 'c=love' : SH.url; }
+  function myTitles(){ return (cur().voted || []).map(function(id){ return byId[id] ? dispTitle(byId[id]) : id; }); }
+  // 文章は画像の有無にかかわらず同じ。TOP10は画像の中だけに入れる
+  function shareText(){
+    return trc('share', { url: shareUrl(), tags: tags() });
+  }
+  function shMsg(t, err){ var m = $('share-msg'); m.textContent = t; m.className = 'msg' + (t ? (err ? ' err' : ' ok') : ''); }
+  function updateShare(){
+    var text = shareText();
+    $('share-text').textContent = text;
+    $('sh-x').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text);
+    $('sh-threads').href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text);
+    shMsg('');
+    makeImages();
+  }
+  function copyText(done){
+    var text = shareText();
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      if(!ok){ var r = document.createRange(); r.selectNodeContents($('share-text')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      done(ok);
+    }
+    try{ navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); }catch(e){ fallback(); }
+  }
+  $('sh-copy').addEventListener('click', function(){
+    copyText(function(ok){ shMsg(ok ? tr('copied') : tr('copyFail'), !ok); });
+  });
+  // Instagram は外からの投稿画面がないため、文章をコピーして画像の案内を見せる
+  $('sh-insta').addEventListener('click', function(){
+    copyText(function(ok){
+      shMsg(ok ? tr('textCopied') : tr('copyFail'), !ok);
+    });
+  });
+
+  /* Instagram用の画像（1080×1350）を描く */
+  function drawShareImage(kind){
+    var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d');
+    var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#060607'); bg.addColorStop(1, '#121015'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    var sg = g.createRadialGradient(W / 2, -80, 0, W / 2, -80, 900); sg.addColorStop(0, 'rgba(255,236,226,.18)'); sg.addColorStop(1, 'rgba(255,236,226,0)'); g.fillStyle = sg; g.fillRect(0, 0, W, H);
+    // ペンライトの光
+    var seed = 11, rnd = function(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    g.globalCompositeOperation = 'lighter';
+    for(var i = 0; i < 900; i++){
+      var t = Math.pow(rnd(), .7), y = H * (.45 + .6 * t) + (rnd() - .5) * 40, x = rnd() * W, r = 2 + 12 * t * t;
+      var gr = g.createRadialGradient(x, y, 0, x, y, r * 2.4);
+      gr.addColorStop(0, 'rgba(255,240,232,' + (.25 + .5 * t) + ')'); gr.addColorStop(.35, 'rgba(246,190,170,' + (.12 + .25 * t) + ')'); gr.addColorStop(1, 'rgba(246,190,170,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 2.4, 0, 6.29); g.fill();
+    }
+    g.globalCompositeOperation = 'source-over';
+    var veil = g.createLinearGradient(0, 300, 0, H); veil.addColorStop(0, 'rgba(6,6,8,.0)'); veil.addColorStop(.3, 'rgba(6,6,8,.55)'); veil.addColorStop(1, 'rgba(6,6,8,.72)');
+    g.fillStyle = veil; g.fillRect(0, 300, W, H - 300);
+    var pearl = '#F8D6C8', soft = '#C7A3A6', gold = '#E6BC74', L = 96;
+    var serif = '"Bodoni Moda", Didot, "Times New Roman", serif', sans = '"Zen Kaku Gothic New", "Noto Sans KR", "Hiragino Sans", "Apple SD Gothic Neo", "Yu Gothic", sans-serif';
+    function fit(text, font, size, maxW){ var s = size; g.font = font.replace('{s}', s); while(g.measureText(text).width > maxW && s > 20){ s -= 2; g.font = font.replace('{s}', s); } }
+    g.textBaseline = 'alphabetic';
+    g.fillStyle = pearl; g.font = '500 26px ' + sans; if('letterSpacing' in g) g.letterSpacing = '8px';
+    g.fillText('KARA · 20th ANNIVERSARY CONCERT', L, 120); if('letterSpacing' in g) g.letterSpacing = '0px';
+    var tg = g.createLinearGradient(L, 150, L + 260, 360); tg.addColorStop(0, '#FFE6DB'); tg.addColorStop(.5, '#F6C9B8'); tg.addColorStop(1, gold);
+    g.fillStyle = tg; g.font = 'italic 400 230px ' + serif; g.fillText('20', L - 10, 340);
+    g.fillStyle = pearl; g.font = 'italic 400 54px ' + serif; g.fillText(kind === 'no1' ? 'My No.1' : 'My Top 10', L + 300, 250);
+    fit(trc('imgTitle'), '700 {s}px ' + sans, 38, W - L - 300 - 40); g.fillText(trc('imgTitle'), L + 300, 315);
+    if(kind === 'no1'){
+      var top = myTitles()[0] || '';
+      var glow = g.createRadialGradient(W / 2, 760, 0, W / 2, 760, 520);
+      glow.addColorStop(0, 'rgba(255,226,212,.16)'); glow.addColorStop(1, 'rgba(255,226,212,0)');
+      g.fillStyle = glow; g.fillRect(0, 380, W, 760);
+      g.textAlign = 'center';
+      g.fillStyle = soft; g.font = '500 40px ' + sans; g.fillText(trc('imgNo1'), W / 2, 560);
+      g.fillStyle = gold; g.font = 'italic 400 64px ' + serif; g.fillText('No.1', W / 2, 650);
+      var tg2 = g.createLinearGradient(0, 700, 0, 860); tg2.addColorStop(0, '#FFF1EA'); tg2.addColorStop(1, '#F6C9B8');
+      g.fillStyle = tg2; fit(top, '700 {s}px ' + sans, 150, W - L * 2); g.fillText(top, W / 2, 830);
+      g.fillStyle = soft; fit(releaseLine(), '500 {s}px ' + sans, 36, W - L * 2); g.fillText(releaseLine(), W / 2, 910);
+      g.fillStyle = 'rgba(248,214,200,.3)'; g.fillRect(W / 2 - 60, 970, 120, 2);
+      g.textAlign = 'left';
+    } else {
+      var t = myTitles(), y0 = 445, rowH = 74;
+      t.forEach(function(title, i){
+        var y = y0 + i * rowH;
+        g.fillStyle = i === 0 ? gold : pearl; g.font = 'italic 400 54px ' + serif;
+        g.textAlign = 'right'; g.fillText(String(i + 1), L + 70, y + 46); g.textAlign = 'left';
+        g.fillStyle = pearl; fit(title, '700 {s}px ' + sans, i === 0 ? 50 : 42, W - L * 2 - 110); g.fillText(title, L + 110, y + 44);
+        if(i < 9){ g.fillStyle = 'rgba(248,214,200,.14)'; g.fillRect(L + 110, y + rowH - 12, W - L * 2 - 110, 1); }
+      });
+    }
+    g.fillStyle = soft; var foot = tr('imgFoot') + '　' + tags().split(' ').slice(0, 3).join(' '); fit(foot, '500 {s}px ' + sans, 28, W - L * 2); g.fillText(foot, L, H - 80);
+    return c;
+  }
+  // 2枚の画像を今の言語で作る。言語を切り替えたら、作りかけの古い画像は捨てる
+  function makeImages(){
+    var gen = ++imgGen;
+    ['top10', 'no1'].forEach(function(k){ var im = $('img-' + k); im.removeAttribute('src'); im.alt = tr('imgMaking'); });
+    var loads = [];
+    try{
+      loads = [document.fonts.load('italic 400 54px "Bodoni Moda"', 'MyTopRequestNo.120'),
+               document.fonts.load('700 42px "Zen Kaku Gothic New"', myTitles().join('') + trc('imgTitle')),
+               document.fonts.load('700 42px "Noto Sans KR"', myTitles().join('') + trc('imgTitle') + trc('imgNo1') + tr('imgFoot')),
+               document.fonts.load('500 28px "Zen Kaku Gothic New"', 'KARA·20thANNIVERSARYCONCERT' + tr('imgFoot') + trc('imgNo1') + tags() + releaseLine()),
+               document.fonts.load('500 28px "Noto Sans KR"', tr('imgFoot') + trc('imgNo1') + tags() + releaseLine())];
+    }catch(e){}
+    Promise.all(loads).catch(function(){}).then(function(){
+      if(gen !== imgGen) return;
+      $('img-top10').src = drawShareImage('top10').toDataURL('image/png'); $('img-top10').alt = trc('altTop10');
+      $('img-no1').src = drawShareImage('no1').toDataURL('image/png'); $('img-no1').alt = trc('altNo1');
+    });
+  }
+  function releaseLine(){
+    var s = byId[(cur().voted || [])[0]];
+    if(!s) return '';
+    var r0 = dispRelease(s), rel = r0 && r0.toLowerCase() !== dispTitle(s).toLowerCase() ? r0 : '';
+    return [dispSub(s), rel, s.year].filter(Boolean).join(' · ');
+  }
+  $('imgs').addEventListener('click', function(e){
+    var b = e.target.closest('[data-save]'); if(!b) return;
+    var src = $('img-' + b.dataset.save).src; if(!src) return;
+    var a = document.createElement('a'); a.href = src; a.download = 'KARA20th_' + (CAT === 'love' ? 'Favorite_' : 'WantToHear_') + (b.dataset.save === 'no1' ? 'MyNo1' : 'MyTop10') + '_' + LANG + '.png';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+
+  // 投票タブの表示：今の種類に投票済みなら選んだTOP10、まだなら曲リスト
+  function showVoteView(){
+    var v = !!cur().voted && !editing;
+    $('voted').hidden = !v; $('vote-ui').hidden = v; $('edit-cancel').hidden = !editing; $('edit-warn').hidden = !editing;
+    var usedEdit = (cur().edits || 0) >= 1;
+    $('edit-vote').hidden = usedEdit; $('edit-done').hidden = !usedEdit;
+    $('bar').hidden = $('view-vote').hidden || v;
+    $('vote-other').hidden = !!saved[otherCat()].voted;
+    ['hear', 'love'].forEach(function(c){ document.querySelector('[data-ck="' + c + '"]').hidden = !saved[c].voted; });
+    if(!v) return;
+    var ol = $('voted-list'); ol.innerHTML = '';
+    cur().voted.forEach(function(id){ var li = document.createElement('li'); li.textContent = byId[id] ? dispTitle(byId[id]) : id; ol.appendChild(li); });
+  }
+  $('go-rank').addEventListener('click', function(){ showTab('rank'); });
+  // 投票の修正：前回のTOP10を読み込んで選び直す（送ると同じ票が上書きされる）
+  $('edit-vote').addEventListener('click', function(){
+    if((cur().edits || 0) >= 1) return;
+    editing = true; picks = cur().voted.slice(); flash('');
+    showVoteView(); renderAll();
+    $('mine').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  $('edit-cancel').addEventListener('click', function(){ editing = false; picks = []; renderAll(); showVoteView(); });
+  $('vote-other').addEventListener('click', function(){ setCat(otherCat()); showTab('vote'); });
+  $('how-link').addEventListener('click', function(){ $('how').scrollIntoView({behavior:'smooth', block:'start'}); });
+  $('lock-go').addEventListener('click', function(){ showTab('vote'); });
+  $('preview-reset').addEventListener('click', function(){ delete cur().voted; delete cur().edits; cur().draft = []; store(false, saved); location.reload(); });
+
+  /* ランキング */
+  var lastRanking = {};      // 種類ごとの最後に受け取ったランキング
+  function renderRanking(r){
+    if(!r) return;
+    $('total').textContent = r.total == null ? '' : r.total;
+    var locked = !!r.locked;
+    $('total-box').hidden = locked;   // 投票前は人数も見せない
+    $('rank-lock').hidden = !locked; $('rank-body').hidden = locked;
+    $('refresh').hidden = locked;
+    $('share').hidden = locked || !cur().voted;
+    if(!locked && cur().voted && !$('share').dataset.ready){ $('share').dataset.ready = '1'; updateShare(); }
+    if(locked){ $('updated').textContent = ''; return; }
+    var d = new Date(r.updated);
+    $('updated').textContent = isNaN(d) ? '' : tr('asOf', { t: d.toLocaleString(tr('locale'), {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}) });
+    var ol = $('rank-list'); ol.innerHTML = '';
+    $('rank-empty').hidden = r.items.length > 0;
+    var max = r.items.length ? r.items[0].points : 1;
+    r.items.forEach(function(it){
+      var li = document.createElement('li'); li.className = 'ri' + (it.rank <= 3 ? ' top' + it.rank : '');
+      var no = document.createElement('div'); no.className = 'no'; no.textContent = it.rank;
+      var m = document.createElement('div');
+      var song = byTitle[it.title]; var t = document.createElement('div'); t.className = 't'; t.textContent = song ? dispTitle(song) : it.title;
+      var s = document.createElement('div'); s.className = 's'; s.textContent = [song ? dispRelease(song) : it.release, it.year].filter(Boolean).join(' · ');
+      var bd = document.createElement('div'); bd.className = 'bd';
+      var rk = it.ranks || [it.firsts || 0, 0, 0];
+      [1, 2, 3].forEach(function(r, i){ var sp = document.createElement('span'); sp.textContent = tr('bd', { r: rankLabel(r), n: rk[i] || 0 }); bd.appendChild(sp); });
+      m.appendChild(t); m.appendChild(s); m.appendChild(bd);
+      var pt = document.createElement('div'); pt.className = 'pt';
+      [[it.points, tr('pts')], [it.votes, tr('votes')]].forEach(function(x){
+        var sp = document.createElement('span'); var b = document.createElement('b'); b.textContent = x[0];
+        sp.appendChild(b); sp.appendChild(document.createTextNode(x[1])); pt.appendChild(sp);
+      });
+      var trk = document.createElement('div'); trk.className = 'track'; var bar = document.createElement('i'); bar.style.width = Math.max(2, it.points / max * 100) + '%'; trk.appendChild(bar);
+      li.appendChild(no); li.appendChild(m); li.appendChild(pt); li.appendChild(trk);
+      ol.appendChild(li);
+    });
+  }
+  function loadRanking(){
+    $('refresh').disabled = true;
+    var c = CAT;
+    call('getRanking', { token: saved.token || '', cat: c }, function(r){ lastRanking[c] = r; if(c === CAT) renderRanking(r); $('refresh').disabled = false; },
+      function(){ if(c === CAT) $('updated').textContent = tr('loadFail'); $('refresh').disabled = false; });
+  }
+  $('refresh').addEventListener('click', loadRanking);
+
+  /* タブ */
+  var timer = null, curTab = 'vote';
+  function showTab(name, keepScroll){
+    curTab = name;
+    ['vote', 'rank', 'req', 'admin'].forEach(function(t){ $('tab-' + t).setAttribute('aria-selected', name === t); $('view-' + t).hidden = name !== t; });
+    if(name === 'admin' && !adminData) loadAdmin();
+    if(name === 'req') loadRequests();
+    $('bar').hidden = name !== 'vote' || (!!cur().voted && !editing);
+    clearInterval(timer);
+    if(name === 'rank'){ loadRanking(); if(cur().voted) timer = setInterval(function(){ if(!document.hidden) loadRanking(); }, 30000); }
+    if(!keepScroll) window.scrollTo(0, 0);
+  }
+  // 種類（聴きたい曲・好きな曲）の切り替え
+  function setCat(c){
+    if(c === CAT) return;
+    CAT = c; editing = false; flash(''); loadPicks();
+    delete $('share').dataset.ready;
+    applyCatTexts(); renderAll(); showVoteView();
+    if(adminData) renderAdmin();
+    if(lastRanking[CAT]) renderRanking(lastRanking[CAT]);
+    else { $('total').textContent = ''; $('total-box').hidden = true; $('rank-list').innerHTML = ''; $('rank-empty').hidden = true; $('share').hidden = true; $('rank-lock').hidden = true; $('updated').textContent = ''; }
+    showTab(curTab, true);
+  }
+  $('cats').addEventListener('click', function(e){ var b = e.target.closest('button[data-c]'); if(b) setCat(b.dataset.c); });
+  function applyCatTexts(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-c]'), function(el){ el.textContent = trc(el.dataset.i18nC); });
+    Array.prototype.forEach.call(document.querySelectorAll('#cats button'), function(b){ b.setAttribute('aria-pressed', b.dataset.c === CAT ? 'true' : 'false'); });
+  }
+  $('tab-vote').addEventListener('click', function(){ showTab('vote'); });
+  $('tab-rank').addEventListener('click', function(){ showTab('rank'); });
+  $('tab-admin').addEventListener('click', function(){ showTab('admin'); });
+  $('tab-req').addEventListener('click', function(){ showTab('req'); });
+
+  /* サーバー呼び出し（Apps Script 上でなければプレビュー用の仮データ） */
+  function call(fn, arg, ok, ng){
+    if(API){
+      fetch(API, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ fn:fn, arg:arg }) })
+        .then(function(r){ return r.json(); })
+        .then(function(j){ if(j.ok) ok(j.data); else ng({ message: j.error }); })
+        .catch(function(){ ng({ message: tr('reqFail') }); });
+      return;
+    }
+    if(IS_GAS){
+      var r = google.script.run.withSuccessHandler(ok).withFailureHandler(ng);
+      return arg === null ? r[fn]() : r[fn](arg);
+    }
+    if(fn === 'getRequests'){ setTimeout(function(){ ok(mockRequests()); }, 200); return; }
+    if(fn === 'submitRequest'){ setTimeout(function(){ var m = mockRequests(); if(m.left <= 0){ ng({ message:'リクエストは1日5件までです。また明日送ってください。' }); return; } m.pending = (m.pending || 0) + 1; m.left--; ok({ ok:true, pending:m.pending, left:m.left }); }, 300); return; }
+    if(fn === 'toggleLike'){ setTimeout(function(){ var m = mockRequests(), it = m.items.filter(function(x){ return x.id === arg.id; })[0]; ok({ id:arg.id, likes:it.likes, liked:m.liked.indexOf(arg.id) >= 0 }); }, 250); return; }
+    if(fn === 'getAdminData'){ setTimeout(function(){ if(arg === 'preview' || arg === 'test') ok(mockAdmin()); else ng({ message:'管理用の合言葉が違います。' }); }, 300); return; }
+    $('preview-note').hidden = false;
+    var c = (arg && arg.cat) || 'hear';
+    if(fn === 'submitVote' && saved[c].voted && (saved[c].edits || 0) >= 1){ setTimeout(function(){ ng({ message: '投票の変更は1回までです。' }); }, 300); return; }
+    setTimeout(function(){ var r = mockRanking(fn === 'submitVote' ? arg.picks : (saved[c].voted || null), c); ok(fn === 'getRanking' && !saved[c].voted ? {locked:true} : r); }, 300);
+  }
+  function mockRanking(extra, c){
+    var seed = c === 'love' ? 19 : 7, rnd = function(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    var pool = songs.filter(function(s){ return s.lead; }).concat(songs.slice(0, 30));
+    var votes = [];
+    for(var v = 0; v < 24; v++){
+      var pick = [];
+      while(pick.length < 10){ var s = pool[Math.floor(Math.pow(rnd(), 1.8) * pool.length)]; if(pick.indexOf(s.id) < 0) pick.push(s.id); }
+      votes.push(pick);
+    }
+    if(extra) votes.push(extra);
+    var tally = {};
+    votes.forEach(function(p){ p.forEach(function(id, i){ var t = tally[id] || (tally[id] = {points:0, votes:0, firsts:0, ranks:[0,0,0]}); t.points += 10 - i; t.votes++; if(!i) t.firsts++; if(i < 3) t.ranks[i]++; }); });
+    var items = Object.keys(tally).map(function(id){ var s = byId[id]; return {title:s.title, release:s.release, year:s.year, points:tally[id].points, votes:tally[id].votes, firsts:tally[id].firsts, ranks:tally[id].ranks}; })
+      .sort(function(a,b){ return b.points - a.points || b.firsts - a.firsts || b.votes - a.votes; });
+    var prev = null; items.forEach(function(it, i){ it.rank = prev && prev.points === it.points && prev.firsts === it.firsts ? prev.rank : i + 1; prev = it; });
+    return {total: votes.length, items: items, updated: new Date().toISOString()};
+  }
+
+
+  /* ───────── 作成者用の集計（?admin=合言葉） ─────────
+     サーバーからは投票シートと投票履歴をそのまま受け取り、ここで集計する。画面は日本語のみ */
+  var ADMIN_KEY_IN = (typeof ADMIN === 'string' && ADMIN) ? ADMIN : (!IS_GAS && location.hash === '#admin' ? 'preview' : '');
+  var adminData = null, admF = { nat:'', age:'', gender:'', era:'' }, admAll = false, admLoading = false;
+  var MIN_N = 5;   // これより少ない人数の集まりは表示しない
+  var SERIES = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181'];   // 推移グラフの5色（暗い背景用。色の見分けやすさを確認済み）
+  var AI = { nat:13, age:14, gender:15, era:16 };                           // 投票の行の中の属性の位置
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  function pct(n, d){ return d ? Math.round(n / d * 1000) / 10 + '%' : '–'; }
+
+  function loadAdmin(){
+    if(admLoading) return; admLoading = true;
+    $('adm-status').textContent = '読み込み中…';
+    call('getAdminData', ADMIN_KEY_IN, function(d){ admLoading = false; adminData = d; renderAdmin(); },
+      function(err){ admLoading = false; var m = (err && err.message) ? err.message.replace(/^Error:\s*/, '') : ''; $('adm-status').innerHTML = '<span class="adm-err">' + esc(m || '読み込めませんでした。「最新にする」を押してください。') + '</span>'; });
+  }
+  $('adm-refresh').addEventListener('click', loadAdmin);
+  // 投票後の画面で合言葉を入れて集計を開く（合言葉はサーバーで照合。ページには保存しない）
+  $('adm-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var key = $('adm-key').value.trim().normalize('NFKC'), msg = $('adm-key-msg'), btn = $('adm-form').querySelector('button');
+    if(!key) return;
+    btn.disabled = true; msg.textContent = ''; msg.className = 'msg';
+    call('getAdminData', key, function(d){
+      btn.disabled = false; $('adm-key').value = '';
+      ADMIN_KEY_IN = key; adminData = d; $('tab-admin').hidden = false; showTab('admin'); renderAdmin();
+    }, function(){
+      btn.disabled = false; msg.textContent = tr('admBad'); msg.className = 'msg err';
+    });
+  });
+
+  function passF(r, skip){ return ATTR_KEYS.every(function(k){ return k === skip || !admF[k] || r[AI[k]] === admF[k]; }); }
+  function rowsOf(c, skip){ return (adminData && adminData[c] || []).filter(function(r){ return passF(r, skip); }); }
+  // 投票の行（2〜11列目が1〜10位）から得点と内訳を数える
+  function tally(rows){
+    var t = {};
+    rows.forEach(function(r){ for(var i = 0; i < 10; i++){ var title = r[2 + i]; if(!title) continue;
+      var x = t[title] || (t[title] = { title:title, points:0, votes:0, ranks:[0,0,0,0,0,0,0,0,0,0], sum:0 });
+      x.points += 10 - i; x.votes++; x.ranks[i]++; x.sum += i + 1; } });
+    var items = Object.keys(t).map(function(k){ var x = t[k]; x.avg = x.sum / x.votes; return x; })
+      .sort(function(a, b){ return b.points - a.points || b.ranks[0] - a.ranks[0] || b.votes - a.votes; });
+    var prev = null; items.forEach(function(x, i){ x.rank = prev && prev.points === x.points && prev.ranks[0] === x.ranks[0] ? prev.rank : i + 1; prev = x; });
+    return items;
+  }
+
+  function renderAdmin(){
+    if(!adminData) return;
+    var d = adminData, catName = CAT === 'love' ? '好きな曲' : '聴きたい曲';
+    var up = new Date(d.updated);
+    $('adm-status').textContent = '表示中：' + catName + '　／　' + (isNaN(up) ? '' : up.toLocaleString('ja-JP', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}) + ' 時点');
+    // 数字のまとめ
+    var hearT = {}, both = 0; (d.hear || []).forEach(function(r){ hearT[r[1]] = 1; });
+    (d.love || []).forEach(function(r){ if(hearT[r[1]]) both++; });
+    var edited = (d.hear || []).concat(d.love || []).filter(function(r){ return r[12] > 0; }).length;
+    var tiles = [[(d.hear || []).length, '聴きたい曲の投票'], [(d.love || []).length, '好きな曲の投票'], [both, '両方に投票した人'], [edited, '変更された投票']];
+    var tw = $('adm-tiles'); tw.innerHTML = '';
+    tiles.forEach(function(t){ var x = el('div', 'tile'); x.appendChild(el('b', '', t[0])); x.appendChild(el('span', '', t[1])); tw.appendChild(x); });
+    renderFilters();
+    // 絞り込んで5票未満になったら、投票した人を守るため集計を出さない
+    var few = ATTR_KEYS.some(function(k){ return admF[k]; }) && rowsOf(CAT).length < MIN_N;
+    $('adm-few').hidden = !few;
+    Array.prototype.forEach.call(document.querySelectorAll('#view-admin .adm-sec'), function(x){ x.hidden = few; });
+    if(few) return;
+    renderTrend(); renderDist(); renderTable(); renderSeg(); renderCmp(); renderPairs();
+  }
+
+  function renderFilters(){
+    var box = $('adm-filters'); box.innerHTML = '';
+    ATTR_KEYS.forEach(function(k){
+      var lb = el('label', '', ATTR_NAME[k]), sel = document.createElement('select');
+      var o0 = el('option', '', 'すべて'); o0.value = ''; sel.appendChild(o0);
+      ATTR_OPT[k].forEach(function(o){ var op = el('option', '', o[0]); op.value = o[0]; sel.appendChild(op); });
+      sel.value = admF[k];
+      sel.addEventListener('change', function(){ admF[k] = sel.value; renderAdmin(); });
+      lb.appendChild(sel); box.appendChild(lb);
+    });
+    var n = rowsOf(CAT).length, all = (adminData[CAT] || []).length;
+    box.appendChild(el('div', 'count', '対象：' + n + ' / ' + all + '票'));
+  }
+
+  function renderDist(){
+    var all = adminData[CAT] || [], rows = rowsOf(CAT);
+    $('adm-dist-note').textContent = '絞り込み後の' + rows.length + '票の内訳です。';
+    var box = $('adm-dist'); box.innerHTML = '';
+    ATTR_KEYS.forEach(function(k){
+      var w = el('div', 'dist'); w.appendChild(el('h4', '', ATTR_NAME[k]));
+      var cnt = {}, max = 0; rows.forEach(function(r){ var v = r[AI[k]] || '（未回答）'; cnt[v] = (cnt[v] || 0) + 1; });
+      var keys = ATTR_OPT[k].map(function(o){ return o[0]; }).concat(['（未回答）']).filter(function(v){ return cnt[v]; });
+      keys.forEach(function(v){ max = Math.max(max, cnt[v]); });
+      keys.forEach(function(v){
+        var row = el('div', 'drow'); row.title = v + '：' + cnt[v] + '票（' + pct(cnt[v], rows.length) + '）';
+        row.appendChild(el('span', 'lb', v));
+        var bx = el('span', 'bx'), bar = el('i'); bar.style.width = (cnt[v] / max * 100) + '%'; bx.appendChild(bar); row.appendChild(bx);
+        row.appendChild(el('span', 'v', cnt[v] + ' · ' + pct(cnt[v], rows.length))); w.appendChild(row);
+      });
+      if(!keys.length) w.appendChild(el('p', 'adm-note', 'まだありません'));
+      box.appendChild(w);
+    });
+  }
+
+  function renderTable(){
+    var items = tally(rowsOf(CAT)), box = $('adm-table'); box.innerHTML = '';
+    if(!items.length){ box.appendChild(el('p', 'adm-note', 'まだ投票がありません。')); $('adm-more').hidden = true; return; }
+    var show = admAll ? items : items.slice(0, 30);
+    $('adm-more').hidden = items.length <= 30; $('adm-more').textContent = admAll ? '上位30曲だけ表示' : 'すべての曲を表示（' + items.length + '曲）';
+    var max = 1; show.forEach(function(x){ x.ranks.forEach(function(v){ max = Math.max(max, v); }); });
+    var h = '<table><thead><tr><th>順位</th><th class="l sticky">曲</th><th>得点</th><th>票数</th><th>平均順位</th>';
+    for(var i = 1; i <= 10; i++) h += '<th>' + i + '位</th>';
+    h += '</tr></thead><tbody>';
+    show.forEach(function(x){
+      h += '<tr><td>' + x.rank + '</td><td class="l song sticky" title="' + esc(x.title) + '">' + esc(x.title) + '</td><td>' + x.points + '</td><td>' + x.votes + '</td><td>' + x.avg.toFixed(1) + '</td>';
+      x.ranks.forEach(function(v, i){
+        var a = v ? .12 + .7 * v / max : 0;
+        h += '<td class="h" style="background-color:rgba(233,184,166,' + a.toFixed(2) + ');color:' + (a > .5 ? '#1C0B15' : 'inherit') + '" title="' + esc(x.title) + '：' + (i + 1) + '位に' + v + '人">' + (v || '') + '</td>';
+      });
+      h += '</tr>';
+    });
+    box.innerHTML = h + '</tbody></table>';
+  }
+  $('adm-more').addEventListener('click', function(){ admAll = !admAll; renderTable(); });
+
+  function renderSeg(){
+    var dim = $('adm-seg-dim').value, box = $('adm-seg'); box.innerHTML = '';
+    ATTR_OPT[dim].forEach(function(o){
+      var v = o[0], rows = rowsOf(CAT, dim).filter(function(r){ return r[AI[dim]] === v; });
+      if(!rows.length) return;
+      var w = el('div', 'sgc'), hd = el('h4', '', v); hd.appendChild(el('small', '', rows.length + '票')); w.appendChild(hd);
+      if(rows.length < MIN_N){ w.appendChild(el('p', 'few', '5票未満のため表示しません')); box.appendChild(w); return; }
+      var ol = el('ol'); tally(rows).slice(0, 5).forEach(function(x){ var li = el('li', '', x.title); li.title = x.title + '：' + x.points + '点'; ol.appendChild(li); });
+      w.appendChild(ol);
+      if(rows.length < 10) w.appendChild(el('p', 'few', '人数が少ないので参考程度に'));
+      box.appendChild(w);
+    });
+    if(!box.children.length) box.appendChild(el('p', 'adm-note', 'まだ投票がありません。'));
+  }
+  $('adm-seg-dim').addEventListener('change', renderSeg);
+
+  function renderCmp(){
+    var box = $('adm-cmp'); box.innerHTML = '';
+    if(rowsOf('hear').length < MIN_N || rowsOf('love').length < MIN_N){ box.appendChild(el('p', 'adm-note', 'どちらかのランキングの投票が5票未満のため表示しません。')); return; }
+    var h = tally(rowsOf('hear')), l = tally(rowsOf('love'));
+    if(!h.length || !l.length){ box.appendChild(el('p', 'adm-note', '両方のランキングに投票が集まると表示されます。')); return; }
+    var rh = {}, rl = {}; h.forEach(function(x){ rh[x.title] = x.rank; }); l.forEach(function(x){ rl[x.title] = x.rank; });
+    var outH = h.length + 1, outL = l.length + 1;
+    var titles = {}; h.slice(0, 30).concat(l.slice(0, 30)).forEach(function(x){ titles[x.title] = 1; });
+    var rows = Object.keys(titles).map(function(t){ var a = rh[t] || outH, b = rl[t] || outL; return { t:t, h:rh[t], l:rl[t], diff:a - b }; });
+    function list(title, arr, note){
+      var w = el('div'); w.appendChild(el('h4', '', title)); var ol = el('ol');
+      arr.slice(0, 8).forEach(function(x){ var li = el('li', '', x.t); li.appendChild(el('span', '', note(x))); ol.appendChild(li); });
+      if(!arr.length) w.appendChild(el('p', 'adm-note', '大きな差はありません')); else w.appendChild(ol);
+      return w;
+    }
+    var cols = el('div', 'adm-cols');
+    cols.appendChild(list('好きな曲では上位、聴きたい曲では下位', rows.filter(function(x){ return x.diff >= 3; }).sort(function(a, b){ return b.diff - a.diff; }),
+      function(x){ return '好き ' + (x.l || '圏外') + '位 ／ 聴きたい ' + (x.h || '圏外') + '位'; }));
+    cols.appendChild(list('聴きたい曲では上位、好きな曲では下位', rows.filter(function(x){ return x.diff <= -3; }).sort(function(a, b){ return a.diff - b.diff; }),
+      function(x){ return '聴きたい ' + (x.h || '圏外') + '位 ／ 好き ' + (x.l || '圏外') + '位'; }));
+    box.appendChild(cols);
+    rows.sort(function(a, b){ return (a.h || 999) - (b.h || 999); });
+    var t = '<div class="adm-scroll"><table><thead><tr><th class="l sticky">曲</th><th>聴きたい曲の順位</th><th>好きな曲の順位</th><th>差</th></tr></thead><tbody>';
+    rows.forEach(function(x){
+      var d = x.diff > 0 ? '▼ 好きの方が' + x.diff + '位上' : x.diff < 0 ? '▲ 聴きたいの方が' + (-x.diff) + '位上' : '同じ';
+      t += '<tr><td class="l song sticky" title="' + esc(x.t) + '">' + esc(x.t) + '</td><td>' + (x.h || '圏外') + '</td><td>' + (x.l || '圏外') + '</td><td>' + d + '</td></tr>';
+    });
+    box.insertAdjacentHTML('beforeend', t + '</tbody></table></div>');
+  }
+
+  function renderPairs(){
+    var rows = rowsOf(CAT), n = rows.length, pc = {}, solo = {};
+    rows.forEach(function(r){
+      var ts = r.slice(2, 12).filter(Boolean);
+      ts.forEach(function(a){ solo[a] = (solo[a] || 0) + 1; });
+      for(var i = 0; i < ts.length; i++) for(var j = i + 1; j < ts.length; j++){ var k = ts[i] < ts[j] ? ts[i] + '\u0001' + ts[j] : ts[j] + '\u0001' + ts[i]; pc[k] = (pc[k] || 0) + 1; }
+    });
+    var top = Object.keys(pc).map(function(k){ return [k.split('\u0001'), pc[k]]; }).sort(function(a, b){ return b[1] - a[1]; }).slice(0, 15);
+    var box = $('adm-pairs'); box.innerHTML = '';
+    if(!top.length){ box.appendChild(el('p', 'adm-note', 'まだ投票がありません。')); }
+    else {
+      var t = '<div class="adm-scroll"><table><thead><tr><th>#</th><th class="l">組み合わせ</th><th>人数</th><th>割合</th></tr></thead><tbody>';
+      top.forEach(function(p, i){ t += '<tr><td>' + (i + 1) + '</td><td class="l">' + esc(p[0][0]) + ' × ' + esc(p[0][1]) + '</td><td>' + p[1] + '</td><td>' + pct(p[1], n) + '</td></tr>'; });
+      box.innerHTML = t + '</tbody></table></div>';
+    }
+    // 曲を選ぶと、その曲を選んだ人が一緒に選んだ曲
+    var sel = $('adm-co-song'), keep = sel.value;
+    var order = Object.keys(solo).sort(function(a, b){ return solo[b] - solo[a]; });
+    sel.innerHTML = ''; order.forEach(function(t){ var o = el('option', '', t + '（' + solo[t] + '人）'); o.value = t; sel.appendChild(o); });
+    if(keep && solo[keep]) sel.value = keep;
+    renderCo(rows);
+  }
+  function renderCo(rows){
+    rows = rows || rowsOf(CAT);
+    var song = $('adm-co-song').value, box = $('adm-co'); box.innerHTML = '';
+    if(!song) return;
+    var withS = rows.filter(function(r){ return r.slice(2, 12).indexOf(song) >= 0; }), c = {};
+    withS.forEach(function(r){ r.slice(2, 12).forEach(function(t){ if(t && t !== song) c[t] = (c[t] || 0) + 1; }); });
+    var top = Object.keys(c).sort(function(a, b){ return c[b] - c[a]; }).slice(0, 10);
+    var t = '<div class="adm-scroll"><table><thead><tr><th>#</th><th class="l">「' + esc(song) + '」を選んだ人が一緒に選んだ曲</th><th>人数</th><th>割合</th></tr></thead><tbody>';
+    top.forEach(function(x, i){ t += '<tr><td>' + (i + 1) + '</td><td class="l">' + esc(x) + '</td><td>' + c[x] + '</td><td>' + pct(c[x], withS.length) + '</td></tr>'; });
+    box.innerHTML = t + '</tbody></table></div>';
+  }
+  $('adm-co-song').addEventListener('change', function(){ renderCo(); });
+
+  /* ランキングの推移：投票履歴を時間順にたどり、各時点で「その人の最新の票」から順位を出す */
+  function trendData(){
+    var rows = rowsOf(CAT), ok = {}; rows.forEach(function(r){ ok[r[1]] = 1; });   // 絞り込み後の人＋削除された票は除く
+    var log = (adminData.log || []).filter(function(e){ return e[1] === CAT && ok[e[2]]; })
+      .map(function(e){ return { t:new Date(e[0]).getTime(), tok:e[2], titles:e.slice(3, 13) }; })
+      .filter(function(e){ return !isNaN(e.t); }).sort(function(a, b){ return a.t - b.t; });
+    if(!log.length) return null;
+    var t0 = log[0].t, t1 = log[log.length - 1].t, hourly = t1 - t0 < 3 * 864e5;
+    var step = hourly ? 36e5 : 864e5;
+    function floor(t){ var d = new Date(t); if(hourly) d.setMinutes(0, 0, 0); else d.setHours(0, 0, 0, 0); return d.getTime(); }
+    var buckets = [], b = floor(t0);
+    while(b <= t1){ buckets.push(b); b = hourly ? b + step : new Date(new Date(b).setDate(new Date(b).getDate() + 1)).getTime(); }
+    var state = {}, seen = {}, i = 0, points = [];
+    buckets.forEach(function(bs, bi){
+      var end = bi + 1 < buckets.length ? buckets[bi + 1] : Infinity, fresh = 0;
+      while(i < log.length && log[i].t < end){ if(!seen[log[i].tok]){ seen[log[i].tok] = 1; fresh++; } state[log[i].tok] = log[i].titles; i++; }
+      var rk = {}; tally(Object.keys(state).map(function(k){ return [0, k].concat(state[k]); })).forEach(function(x){ rk[x.title] = { rank:x.rank, points:x.points }; });
+      points.push({ t:bs, ranks:rk, fresh:fresh, total:Object.keys(state).length });
+    });
+    return { hourly:hourly, points:points };
+  }
+  function fmtT(t, hourly){ var d = new Date(t); return hourly ? (d.getMonth() + 1) + '/' + d.getDate() + ' ' + d.getHours() + '時' : (d.getMonth() + 1) + '/' + d.getDate(); }
+
+  function renderTrend(){
+    var box = $('adm-trend'), daily = $('adm-daily'), leg = $('adm-trend-legend');
+    box.innerHTML = ''; daily.innerHTML = ''; leg.innerHTML = '';
+    var td = trendData();
+    if(!td){ box.appendChild(el('p', 'adm-note', '投票履歴がまだありません。')); return; }
+    var pts = td.points, last = pts[pts.length - 1];
+    var top = Object.keys(last.ranks).sort(function(a, b){ return last.ranks[a].rank - last.ranks[b].rank; }).slice(0, 5);
+    top.forEach(function(t, i){ var s = el('span'); var sw = el('i'); sw.style.background = SERIES[i]; s.appendChild(sw); s.appendChild(document.createTextNode(t)); leg.appendChild(s); });
+    var maxR = 10; top.forEach(function(t){ pts.forEach(function(p){ if(p.ranks[t]) maxR = Math.max(maxR, Math.min(p.ranks[t].rank, 20)); }); });
+    var W = Math.max(300, box.clientWidth || 600), H = 260, pl = 34, pr = 16, pt = 10, pb = 26;
+    var xw = W - pl - pr, yh = H - pt - pb;
+    function X(i){ return pl + (pts.length === 1 ? xw / 2 : i / (pts.length - 1) * xw); }
+    function Y(r){ return pt + (Math.min(r, maxR + 1) - 1) / maxR * yh; }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" height="' + H + '" role="img" aria-label="ランキングの推移（今のTOP5）">';
+    [1, 5, 10, 15, 20].filter(function(r){ return r <= maxR; }).forEach(function(r){
+      svg += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(r) + '" y2="' + Y(r) + '" stroke="rgba(255,220,205,.09)"/>';
+      svg += '<text x="' + (pl - 8) + '" y="' + (Y(r) + 4) + '" text-anchor="end" font-size="11" fill="#C7A3A6">' + r + '位</text>';
+    });
+    svg += '<text x="' + (pl - 8) + '" y="' + (Y(maxR + 1) + 4) + '" text-anchor="end" font-size="10" fill="#C7A3A6">圏外</text>';
+    var every = Math.max(1, Math.ceil(pts.length / Math.max(2, Math.floor(xw / 70))));
+    pts.forEach(function(p, i){ if(i % every === 0 || i === pts.length - 1) svg += '<text x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#C7A3A6">' + fmtT(p.t, td.hourly) + '</text>'; });
+    top.slice().reverse().forEach(function(t){
+      var i0 = top.indexOf(t), col = SERIES[i0], d = '';
+      pts.forEach(function(p, i){ var r = p.ranks[t] ? p.ranks[t].rank : maxR + 1; d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(r).toFixed(1); });
+      svg += '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+      pts.forEach(function(p, i){ var r = p.ranks[t] ? p.ranks[t].rank : maxR + 1; svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(r).toFixed(1) + '" r="4" fill="' + col + '" stroke="#121014" stroke-width="2"/>'; });
+    });
+    svg += '<line id="adm-cross" x1="0" x2="0" y1="' + pt + '" y2="' + (H - pb) + '" stroke="rgba(255,220,205,.35)" stroke-dasharray="3 3" visibility="hidden"/>';
+    svg += '<rect id="adm-hit" x="' + pl + '" y="0" width="' + xw + '" height="' + H + '" fill="transparent"/></svg>';
+    box.innerHTML = svg; var tip = el('div', 'tip'); box.appendChild(tip);
+    var cross = box.querySelector('#adm-cross');
+    function hover(ev){
+      var rect = box.getBoundingClientRect(), x = (ev.clientX - rect.left) * W / rect.width;
+      var i = pts.length === 1 ? 0 : Math.max(0, Math.min(pts.length - 1, Math.round((x - pl) / xw * (pts.length - 1)))), p = pts[i];
+      cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('visibility', 'visible');
+      var h = '<b>' + fmtT(p.t, td.hourly) + '（' + p.total + '票）</b>';
+      top.forEach(function(t, k){ var r = p.ranks[t]; h += '<div><i style="background:' + SERIES[k] + '"></i>' + esc(t) + '：' + (r ? r.rank + '位・' + r.points + '点' : '圏外') + '</div>'; });
+      tip.innerHTML = h; tip.style.display = 'block';
+      var px = X(i) / W * rect.width, tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(rect.width - tw, px + 12 + tw > rect.width ? px - tw - 12 : px + 12)) + 'px'; tip.style.top = '8px';
+    }
+    box.addEventListener('pointermove', hover); box.addEventListener('pointerdown', hover);
+    box.addEventListener('pointerleave', function(){ tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); });
+
+    // 投票数の推移（その時間に初めて投票した人数）
+    var DH = 140, maxF = 1; pts.forEach(function(p){ maxF = Math.max(maxF, p.fresh); });
+    var bw = Math.max(2, Math.min(28, xw / pts.length - 2));
+    var s2 = '<svg viewBox="0 0 ' + W + ' ' + DH + '" height="' + DH + '" role="img" aria-label="投票数の推移">';
+    var yh2 = DH - pt - pb;
+    s2 += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + (pt + yh2) + '" y2="' + (pt + yh2) + '" stroke="rgba(255,220,205,.18)"/>';
+    s2 += '<text x="' + (pl - 8) + '" y="' + (pt + 4) + '" text-anchor="end" font-size="11" fill="#C7A3A6">' + maxF + '</text>';
+    pts.forEach(function(p, i){
+      var hgt = p.fresh / maxF * yh2, x = X(i) - bw / 2, y = pt + yh2 - hgt;
+      if(hgt > 0) s2 += '<path d="M' + x + ' ' + (pt + yh2) + 'V' + (y + Math.min(4, hgt)) + 'Q' + x + ' ' + y + ' ' + (x + Math.min(4, bw / 2)) + ' ' + y + 'H' + (x + bw - Math.min(4, bw / 2)) + 'Q' + (x + bw) + ' ' + y + ' ' + (x + bw) + ' ' + (y + Math.min(4, hgt)) + 'V' + (pt + yh2) + 'Z" fill="#E9B8A6"/>';
+      s2 += '<rect x="' + (X(i) - Math.max(bw, 14) / 2) + '" y="0" width="' + Math.max(bw, 14) + '" height="' + DH + '" fill="transparent"><title>' + fmtT(p.t, td.hourly) + '：' + p.fresh + '票（累計' + p.total + '票）</title></rect>';
+      if(i % every === 0 || i === pts.length - 1) s2 += '<text x="' + X(i) + '" y="' + (DH - 6) + '" text-anchor="middle" font-size="11" fill="#C7A3A6">' + fmtT(p.t, td.hourly) + '</text>';
+    });
+    daily.innerHTML = s2 + '</svg>';
+  }
+  var admResize = null;
+  window.addEventListener('resize', function(){ clearTimeout(admResize); admResize = setTimeout(function(){ if(adminData && !$('view-admin').hidden) renderTrend(); }, 200); });
+
+  // プレビュー用の仮データ（Apps Script 上では使わない）
+  function mockAdmin(){
+    var seed = 3, rnd = function(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    function pickW(arr, w){ var s = 0, r = rnd() * w.reduce(function(a, b){ return a + b; }, 0); for(var i = 0; i < arr.length; i++){ s += w[i]; if(r < s) return arr[i]; } return arr[arr.length - 1]; }
+    var W = { nat:[60,14,6,3,2,3,2,1,1,1,1,2], age:[6,22,34,24,10,4], gender:[64,30,2,4], era:[18,30,26,10,4,8,4] };
+    var lead = songs.filter(function(s){ return s.lead; }), rest = songs.filter(function(s){ return !s.lead; });
+    function ballot(love, nat){
+      var pool = (love ? rest.slice(0, 40).concat(lead) : lead.concat(rest.slice(0, 25))).map(function(s){ return s.title; });
+      if(nat === '韓国') pool = pool.slice().reverse();
+      var out = []; while(out.length < 10){ var t = pool[Math.floor(Math.pow(rnd(), 1.9) * pool.length)]; if(out.indexOf(t) < 0) out.push(t); } return out;
+    }
+    var start = Date.now() - 6 * 864e5, data = { hear:[], love:[], log:[], updated:new Date().toISOString() };
+    for(var v = 0; v < 360; v++){
+      var tok = 'm' + v, at = {}; ATTR_KEYS.forEach(function(k){ at[k] = pickW(ATTR_OPT[k].map(function(o){ return o[0]; }), W[k]); });
+      var t = start + Math.pow(rnd(), 1.6) * 6 * 864e5;
+      ['hear', 'love'].forEach(function(c){
+        if(c === 'love' && rnd() < .3) return;
+        var b = ballot(c === 'love', at.nat), t2 = t + rnd() * 36e5, ed = rnd() < .12 ? 1 : 0;
+        data.log.push([new Date(t2).toISOString(), c, tok].concat(b));
+        if(ed){ var b2 = b.slice(); b2.splice(Math.floor(rnd() * 10), 1); b2.push(ballot(c === 'love', at.nat).filter(function(x){ return b2.indexOf(x) < 0; })[0]); b = b2.slice(0, 10);
+          data.log.push([new Date(t2 + 864e5 * rnd()).toISOString(), c, tok].concat(b)); }
+        data[c].push([new Date(t2).toISOString(), tok].concat(b, [ed], ATTR_KEYS.map(function(k){ return at[k]; })));
+      });
+    }
+    return data;
+  }
+
+
+  /* ───────── コンサートへのリクエスト ───────── */
+  var reqData = null, reqSort = 'likes', reqBusy = {};
+  function errText(err, fallback){ var em = (err && err.message) ? err.message.replace(/^Error:\s*/, '') : ''; return em ? ((LANG !== 'ja' && ERR[em]) ? ERR[em][LANG] : em) : tr(fallback); }
+  function reqMsg(t, err){ var m = $('req-msg'); m.textContent = t; m.className = 'msg' + (t ? (err ? ' err' : ' ok') : ''); }
+  function loadRequests(){
+    $('req-refresh').disabled = true;
+    call('getRequests', saved.token || '', function(d){ reqData = d; renderRequests(); $('req-refresh').disabled = false; },
+      function(){ $('req-refresh').disabled = false; reqMsg(tr('loadFail'), true); });
+  }
+  function renderRequests(){
+    if(!reqData) return;
+    var pend = reqData.pending || 0;
+    $('req-pending').hidden = !pend; $('req-pending').textContent = pend ? tr('reqPending', { n: pend }) : '';
+    var left = reqData.left == null ? 5 : reqData.left;
+    $('req-left').hidden = false; $('req-left').textContent = left > 0 ? tr('reqLeft', { n: left }) : tr('reqNoLeft');
+    $('req-send').disabled = left <= 0;
+    var items = (reqData.items || []).slice(), liked = reqData.liked || [];
+    items.sort(reqSort === 'new' ? function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; } : function(a, b){ return b.likes - a.likes || (a.date < b.date ? 1 : -1); });
+    var ul = $('req-list'); ul.innerHTML = '';
+    $('req-empty').hidden = items.length > 0;
+    items.forEach(function(it){
+      var li = document.createElement('li'); li.className = 'req-item';
+      var tx = document.createElement('div'); tx.className = 'tx'; tx.textContent = it.text;
+      var dt = document.createElement('span'); dt.className = 'dt'; dt.textContent = it.date ? it.date.replace(/-/g, '/') : ''; tx.appendChild(dt);
+      var on = liked.indexOf(it.id) >= 0;
+      var b = document.createElement('button'); b.className = 'like'; b.dataset.id = it.id; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', tr(on ? 'reqUnlike' : 'reqLike') + ' (' + it.likes + ')'); b.disabled = !!reqBusy[it.id];
+      var hz = document.createElement('span'); hz.className = 'hz'; hz.textContent = on ? '♥' : '♡';
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = it.likes;
+      b.appendChild(hz); b.appendChild(n);
+      li.appendChild(tx); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  $('req-list').addEventListener('click', function(e){
+    var b = e.target.closest('.like'); if(!b || !reqData) return;
+    var id = b.dataset.id, it = reqData.items.filter(function(x){ return x.id === id; })[0]; if(!it || reqBusy[id]) return;
+    // すぐ見た目を変え、サーバーの結果で確定する
+    var liked = reqData.liked, was = liked.indexOf(id) >= 0;
+    if(was){ liked.splice(liked.indexOf(id), 1); it.likes = Math.max(0, it.likes - 1); } else { liked.push(id); it.likes++; }
+    reqBusy[id] = true; renderRequests();
+    call('toggleLike', { token: saved.token, id: id }, function(r){
+      reqBusy[id] = false; it.likes = r.likes;
+      var i = liked.indexOf(id); if(r.liked && i < 0) liked.push(id); if(!r.liked && i >= 0) liked.splice(i, 1);
+      renderRequests();
+    }, function(err){
+      reqBusy[id] = false;
+      if(was){ liked.push(id); it.likes++; } else { liked.splice(liked.indexOf(id), 1); it.likes = Math.max(0, it.likes - 1); }
+      renderRequests(); reqMsg(errText(err, 'reqFail'), true);
+    });
+  });
+  $('req-text').addEventListener('input', function(){ $('req-count').textContent = $('req-text').value.length + ' / 200'; });
+  $('req-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = $('req-text').value.trim(); if(!text){ reqMsg(ERR['リクエストを入力してください。'] && LANG !== 'ja' ? ERR['リクエストを入力してください。'][LANG] : 'リクエストを入力してください。', true); return; }
+    var b = $('req-send'); b.disabled = true; reqMsg('');
+    call('submitRequest', { token: saved.token, text: text }, function(r){
+      b.disabled = false; $('req-text').value = ''; $('req-count').textContent = '0 / 200';
+      reqMsg(tr('reqSent')); if(reqData){ reqData.pending = r.pending; if(r.left != null) reqData.left = r.left; renderRequests(); }
+    }, function(err){ b.disabled = false; reqMsg(errText(err, 'reqFail'), true); if(/1日5件/.test(String(err && err.message)) && reqData){ reqData.left = 0; renderRequests(); } });
+  });
+  $('req-sort').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-s]'); if(!b) return;
+    reqSort = b.dataset.s;
+    Array.prototype.forEach.call(document.querySelectorAll('#req-sort button'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    renderRequests();
+  });
+  $('req-refresh').addEventListener('click', loadRequests);
+
+  // プレビュー用の仮のリクエスト（Apps Script 上では使わない）
+  var mockReq = null;
+  function mockRequests(){
+    if(mockReq) return mockReq;
+    var t = ['デビュー曲から最新曲までのメドレーが見たい！', 'ミスターのお尻ダンスをKAMILIAと一緒に踊りたい', '日本オリジナル曲のコーナーを作ってほしい', 'ユニット曲（Peek-A-Boo、Dreamlover）をライブで聴きたい',
+             'ペンライトの色をパールピーチで統一する演出', 'ファンが歌うパートがある曲を入れてほしい\nサビを一緒に歌いたいです', '衣装はSTEPの頃みたいな白い衣装が見たい', 'ジェットコースターラブでトロッコに乗ってほしい'];
+    mockReq = { left: 5, items: t.map(function(x, i){ return { id:'R' + i, text:x, date:'2026-11-' + (10 + i), likes:[42, 37, 25, 19, 15, 9, 6, 3][i] }; }), liked: [], pending: 0 };
+    return mockReq;
+  }
+
+  function applyLang(){
+    document.documentElement.lang = LANG;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){ el.textContent = tr(el.dataset.i18n); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function(el){ el.innerHTML = tr(el.dataset.i18nHtml); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'), function(el){ el.placeholder = tr(el.dataset.i18nPh); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'), function(el){ el.setAttribute('aria-label', tr(el.dataset.i18nAria)); });
+    applyCatTexts();
+    Array.prototype.forEach.call(document.querySelectorAll('#scale em[data-rank]'), function(el){ el.textContent = rankLabel(+el.dataset.rank); });
+    $('scale').setAttribute('aria-label', [1,2,3,4,5,6,7,8,9,10].map(function(n){ return rankLabel(n) + ' ' + (11 - n) + tr('pts'); }).join(', '));
+    Array.prototype.forEach.call(document.querySelectorAll('#lang button'), function(b){ b.setAttribute('aria-pressed', b.dataset.l === LANG ? 'true' : 'false'); });
+    renderAll();
+    renderAbout();
+    showVoteView();
+    if(lastRanking[CAT]) renderRanking(lastRanking[CAT]);
+    renderRequests();
+    if(!$('share').hidden) updateShare();
+  }
+  $('lang').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b || b.dataset.l === LANG) return;
+    LANG = b.dataset.l; try{ localStorage.setItem('kara20-lang', LANG); }catch(err){}
+    applyLang();
+  });
+
+  applyLang();
+  showVoteView();
+  if(ADMIN_KEY_IN){ $('tab-admin').hidden = false; showTab('admin'); }
+  else if(location.hash === '#ranking') showTab('rank');
+})();
+</script>
+<script>
+/* 曲リストとシェアの設定をApps Scriptから読み込み、そのあと本体を動かす */
+(function(){
+  function run(){ var sc = document.createElement('script'); sc.textContent = document.getElementById('main-js').textContent; document.body.appendChild(sc); }
+  function fail(){ var p = document.createElement('p'); p.style.cssText = 'position:fixed;left:16px;right:16px;top:16px;z-index:99;padding:12px 16px;border-radius:12px;background:#2a1c1a;color:#ffe8de;font-size:14px';
+    p.textContent = '読み込めませんでした。通信状態を確かめて、ページを再読み込みしてください。 / Failed to load. Please reload. / 불러오지 못했어요. 새로고침해 주세요.'; document.body.appendChild(p); }
+  fetch(API, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ fn:'init' }) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if(!j.ok) throw new Error(j.error); SONGS = j.data.songs; SHARE = j.data.share; run(); })
+    .catch(fail);
+})();
+</script>
+<script>
+/* 背景：暗いコンサート会場。アリーナ席とスタンド席にパールピーチのペンライトが光る（画像は使わず描画） */
+(function(){
+  var cv = document.getElementById('crowd'); if(!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLORS = ['255,214,198','248,196,178','255,232,222','242,176,160','255,246,240'];
+  var WEIGHT = [0,0,0,1,1,2,3,4];               // パールピーチが多め、ときどき白
+  var sprites = COLORS.map(function(c){
+    var s = document.createElement('canvas'); s.width = s.height = 64;
+    var g = s.getContext('2d'), gr = g.createRadialGradient(32,32,0,32,32,32);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.1, 'rgba(' + c + ',1)');
+    gr.addColorStop(.3, 'rgba(' + c + ',.45)'); gr.addColorStop(1, 'rgba(' + c + ',0)');
+    g.fillStyle = gr; g.fillRect(0,0,64,64); return s;
+  });
+  var W, H, dots = [], seed = 5;
+  function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+
+  function build(){
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dots = []; seed = 5;
+    var cx = W / 2, scale = Math.min(1.2, Math.max(.65, W / 1100));
+    // スタンド席（奥・左右へせり上がる弧）とアリーナ席（手前・ほぼ水平）
+    var rows = 44;
+    for(var r = 0; r < rows; r++){
+      var t = r / (rows - 1);
+      var baseY = H * (0.16 + 0.94 * Math.pow(t, 1.35));
+      var sag = H * (0.16 * (1 - t) + 0.02);
+      var gap = (4.5 + 24 * Math.pow(t, 1.7)) * scale;
+      var size = (2.6 + 16 * Math.pow(t, 1.9)) * scale;
+      for(var x = -W * 0.08; x < W * 1.08; x += gap){
+        var jx = x + (rnd() - .5) * gap * .9;
+        var k = (jx - cx) / (W * 0.55);
+        var y = baseY - sag * k * k + (rnd() - .5) * gap * .6;
+        if(rnd() < .08) continue;
+        dots.push({ x: jx, y: y, s: size * (.7 + rnd() * .6), c: WEIGHT[Math.floor(rnd() * WEIGHT.length)],
+          a: .55 + .45 * t, p: jx * 0.007 + r * 0.18 + rnd() * .5, sw: rnd() * .7, sp: .9 + rnd() * .2 });
+      }
+    }
+    buildStage(dpr);
+    draw(0);
+  }
+
+  function draw(time){
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    // ステージの光（上の中央）
+    var sg = ctx.createRadialGradient(W / 2, -H * .05, 0, W / 2, -H * .05, Math.max(W, H) * .7);
+    sg.addColorStop(0, 'rgba(255,236,226,.12)'); sg.addColorStop(.5, 'rgba(255,236,226,.025)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+    // 客席の上にたまる光のもや
+    var mist = ctx.createLinearGradient(0, H * .15, 0, H);
+    mist.addColorStop(0, 'rgba(255,225,212,0)'); mist.addColorStop(.35, 'rgba(255,225,212,.02)'); mist.addColorStop(1, 'rgba(255,225,212,.04)');
+    ctx.fillStyle = mist; ctx.fillRect(0, 0, W, H);
+    // ステージからの照明
+    for(var b = 0; b < 5; b++){
+      var ang = Math.PI / 2 + (b - 2) * 0.32 + Math.sin(time * 0.00022 + b * 1.7) * 0.22;
+      var len = H * 1.4, ox = W / 2 + (b - 2) * W * 0.06, w = 0.045;
+      var g = ctx.createLinearGradient(ox, -10, ox + Math.cos(ang) * len, Math.sin(ang) * len);
+      g.addColorStop(0, 'rgba(255,225,212,.12)'); g.addColorStop(.6, 'rgba(255,225,212,.025)'); g.addColorStop(1, 'rgba(255,225,212,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ox, -10);
+      ctx.lineTo(ox + Math.cos(ang - w) * len, Math.sin(ang - w) * len);
+      ctx.lineTo(ox + Math.cos(ang + w) * len, Math.sin(ang + w) * len); ctx.closePath(); ctx.fill();
+    }
+    // ペンライト：ウェーブのように明るさが流れ、手前ほど大きく揺れる
+    for(var i = 0; i < dots.length; i++){
+      var d = dots[i];
+      // 手元を支点に、ペンライトの先が弧を描いて左右に揺れる（客席全体でほぼそろう）
+      var ang = Math.sin(time * 0.0026 * d.sp + d.sw) * .55;
+      var len = d.s * 2.6;
+      var px = Math.sin(ang) * len, py = (1 - Math.cos(ang)) * len;
+      ctx.globalAlpha = d.a * (.8 + .2 * Math.sin(time * 0.0011 - d.p));
+      ctx.drawImage(sprites[d.c], d.x + px - d.s, d.y + py - d.s, d.s * 2, d.s * 2);
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = .7;
+    if(stageImg) ctx.drawImage(stageImg, stageX, stageY, stageImg.width / Math.min(2, window.devicePixelRatio || 1), stageImg.height / Math.min(2, window.devicePixelRatio || 1));
+    ctx.globalAlpha = 1;
+    // 見出しの文字が読めるよう、左上を少し暗く
+    var vg = ctx.createRadialGradient(Math.min(W * .22, 300), Math.min(H * .2, 170), 0, Math.min(W * .22, 300), Math.min(H * .2, 170), Math.max(420, W * .45));
+    vg.addColorStop(0, 'rgba(6,6,8,.78)'); vg.addColorStop(.6, 'rgba(6,6,8,.45)'); vg.addColorStop(1, 'rgba(6,6,8,0)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  }
+
+  /* ステージと6本のスタンドマイク。「STEP」のMVのような、細い白のスタンドにカプセル形の半透明マイク。
+     build時に1枚の画像に描いておき、毎フレーム貼るだけ */
+  var MIC_TILT = [0, 0, 0, 0, 0, 0];
+  function mic(g, x, y, h, tilt){
+    var u = h / 10;
+    g.save(); g.translate(x, y); g.lineCap = 'round';
+    // 丸い台座
+    var bg = g.createLinearGradient(0, -.5*u, 0, 0);
+    bg.addColorStop(0, 'rgba(255,246,241,.85)'); bg.addColorStop(1, 'rgba(230,200,190,.55)');
+    g.fillStyle = bg; g.beginPath(); g.ellipse(0, -.16*u, .95*u, .22*u, 0, 0, 6.29); g.fill();
+    // 細いポール
+    var pg = g.createLinearGradient(-.08*u, 0, .08*u, 0);
+    pg.addColorStop(0, 'rgba(225,200,192,.8)'); pg.addColorStop(.5, 'rgba(255,250,247,.95)'); pg.addColorStop(1, 'rgba(225,200,192,.8)');
+    g.strokeStyle = pg; g.lineWidth = .14*u;
+    g.beginPath(); g.moveTo(0, -.3*u); g.lineTo(0, -7.3*u); g.stroke();
+    // カプセル形のマイク（半透明で、内側から光る）
+    var mw = .62*u, mh = 1.9*u, top = -7.3*u - mh, r = mw;
+    function capsule(){ g.beginPath(); g.moveTo(-mw, top + r); g.arc(0, top + r, r, Math.PI, 0); g.lineTo(mw, top + mh - r * .55);
+      g.quadraticCurveTo(mw, top + mh, 0, top + mh); g.quadraticCurveTo(-mw, top + mh, -mw, top + mh - r * .55); g.closePath(); }
+    var hg = g.createLinearGradient(-mw, 0, mw, 0);
+    hg.addColorStop(0, 'rgba(240,226,222,.55)'); hg.addColorStop(.35, 'rgba(255,255,255,.92)'); hg.addColorStop(1, 'rgba(232,214,210,.5)');
+    g.fillStyle = hg; capsule(); g.fill();
+    // 上のグリル部分（少し濃い帯）
+    g.save(); capsule(); g.clip();
+    g.fillStyle = 'rgba(190,170,172,.35)'; g.fillRect(-mw, top, mw * 2, mh * .38);
+    g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(-mw, top + mh * .38, mw * 2, .05*u);
+    g.restore();
+    g.restore();
+  }
+  var stageImg = null, stageX = 0, stageY = 0;
+  function buildStage(dpr){
+    var wide = W >= 1020, fh, cx, base;
+    if(wide){
+      var wrapLeft = Math.max(20, (W - 1100) / 2 + 20);
+      fh = 165; cx = Math.min(W - 240, wrapLeft + 840); base = 288;
+    } else {
+      fh = Math.min(140, W * .3); cx = W / 2; base = 210;
+    }
+    var gap = fh * (wide ? .38 : .33), rw = gap * 5 + fh * 3.2, rh = fh * 2.1;
+    var c = document.createElement('canvas'); c.width = Math.round(rw * dpr); c.height = Math.round(rh * dpr);
+    var g = c.getContext('2d'); g.scale(dpr, dpr);
+    var ox = rw / 2, oy = rh - fh * .45;                 // 画像内での床の位置
+    // 逆光
+    var gl = g.createRadialGradient(ox, oy - fh * .55, 0, ox, oy - fh * .55, rw * .52);
+    gl.addColorStop(0, 'rgba(255,236,226,.3)'); gl.addColorStop(.25, 'rgba(255,205,186,.16)');
+    gl.addColorStop(.6, 'rgba(236,150,140,.12)'); gl.addColorStop(1, 'rgba(236,150,140,0)');
+    g.fillStyle = gl; g.fillRect(0, 0, rw, rh);
+    // 床の反射
+    g.save(); g.translate(ox, oy); g.scale(1, .12);
+    var fl = g.createRadialGradient(0, 0, 0, 0, 0, rw * .45);
+    fl.addColorStop(0, 'rgba(255,225,212,.4)'); fl.addColorStop(1, 'rgba(255,225,212,0)');
+    g.fillStyle = fl; g.beginPath(); g.arc(0, 0, rw * .45, 0, 6.29); g.fill(); g.restore();
+    // マイクごとのスポットライト
+    for(var k = 0; k < 6; k++){
+      var mx = ox + (k - 2.5) * gap, half = gap * .62;
+      var cg = g.createLinearGradient(0, 0, 0, oy);
+      cg.addColorStop(0, 'rgba(255,232,222,.01)'); cg.addColorStop(1, 'rgba(255,224,210,.14)');
+      g.fillStyle = cg; g.beginPath(); g.moveTo(mx - gap * .08, 0); g.lineTo(mx + gap * .08, 0);
+      g.lineTo(mx + half, oy); g.lineTo(mx - half, oy); g.closePath(); g.fill();
+      g.save(); g.translate(mx, oy); g.scale(1, .2);
+      var pg = g.createRadialGradient(0, 0, 0, 0, 0, half * 1.1);
+      pg.addColorStop(0, 'rgba(255,238,230,.4)'); pg.addColorStop(1, 'rgba(255,238,230,0)');
+      g.fillStyle = pg; g.beginPath(); g.arc(0, 0, half * 1.1, 0, 6.29); g.fill(); g.restore();
+    }
+    // マイク（別の紙に描いてから、輪郭が光るように重ねる）
+    var f = document.createElement('canvas'); f.width = c.width; f.height = c.height;
+    var fg = f.getContext('2d'); fg.scale(dpr, dpr);
+    for(var m = 0; m < 6; m++) mic(fg, ox + (m - 2.5) * gap, oy, fh * .78, MIC_TILT[m]);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.shadowColor = 'rgba(255,236,228,.55)'; g.shadowBlur = 16 * dpr;
+    g.drawImage(f, 0, 0);
+    stageImg = c; stageX = cx - ox; stageY = base - oy;
+  }
+
+  var last = 0;
+  function loop(ts){
+    if(!document.hidden && ts - last > 33){ draw(ts); last = ts; }
+    requestAnimationFrame(loop);
+  }
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(build, 150); });
+  build();
+  if(!still) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
