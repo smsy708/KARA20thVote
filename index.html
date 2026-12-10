@@ -891,8 +891,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       var id = picks[i], li = document.createElement('li');
       li.className = 'slot' + (id ? '' : ' blank');
       var r = document.createElement('span'); r.className = 'r' + (rn[i] === 1 ? ' g' : ''); r.textContent = rn[i];
-      var tied = (i > 0 && rn[i] === rn[i-1]) || (i < 9 && rn[i] === rn[i+1]);
-      if(tied && id){ var pt = document.createElement('small'); pt.textContent = tr('tiePt', { p: fmtP(sp[i]) }); r.appendChild(pt); }
+      if(id){ var pt = document.createElement('small'); pt.textContent = tr('tiePt', { p: fmtP(sp[i]) }); r.appendChild(pt); }
       var n = document.createElement('span'); n.className = 'n'; n.textContent = id ? dispTitle(byId[id]) : tr('empty');
       li.appendChild(r); li.appendChild(n);
       if(id){
