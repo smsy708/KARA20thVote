@@ -337,6 +337,51 @@ main{padding-block:20px 120px}
 .insta-how ol{margin:0 0 12px;padding-left:1.3em;font-size:13px;color:var(--wine-soft);display:flex;flex-direction:column;gap:6px}
 .preview-note{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:12px;padding:8px 14px;font-size:12.5px;margin-bottom:14px}
 
+/* スマホ：余白と文字を詰めて、1画面の情報量を増やす */
+.how-more{display:none}
+@media (max-width:640px){
+  body{font-size:14px;line-height:1.6}
+  header{padding-bottom:0}
+  .hero{margin:8px 0 6px}
+  .big20{font-size:72px}
+  .lead{font-size:13px}
+  .cats{margin-top:14px;gap:8px}
+  .cats button{padding:8px 12px;border-radius:14px}
+  .tabs{margin-top:14px}
+  main{padding-top:12px}
+  .how{padding:14px 14px 12px;margin-bottom:14px;border-radius:16px}
+  .how h2{font-size:22px;margin-bottom:10px}
+  .how-grid{gap:12px}
+  .how-item p{font-size:12.5px;line-height:1.6}
+  .scale{height:72px;margin-top:8px}
+  .scale i{height:calc(var(--p) * 3.8px)}
+  .how:not(.open) .how-item:not(:first-child){display:none}
+  .how-more{display:inline-block;margin-top:10px;font-size:12.5px}
+  .mine{padding:14px 14px;border-radius:16px}
+  .mine h2{font-size:24px}
+  .mine .hint{margin:6px 0 8px;font-size:11.5px}
+  .slot{min-height:36px;padding:2px}
+  .slot .r{font-size:20px;width:28px}
+  .slot .n{font-size:13px}
+  .mini{width:28px;height:28px}
+  .form{gap:8px;margin-top:10px;padding-top:10px}
+  .tools{gap:8px;padding-block:8px}
+  .search{padding:9px 14px}
+  #song-list{padding:0 12px 10px;border-radius:16px}
+  .year{font-size:26px;margin:16px 0 2px}
+  .song{gap:10px;padding:8px 4px}
+  .song .t{font-size:14px}
+  .song .s{font-size:11.5px}
+  .pick{width:34px;height:34px;font-size:16px}
+  .rank-list{padding:2px 12px}
+  .ri{padding:9px 2px;gap:4px 10px}
+  .ri.top1,.ri.top2,.ri.top3{padding-block:12px}
+  .rank-head{margin-bottom:10px}
+  .share,.req-form{padding:14px;border-radius:16px}
+  .req-item{padding:10px 12px;gap:10px}
+  .req-item .tx{font-size:13.5px;line-height:1.6}
+}
+@media (max-width:640px) and (max-width:1019px){header{padding-top:150px}}
 @media (prefers-reduced-motion:no-preference){.track i{transition:width .7s cubic-bezier(.2,.7,.2,1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -401,6 +446,7 @@ main{padding-block:20px 120px}
           <p data-i18n="how5p">KARAのグループ名義の曲（ユニット曲・イントロ・アウトロを含む）から選べます。日本語版と韓国語版がある曲は、票が分かれて順位に影響が出ないよう、1曲にまとめています。曲名が違うものは「韓国語版「With」と同じ曲」のように書いています。ソロ曲、他のアーティストの曲へのゲスト参加・コラボ曲は対象外です。</p>
         </div>
       </div>
+      <button class="link how-more" id="how-more" type="button" aria-expanded="false" aria-controls="how" data-i18n="howMore">続きを読む（同点のとき・選べる曲など）</button>
     </section>
     <div id="voted" class="done" hidden>
       <h2 data-i18n="votedH">投票ありがとうございました</h2>
@@ -607,7 +653,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       tabReq:'リクエスト', reqSub:'20周年コンサートへのリクエスト', reqP:'見たい演出、衣装、ユニット曲、欲しいグッズなど、コンサートへのリクエスト（妄想）を自由に書いてください。内容は確認してから一覧に載せます。', reqPh:'例：ジヨンジのステージがもう一度見たい', reqSend:'リクエストを送る', reqSent:'送信しました。確認してから一覧に載ります。', reqPending:'あなたのリクエストのうち、確認待ち：{n}件', reqLeft:'今日あと{n}件送れます（1日5件まで）', reqNoLeft:'今日送れるのは5件までです。また明日送ってください。', reqByLikes:'いいね順', reqByNew:'新着順', reqEmpty:'まだ公開されたリクエストはありません。', reqLike:'いいね', reqUnlike:'いいねを取り消す', reqFail:'送信できませんでした。通信状態を確かめて、もう一度押してください。',
       tabAdmin:'秘密のページ', admEntry:'秘密のページ', admEntryP:'後日解禁される合言葉で、秘密のページにご案内します。', admKeyPh:'合言葉', admOpen:'開く', admBad:'合言葉が違います。', aboutH:'あなたについて', aboutP:'傾向を見るためだけに使います。答えたくない項目は「回答しない」を選んでください。', aNat:'国籍', natTop:'ファンの多い国・地域', natRest:'その他の国・地域（五十音順）', aAge:'年齢', aGender:'性別', aEra:'ファン歴', aPick:'選んでください', needAbout:'国籍・年齢・性別・ファン歴を選んでください（答えたくない項目は「回答しない」）。',
       catAria:'ランキングの種類', catHear:'聴きたい曲', catLove:'好きな曲', votedMark:'✓ 投票済み',
-      tabVote:'投票する', tabRank:'ランキング', howSub:'ランキングの決まり方',
+      tabVote:'投票する', tabRank:'ランキング', howSub:'ランキングの決まり方', howMore:'続きを読む（同点のとき・選べる曲など）', howLess:'閉じる',
       how1h:'順位に点数がつきます', how1p:'選んだ10曲には、1位＝10点から10位＝1点まで、順位に応じた点数がつきます。上位に選んだ曲ほど「より聴きたい曲」「より好きな曲」としてランキングに強く反映させるためです。決めきれないときは同じ順位（同率）にでき、その順位たちの点を分け合います（例：1位に2曲なら、10点と9点を合わせて9.5点ずつ）。1人の持ち点の合計（55点）は変わりません。',
       how2h:'全員の点数を合計します', how2p:'曲ごとに、全員がつけた点数を足したものが得点です。得点の高い順に並びます。',
       how2ex:'例：ある曲を、Aさんが1位（10点）、Bさんが3位（8点）、Cさんが10位（1点）に選んだら、10＋8＋1＝<b>19点</b>。',
@@ -645,7 +691,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       tabReq:'Requests', reqSub:'Requests for the 20th Anniversary Concert', reqP:'Write any request (or dream!) for the concert — staging, outfits, unit songs, merch you want and more. Requests appear in the list after they are reviewed.', reqPh:'e.g. I want to see the Jiyoung & Youngji stage again', reqSend:'Send request', reqSent:'Sent! It will appear in the list after review.', reqPending:'Your requests waiting for review: {n}', reqLeft:'You can send {n} more today (up to 5 a day).', reqNoLeft:'You can send up to 5 requests a day. Please try again tomorrow.', reqByLikes:'Most liked', reqByNew:'Newest', reqEmpty:'No requests have been published yet.', reqLike:'Like', reqUnlike:'Remove like', reqFail:"Couldn't send. Check your connection and try again.",
       tabAdmin:'Secret page', admEntry:'Secret page', admEntryP:'A passphrase will be revealed later to unlock the secret page.', admKeyPh:'Passphrase', admOpen:'Open', admBad:'Wrong passphrase.', aboutH:'About you', aboutP:'Used only to see overall trends. Choose “Prefer not to say” for anything you would rather not answer.', aNat:'Nationality', natTop:'Most fans', natRest:'Other countries & regions (A–Z)', aAge:'Age', aGender:'Gender', aEra:'Fan since', aPick:'Select', needAbout:'Please choose your nationality, age, gender and fan since (“Prefer not to say” is OK).',
       catAria:'Ranking type', catHear:'Want to hear', catLove:'Favorites', votedMark:'✓ Voted',
-      tabVote:'Vote', tabRank:'Ranking', howSub:'How the ranking works',
+      tabVote:'Vote', tabRank:'Ranking', howSub:'How the ranking works', howMore:'Read more (ties, eligible songs, etc.)', howLess:'Close',
       how1h:'Each rank earns points', how1p:'Your 10 songs earn points by rank: 10 points for 1st, down to 1 point for 10th. Songs you rank higher count as the ones you want to hear more (or love more), so they weigh more in the ranking. If you can\'t decide, you can tie songs; tied songs share the points of those ranks (e.g. two songs tied for 1st get (10 + 9) / 2 = 9.5 pts each). Your total stays 55 points.',
       how2h:"Everyone's points are added up", how2p:"A song's score is the total of the points everyone gave it. Songs are listed from the highest score.",
       how2ex:'Example: if A ranks a song 1st (10 pts), B ranks it 3rd (8 pts) and C ranks it 10th (1 pt), it gets 10 + 8 + 1 = <b>19 pts</b>.',
@@ -683,7 +729,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       tabReq:'리퀘스트', reqSub:'20주년 콘서트에 바라는 리퀘스트', reqP:'보고 싶은 연출, 의상, 유닛곡, 갖고 싶은 굿즈 등 콘서트에 바라는 리퀘스트(망상)를 자유롭게 적어 주세요. 내용은 확인한 뒤 목록에 올려요.', reqPh:'예: 지영·영지의 무대를 다시 보고 싶어요', reqSend:'리퀘스트 보내기', reqSent:'보냈어요. 확인한 뒤 목록에 올라가요.', reqPending:'확인을 기다리는 내 리퀘스트: {n}건', reqLeft:'오늘 {n}건 더 보낼 수 있어요 (하루 5건까지)', reqNoLeft:'하루에 5건까지 보낼 수 있어요. 내일 다시 보내 주세요.', reqByLikes:'좋아요순', reqByNew:'최신순', reqEmpty:'아직 공개된 리퀘스트가 없어요.', reqLike:'좋아요', reqUnlike:'좋아요 취소', reqFail:'보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',
       tabAdmin:'비밀 페이지', admEntry:'비밀 페이지', admEntryP:'나중에 공개되는 암호로 비밀 페이지에 안내해 드려요.', admKeyPh:'암호', admOpen:'열기', admBad:'암호가 틀렸어요.', aboutH:'당신에 대해', aboutP:'전체 경향을 보는 데만 사용해요. 답하고 싶지 않은 항목은 "응답 안 함"을 골라 주세요.', aNat:'국적', natTop:'팬이 많은 나라·지역', natRest:'기타 나라·지역 (가나다순)', aAge:'나이', aGender:'성별', aEra:'팬 경력', aPick:'선택해 주세요', needAbout:'국적·나이·성별·팬 경력을 골라 주세요 (답하고 싶지 않으면 "응답 안 함").',
       catAria:'랭킹 종류', catHear:'듣고 싶은 곡', catLove:'좋아하는 곡', votedMark:'✓ 투표 완료',
-      tabVote:'투표하기', tabRank:'랭킹', howSub:'랭킹 결정 방법',
+      tabVote:'투표하기', tabRank:'랭킹', howSub:'랭킹 결정 방법', howMore:'더 보기 (동점일 때·선택 가능한 곡 등)', howLess:'닫기',
       how1h:'순위에 따라 점수가 붙어요', how1p:'고른 10곡에는 1위 10점부터 10위 1점까지 순위에 따라 점수가 붙어요. 높은 순위로 고른 곡일수록 "더 듣고 싶은 곡", "더 좋아하는 곡"으로 랭킹에 더 크게 반영하기 위해서예요. 고르기 어려우면 같은 순위(공동 순위)로 할 수 있고, 그 순위들의 점수를 나눠 가져요(예: 1위가 2곡이면 10점과 9점을 합쳐 9.5점씩). 한 사람의 점수 합계(55점)는 변하지 않아요.',
       how2h:'모든 사람의 점수를 더해요', how2p:'곡마다 모든 사람이 준 점수를 더한 것이 득점이에요. 득점이 높은 순서로 정렬돼요.',
       how2ex:'예: 어떤 곡을 A님이 1위(10점), B님이 3위(8점), C님이 10위(1점)로 골랐다면 10＋8＋1＝<b>19점</b>.',
@@ -1168,7 +1214,9 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   });
   $('edit-cancel').addEventListener('click', function(){ editing = false; picks = []; ties = []; renderAll(); showVoteView(); });
   $('vote-other').addEventListener('click', function(){ setCat(otherCat()); showTab('vote'); });
-  $('how-link').addEventListener('click', function(){ $('how').scrollIntoView({behavior:'smooth', block:'start'}); });
+  function setHowOpen(open){ $('how').classList.toggle('open', open); var b=$('how-more'); b.setAttribute('aria-expanded', open?'true':'false'); b.dataset.i18n = open?'howLess':'howMore'; b.textContent = tr(b.dataset.i18n); }
+  $('how-more').addEventListener('click', function(){ setHowOpen(!$('how').classList.contains('open')); });
+  $('how-link').addEventListener('click', function(){ setHowOpen(true); $('how').scrollIntoView({behavior:'smooth', block:'start'}); });
   $('lock-go').addEventListener('click', function(){ showTab('vote'); });
   $('preview-reset').addEventListener('click', function(){ delete cur().voted; delete cur().edits; cur().draft = []; store(false, saved); location.reload(); });
 
