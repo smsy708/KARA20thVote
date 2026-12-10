@@ -112,7 +112,10 @@ main{padding-block:20px 120px}
 .slot{display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 2px;border-bottom:1px solid var(--line)}
 .slot:last-child{border-bottom:0}
 .slot .r{font-family:var(--f-serif);font-style:italic;width:34px;text-align:center;font-size:24px;line-height:1;flex:none}
-.slot:first-child .r{color:var(--gold)}
+.slot .r.g{color:var(--gold)}
+.slot .r small{display:block;font-family:var(--f-sans,inherit);font-style:normal;font-size:10px;opacity:.75;margin-top:2px}
+.mini.tie{font-weight:700}
+.mini.tie[aria-pressed="true"]{background:var(--gold);color:#1C0B15;border-color:var(--gold)}
 .slot .n{flex:1;min-width:0;font-weight:700;font-size:14px;overflow-wrap:anywhere}
 .slot.blank .r{opacity:.35}
 .slot.blank .n{color:var(--wine-soft);font-weight:400;opacity:.6;font-size:13px}
@@ -594,7 +597,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       tabAdmin:'秘密のページ', admEntry:'秘密のページ', admEntryP:'後日解禁される合言葉で、秘密のページにご案内します。', admKeyPh:'合言葉', admOpen:'開く', admBad:'合言葉が違います。', aboutH:'あなたについて', aboutP:'傾向を見るためだけに使います。答えたくない項目は「回答しない」を選んでください。', aNat:'国籍', natTop:'ファンの多い国・地域', natRest:'その他の国・地域（五十音順）', aAge:'年齢', aGender:'性別', aEra:'ファン歴', aPick:'選んでください', needAbout:'国籍・年齢・性別・ファン歴を選んでください（答えたくない項目は「回答しない」）。',
       catAria:'ランキングの種類', catHear:'聴きたい曲', catLove:'好きな曲', votedMark:'✓ 投票済み',
       tabVote:'投票する', tabRank:'ランキング', howSub:'ランキングの決まり方',
-      how1h:'順位に点数がつきます', how1p:'選んだ10曲には、1位＝10点から10位＝1点まで、順位に応じた点数がつきます。上位に選んだ曲ほど「より聴きたい曲」「より好きな曲」としてランキングに強く反映させるためです。',
+      how1h:'順位に点数がつきます', how1p:'選んだ10曲には、1位＝10点から10位＝1点まで、順位に応じた点数がつきます。上位に選んだ曲ほど「より聴きたい曲」「より好きな曲」としてランキングに強く反映させるためです。決めきれないときは同じ順位（同率）にでき、その順位たちの点を分け合います（例：1位に2曲なら、10点と9点を合わせて9.5点ずつ）。1人の持ち点の合計（55点）は変わりません。',
       how2h:'全員の点数を合計します', how2p:'曲ごとに、全員がつけた点数を足したものが得点です。得点の高い順に並びます。',
       how2ex:'例：ある曲を、Aさんが1位（10点）、Bさんが3位（8点）、Cさんが10位（1点）に選んだら、10＋8＋1＝<b>19点</b>。',
       how3h:'同点のときは', how3p:'1位に選んだ人が多い曲が上になります。それも同じなら、選んだ人（票数）が多い曲が上です。どれも同じなら同じ順位です。',
@@ -604,7 +607,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'投票を変更する（1回まで）', editCancel:'変更をやめる', readyEdit:'この10曲に変更する（1回だけ）', editWarn:'投票の変更は1回だけです。送信したあとは、もう変更できません。', editDone:'投票の変更は済んでいます（変更は1回までです）。',
       searchPh:'曲名・アルバム名で検索（例：ミスター、Step、2013）',
       chipAll:'すべて', chipKr:'韓国の曲', chipJp:'日本オリジナル曲', chipLead:'タイトル曲', chipPicked:'選んだ曲',
-      mineSubH:'あなたの聴きたい曲TOP10', mineSubL:'あなたの好きな曲TOP10', hint:'曲をタップすると上から順に入ります。↑↓で順位を入れ替えられます。1位ほど高い点になります。',
+      mineSubH:'あなたの聴きたい曲TOP10', mineSubL:'あなたの好きな曲TOP10', hint:'曲をタップすると上から順に入ります。↑↓で順位を入れ替えられます。決めきれないときは「＝」で、上の曲と同じ順位にできます。', tieA:'「{t}」を上の曲と同じ順位にする', tiePt:'{p}点',
       anon:'名前やメールアドレスは不要です。投票はあとから1回だけ変更できます。',
       previewNote:'これはプレビューです。表示しているのは見た目確認用の仮の投票データです。', previewReset:'プレビューの投票をリセット',
       totalUnit:'人が投票', refresh:'最新にする', shareSub:'投票をシェア',
@@ -632,7 +635,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       tabAdmin:'Secret page', admEntry:'Secret page', admEntryP:'A passphrase will be revealed later to unlock the secret page.', admKeyPh:'Passphrase', admOpen:'Open', admBad:'Wrong passphrase.', aboutH:'About you', aboutP:'Used only to see overall trends. Choose “Prefer not to say” for anything you would rather not answer.', aNat:'Nationality', natTop:'Most fans', natRest:'Other countries & regions (A–Z)', aAge:'Age', aGender:'Gender', aEra:'Fan since', aPick:'Select', needAbout:'Please choose your nationality, age, gender and fan since (“Prefer not to say” is OK).',
       catAria:'Ranking type', catHear:'Want to hear', catLove:'Favorites', votedMark:'✓ Voted',
       tabVote:'Vote', tabRank:'Ranking', howSub:'How the ranking works',
-      how1h:'Each rank earns points', how1p:'Your 10 songs earn points by rank: 10 points for 1st, down to 1 point for 10th. Songs you rank higher count as the ones you want to hear more (or love more), so they weigh more in the ranking.',
+      how1h:'Each rank earns points', how1p:'Your 10 songs earn points by rank: 10 points for 1st, down to 1 point for 10th. Songs you rank higher count as the ones you want to hear more (or love more), so they weigh more in the ranking. If you can\'t decide, you can tie songs; tied songs share the points of those ranks (e.g. two songs tied for 1st get (10 + 9) / 2 = 9.5 pts each). Your total stays 55 points.',
       how2h:"Everyone's points are added up", how2p:"A song's score is the total of the points everyone gave it. Songs are listed from the highest score.",
       how2ex:'Example: if A ranks a song 1st (10 pts), B ranks it 3rd (8 pts) and C ranks it 10th (1 pt), it gets 10 + 8 + 1 = <b>19 pts</b>.',
       how3h:'Ties', how3p:"The song more people ranked 1st comes first. If that's tied too, the song with more votes comes first. If everything is equal, they share the rank.",
@@ -642,7 +645,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'Change my vote (once)', editCancel:'Cancel', readyEdit:'Change to these 10 songs (once only)', editWarn:'You can change your vote only once. After sending, it cannot be changed again.', editDone:'You have already changed your vote (only one change is allowed).',
       searchPh:'Search by song or album (e.g. Mister, Step, 2013)',
       chipAll:'All', chipKr:'Korean songs', chipJp:'Japanese originals', chipLead:'Title tracks', chipPicked:'My picks',
-      mineSubH:'Your Top 10 to hear', mineSubL:'Your Top 10 favorites', hint:'Tap a song to add it from the top. Use ↑↓ to reorder. Higher ranks earn more points.',
+      mineSubH:'Your Top 10 to hear', mineSubL:'Your Top 10 favorites', hint:'Tap a song to add it from the top. Use ↑↓ to reorder. Can\'t decide? Tap "＝" to tie a song with the one above.', tieA:'Tie "{t}" with the song above', tiePt:'{p} pts',
       anon:"No name or email address is needed. You can change your vote once later.",
       previewNote:'This is a preview. The votes shown are sample data for checking the design.', previewReset:'Reset preview vote',
       totalUnit:'people voted', refresh:'Refresh', shareSub:'Share your vote',
@@ -670,7 +673,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       tabAdmin:'비밀 페이지', admEntry:'비밀 페이지', admEntryP:'나중에 공개되는 암호로 비밀 페이지에 안내해 드려요.', admKeyPh:'암호', admOpen:'열기', admBad:'암호가 틀렸어요.', aboutH:'당신에 대해', aboutP:'전체 경향을 보는 데만 사용해요. 답하고 싶지 않은 항목은 "응답 안 함"을 골라 주세요.', aNat:'국적', natTop:'팬이 많은 나라·지역', natRest:'기타 나라·지역 (가나다순)', aAge:'나이', aGender:'성별', aEra:'팬 경력', aPick:'선택해 주세요', needAbout:'국적·나이·성별·팬 경력을 골라 주세요 (답하고 싶지 않으면 "응답 안 함").',
       catAria:'랭킹 종류', catHear:'듣고 싶은 곡', catLove:'좋아하는 곡', votedMark:'✓ 투표 완료',
       tabVote:'투표하기', tabRank:'랭킹', howSub:'랭킹 결정 방법',
-      how1h:'순위에 따라 점수가 붙어요', how1p:'고른 10곡에는 1위 10점부터 10위 1점까지 순위에 따라 점수가 붙어요. 높은 순위로 고른 곡일수록 "더 듣고 싶은 곡", "더 좋아하는 곡"으로 랭킹에 더 크게 반영하기 위해서예요.',
+      how1h:'순위에 따라 점수가 붙어요', how1p:'고른 10곡에는 1위 10점부터 10위 1점까지 순위에 따라 점수가 붙어요. 높은 순위로 고른 곡일수록 "더 듣고 싶은 곡", "더 좋아하는 곡"으로 랭킹에 더 크게 반영하기 위해서예요. 고르기 어려우면 같은 순위(공동 순위)로 할 수 있고, 그 순위들의 점수를 나눠 가져요(예: 1위가 2곡이면 10점과 9점을 합쳐 9.5점씩). 한 사람의 점수 합계(55점)는 변하지 않아요.',
       how2h:'모든 사람의 점수를 더해요', how2p:'곡마다 모든 사람이 준 점수를 더한 것이 득점이에요. 득점이 높은 순서로 정렬돼요.',
       how2ex:'예: 어떤 곡을 A님이 1위(10점), B님이 3위(8점), C님이 10위(1점)로 골랐다면 10＋8＋1＝<b>19점</b>.',
       how3h:'동점일 때는', how3p:'1위로 고른 사람이 많은 곡이 위로 가요. 그것도 같으면 고른 사람(표 수)이 많은 곡이 위예요. 모두 같으면 같은 순위예요.',
@@ -680,7 +683,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'투표 변경하기 (1회)', editCancel:'변경 취소', readyEdit:'이 10곡으로 변경하기 (1회만)', editWarn:'투표 변경은 한 번만 할 수 있어요. 보낸 뒤에는 다시 변경할 수 없어요.', editDone:'이미 투표를 변경했어요 (변경은 1회까지예요).',
       searchPh:'곡명·앨범명으로 검색 (예: 미스터, Step, 2013)',
       chipAll:'전체', chipKr:'한국 곡', chipJp:'일본 오리지널 곡', chipLead:'타이틀곡', chipPicked:'고른 곡',
-      mineSubH:'나의 듣고 싶은 곡 TOP10', mineSubL:'나의 좋아하는 곡 TOP10', hint:'곡을 탭하면 위에서부터 순서대로 들어가요. ↑↓로 순위를 바꿀 수 있어요. 순위가 높을수록 점수가 높아요.',
+      mineSubH:'나의 듣고 싶은 곡 TOP10', mineSubL:'나의 좋아하는 곡 TOP10', hint:'곡을 탭하면 위에서부터 순서대로 들어가요. ↑↓로 순위를 바꿀 수 있어요. 고르기 어려우면 "＝"로 위의 곡과 같은 순위로 할 수 있어요.', tieA:'"{t}"을(를) 위의 곡과 같은 순위로', tiePt:'{p}점',
       anon:'이름이나 이메일 주소는 필요 없어요. 투표는 나중에 한 번만 변경할 수 있어요.',
       previewNote:'미리보기입니다. 표시된 투표는 디자인 확인용 샘플 데이터예요.', previewReset:'미리보기 투표 초기화',
       totalUnit:'명이 투표', refresh:'새로고침', shareSub:'투표 공유하기',
@@ -706,6 +709,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   // サーバーからのエラー（日本語）を各言語に置き換える
   var ERR = {
     '10曲選んでから投票してください。': { en:'Pick 10 songs before voting.', ko:'10곡을 고른 뒤 투표해 주세요.' },
+    '同率の指定が正しくありません。ページを再読み込みしてください。': { en:'The tie setting is invalid. Please reload the page.', ko:'공동 순위 설정이 올바르지 않아요. 페이지를 새로고침해 주세요.' },
     '同じ曲が2回選ばれています。': { en:'The same song is selected twice.', ko:'같은 곡이 두 번 선택되어 있어요.' },
     '曲リストにない曲が含まれています。ページを再読み込みしてください。': { en:'A song not in the list is included. Please reload the page.', ko:'목록에 없는 곡이 포함되어 있어요. 페이지를 새로고침해 주세요.' },
     '管理用の合言葉が違います。': { en:'Wrong admin key.', ko:'관리용 키가 틀렸어요.' },
@@ -793,6 +797,21 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   var byTitle = {}; songs.forEach(function(s){ byTitle[s.title] = s; });
 
   var picks = [];          // 選んだ曲のID（順位順）
+  var ties = [];           // ties[i]：i+1番目の曲を、i番目の曲と同じ順位にする（同率）
+  /* 同率：10曲それぞれの順位（1位タイ2曲なら [1,1,3,…]）。文字列（"1 1 3 …"）でも配列でも受け取る */
+  function rankNums(t){
+    if(typeof t === 'string' || t == null){
+      var a = String(t || '').trim().split(/[\s,]+/).map(Number), ok = a.length === 10 && a[0] === 1;
+      for(var j = 1; ok && j < 10; j++) if(a[j] !== a[j-1] && a[j] !== j + 1) ok = false;
+      return ok ? a : [1,2,3,4,5,6,7,8,9,10];
+    }
+    var r = [1]; for(var i = 1; i < 10; i++) r.push(t[i-1] ? r[i-1] : i + 1); return r;
+  }
+  // 同率の曲は、その順位たちの点を分け合う。1人の合計はいつも55点
+  function slotPts(rn){ return rn.map(function(r){ var n = rn.filter(function(x){ return x === r; }).length, s = 0; for(var k = 0; k < n; k++) s += 10 - (r - 1 + k); return s / n; }); }
+  function tieStr(t){ var rn = rankNums(t); return rn.some(function(r, i){ return r !== i + 1; }) ? rn.join(' ') : ''; }
+  function fmtP(x){ return Math.round(x * 10) / 10; }
+  function fixTies(){ ties = ties.slice(0, 9); while(ties.length < 9) ties.push(false); for(var i = 0; i < 9; i++) if(i + 1 >= picks.length) ties[i] = false; }
   var filter = 'all', query = '';
   var $ = function(id){ return document.getElementById(id); };
 
@@ -813,7 +832,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   if(location.hash === '#love') CAT = 'love';
   function cur(){ return saved[CAT]; }
   function otherCat(){ return CAT === 'love' ? 'hear' : 'love'; }
-  function loadPicks(){ var d = cur().draft; picks = Array.isArray(d) ? d.filter(function(id){ return byId[id]; }).slice(0,10) : []; }
+  function loadPicks(){ var d = cur().draft; picks = Array.isArray(d) ? d.filter(function(id){ return byId[id]; }).slice(0,10) : []; ties = Array.isArray(cur().draftTies) && Array.isArray(d) && picks.length === d.length ? cur().draftTies.slice() : []; fixTies(); }
   loadPicks();
 
   function isKR(s){ return s.lang.indexOf('韓国') === 0; }
@@ -852,7 +871,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       var sub = document.createElement('span'); sub.className = 's';
       sub.textContent = [dispSub(s), dispRelease(s), dispNote(s)].filter(Boolean).join('　·　');
       meta.appendChild(t); meta.appendChild(sub);
-      var p = document.createElement('span'); p.className = 'pick'; p.textContent = idx >= 0 ? (idx + 1) : '＋';
+      var p = document.createElement('span'); p.className = 'pick'; p.textContent = idx >= 0 ? rankNums(ties)[idx] : '＋';
       p.setAttribute('aria-hidden','true');
       b.appendChild(meta); b.appendChild(p); li.appendChild(b); ul.appendChild(li);
     });
@@ -866,14 +885,18 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
 
   /* TOP10 描画 */
   function renderSlots(){
-    var ol = $('slots'); ol.innerHTML = '';
+    var ol = $('slots'); ol.innerHTML = ''; fixTies();
+    var rn = rankNums(ties), sp = slotPts(rn);
     for(var i = 0; i < 10; i++){
       var id = picks[i], li = document.createElement('li');
       li.className = 'slot' + (id ? '' : ' blank');
-      var r = document.createElement('span'); r.className = 'r'; r.textContent = i + 1;
+      var r = document.createElement('span'); r.className = 'r' + (rn[i] === 1 ? ' g' : ''); r.textContent = rn[i];
+      var tied = (i > 0 && rn[i] === rn[i-1]) || (i < 9 && rn[i] === rn[i+1]);
+      if(tied && id){ var pt = document.createElement('small'); pt.textContent = tr('tiePt', { p: fmtP(sp[i]) }); r.appendChild(pt); }
       var n = document.createElement('span'); n.className = 'n'; n.textContent = id ? dispTitle(byId[id]) : tr('empty');
       li.appendChild(r); li.appendChild(n);
       if(id){
+        if(i > 0){ var tb = mini('＝', 'tie', i, false, tr('tieA', { t: dispTitle(byId[id]) })); tb.classList.add('tie'); tb.setAttribute('aria-pressed', ties[i-1] ? 'true' : 'false'); li.appendChild(tb); }
         li.appendChild(mini('↑', 'up', i, i === 0, tr('up', { t: dispTitle(byId[id]) })));
         li.appendChild(mini('↓', 'down', i, i === picks.length - 1, tr('down', { t: dispTitle(byId[id]) })));
         li.appendChild(mini('×', 'del', i, false, tr('remove', { t: dispTitle(byId[id]) })));
@@ -885,7 +908,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     sb.textContent = left > 0 ? tr('left', { n: left }) : tr(editing ? 'readyEdit' : 'ready');
     $('bar-n').textContent = picks.length;
     $('bar-go').textContent = left > 0 ? tr('barCheck') : tr('barGo');
-    cur().draft = picks.slice(); store(false, saved);
+    cur().draft = picks.slice(); cur().draftTies = ties.slice(); store(false, saved);
   }
   function mini(label, act, i, dis, aria){
     var b = document.createElement('button'); b.className = 'mini'; b.textContent = label;
@@ -897,7 +920,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   $('song-list').addEventListener('click', function(e){
     var b = e.target.closest('.song'); if(!b) return;
     var id = b.dataset.id, i = picks.indexOf(id);
-    if(i >= 0) picks.splice(i, 1);
+    if(i >= 0){ picks.splice(i, 1); ties.splice(Math.max(0, i - 1), 1); }
     else if(picks.length < 10) picks.push(id);
     else { flash(tr('full'), true); return; }
     flash('');
@@ -906,7 +929,8 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   $('slots').addEventListener('click', function(e){
     var b = e.target.closest('.mini'); if(!b) return;
     var i = +b.dataset.i, a = b.dataset.act;
-    if(a === 'del') picks.splice(i, 1);
+    if(a === 'del'){ picks.splice(i, 1); ties.splice(Math.max(0, i - 1), 1); }
+    if(a === 'tie') ties[i-1] = !ties[i-1];
     if(a === 'up' && i > 0){ var t = picks[i-1]; picks[i-1] = picks[i]; picks[i] = t; }
     if(a === 'down' && i < picks.length - 1){ var u = picks[i+1]; picks[i+1] = picks[i]; picks[i] = u; }
     renderAll();
@@ -960,11 +984,11 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     if(picks.length !== 10) return;
     if(!aboutOk()){ flash(tr('needAbout'), true); $('about').scrollIntoView({behavior:'smooth', block:'center'}); return; }
     var b = $('submit'); b.disabled = true; b.textContent = tr('sending'); flash('');
-    var c = CAT, sent = picks.slice(), wasEdit = !!saved[c].voted;
-    var payload = { token: saved.token, cat: c, picks: sent, attrs: saved.attrs };
+    var c = CAT, sent = picks.slice(), sentTie = tieStr(ties), wasEdit = !!saved[c].voted;
+    var payload = { token: saved.token, cat: c, picks: sent, ties: sentTie, attrs: saved.attrs };
     call('submitVote', payload, function(r){
       if(wasEdit) saved[c].edits = (saved[c].edits || 0) + 1;
-      saved[c].voted = sent; saved[c].draft = []; store(false, saved);
+      saved[c].voted = sent; saved[c].votedTie = sentTie; saved[c].draft = []; saved[c].draftTies = []; store(false, saved);
       lastRanking[c] = r;
       if(c !== CAT) return;
       editing = false; delete $('share').dataset.ready;
@@ -1051,7 +1075,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     g.fillStyle = pearl; g.font = 'italic 400 54px ' + serif; g.fillText(kind === 'no1' ? 'My No.1' : 'My Top 10', L + 300, 250);
     fit(trc('imgTitle'), '700 {s}px ' + sans, 38, W - L - 300 - 40); g.fillText(trc('imgTitle'), L + 300, 315);
     if(kind === 'no1'){
-      var top = myTitles()[0] || '';
+      var mrn = rankNums(cur().votedTie || ''), top = myTitles().filter(function(x, i){ return mrn[i] === 1; }).join(' / ');
       var glow = g.createRadialGradient(W / 2, 760, 0, W / 2, 760, 520);
       glow.addColorStop(0, 'rgba(255,226,212,.16)'); glow.addColorStop(1, 'rgba(255,226,212,0)');
       g.fillStyle = glow; g.fillRect(0, 380, W, 760);
@@ -1064,12 +1088,12 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       g.fillStyle = 'rgba(248,214,200,.3)'; g.fillRect(W / 2 - 60, 970, 120, 2);
       g.textAlign = 'left';
     } else {
-      var t = myTitles(), y0 = 445, rowH = 74;
+      var t = myTitles(), y0 = 445, rowH = 74, trn = rankNums(cur().votedTie || '');
       t.forEach(function(title, i){
         var y = y0 + i * rowH;
-        g.fillStyle = i === 0 ? gold : pearl; g.font = 'italic 400 54px ' + serif;
-        g.textAlign = 'right'; g.fillText(String(i + 1), L + 70, y + 46); g.textAlign = 'left';
-        g.fillStyle = pearl; fit(title, '700 {s}px ' + sans, i === 0 ? 50 : 42, W - L * 2 - 110); g.fillText(title, L + 110, y + 44);
+        g.fillStyle = trn[i] === 1 ? gold : pearl; g.font = 'italic 400 54px ' + serif;
+        g.textAlign = 'right'; g.fillText(String(trn[i]), L + 70, y + 46); g.textAlign = 'left';
+        g.fillStyle = pearl; fit(title, '700 {s}px ' + sans, trn[i] === 1 ? 50 : 42, W - L * 2 - 110); g.fillText(title, L + 110, y + 44);
         if(i < 9){ g.fillStyle = 'rgba(248,214,200,.14)'; g.fillRect(L + 110, y + rowH - 12, W - L * 2 - 110, 1); }
       });
     }
@@ -1096,7 +1120,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   }
   function releaseLine(){
     var s = byId[(cur().voted || [])[0]];
-    if(!s) return '';
+    if(!s || rankNums(cur().votedTie || '')[1] === 1) return '';   // 1位タイのときは収録作品を出さない
     var r0 = dispRelease(s), rel = r0 && r0.toLowerCase() !== dispTitle(s).toLowerCase() ? r0 : '';
     return [dispSub(s), rel, s.year].filter(Boolean).join(' · ');
   }
@@ -1118,17 +1142,18 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     ['hear', 'love'].forEach(function(c){ document.querySelector('[data-ck="' + c + '"]').hidden = !saved[c].voted; });
     if(!v) return;
     var ol = $('voted-list'); ol.innerHTML = '';
-    cur().voted.forEach(function(id){ var li = document.createElement('li'); li.textContent = byId[id] ? dispTitle(byId[id]) : id; ol.appendChild(li); });
+    var vrn = rankNums(cur().votedTie || '');
+    cur().voted.forEach(function(id, i){ var li = document.createElement('li'); li.value = vrn[i]; li.textContent = byId[id] ? dispTitle(byId[id]) : id; ol.appendChild(li); });
   }
   $('go-rank').addEventListener('click', function(){ showTab('rank'); });
   // 投票の修正：前回のTOP10を読み込んで選び直す（送ると同じ票が上書きされる）
   $('edit-vote').addEventListener('click', function(){
     if((cur().edits || 0) >= 1) return;
-    editing = true; picks = cur().voted.slice(); flash('');
+    editing = true; picks = cur().voted.slice(); var vr = rankNums(cur().votedTie || ''); ties = vr.slice(1).map(function(r, i){ return r === vr[i]; }); flash('');
     showVoteView(); renderAll();
     $('mine').scrollIntoView({behavior:'smooth', block:'start'});
   });
-  $('edit-cancel').addEventListener('click', function(){ editing = false; picks = []; renderAll(); showVoteView(); });
+  $('edit-cancel').addEventListener('click', function(){ editing = false; picks = []; ties = []; renderAll(); showVoteView(); });
   $('vote-other').addEventListener('click', function(){ setCat(otherCat()); showTab('vote'); });
   $('how-link').addEventListener('click', function(){ $('how').scrollIntoView({behavior:'smooth', block:'start'}); });
   $('lock-go').addEventListener('click', function(){ showTab('vote'); });
@@ -1162,7 +1187,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       [1, 2, 3].forEach(function(r, i){ var sp = document.createElement('span'); sp.textContent = tr('bd', { r: rankLabel(r), n: rk[i] || 0 }); bd.appendChild(sp); });
       m.appendChild(t); m.appendChild(s); m.appendChild(bd);
       var pt = document.createElement('div'); pt.className = 'pt';
-      [[it.points, tr('pts')], [it.votes, tr('votes')]].forEach(function(x){
+      [[fmtP(it.points), tr('pts')], [it.votes, tr('votes')]].forEach(function(x){
         var sp = document.createElement('span'); var b = document.createElement('b'); b.textContent = x[0];
         sp.appendChild(b); sp.appendChild(document.createTextNode(x[1])); pt.appendChild(sp);
       });
@@ -1231,6 +1256,8 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     if(fn === 'getAdminData'){ setTimeout(function(){ if(arg === 'preview' || arg === 'test') ok(mockAdmin()); else ng({ message:'管理用の合言葉が違います。' }); }, 300); return; }
     $('preview-note').hidden = false;
     var c = (arg && arg.cat) || 'hear';
+    if(fn === 'submitVote') arg.picks.tie = arg.ties || '';
+    if(fn === 'getRanking' && saved[c].voted) saved[c].voted.tie = saved[c].votedTie || '';
     if(fn === 'submitVote' && saved[c].voted && (saved[c].edits || 0) >= 1){ setTimeout(function(){ ng({ message: '投票の変更は1回までです。' }); }, 300); return; }
     setTimeout(function(){ var r = mockRanking(fn === 'submitVote' ? arg.picks : (saved[c].voted || null), c); ok(fn === 'getRanking' && !saved[c].voted ? {locked:true} : r); }, 300);
   }
@@ -1245,7 +1272,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     }
     if(extra) votes.push(extra);
     var tally = {};
-    votes.forEach(function(p){ p.forEach(function(id, i){ var t = tally[id] || (tally[id] = {points:0, votes:0, firsts:0, ranks:[0,0,0]}); t.points += 10 - i; t.votes++; if(!i) t.firsts++; if(i < 3) t.ranks[i]++; }); });
+    votes.forEach(function(p){ var rn = rankNums(p.tie || ''), sp = slotPts(rn); p.forEach(function(id, i){ var t = tally[id] || (tally[id] = {points:0, votes:0, firsts:0, ranks:[0,0,0]}); t.points += sp[i]; t.votes++; if(rn[i] === 1) t.firsts++; if(rn[i] <= 3) t.ranks[rn[i] - 1]++; }); });
     var items = Object.keys(tally).map(function(id){ var s = byId[id]; return {title:s.title, release:s.release, year:s.year, points:tally[id].points, votes:tally[id].votes, firsts:tally[id].firsts, ranks:tally[id].ranks}; })
       .sort(function(a,b){ return b.points - a.points || b.firsts - a.firsts || b.votes - a.votes; });
     var prev = null; items.forEach(function(it, i){ it.rank = prev && prev.points === it.points && prev.firsts === it.firsts ? prev.rank : i + 1; prev = it; });
@@ -1287,12 +1314,12 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
 
   function passF(r, skip){ return ATTR_KEYS.every(function(k){ return k === skip || !admF[k] || r[AI[k]] === admF[k]; }); }
   function rowsOf(c, skip){ return (adminData && adminData[c] || []).filter(function(r){ return passF(r, skip); }); }
-  // 投票の行（2〜11列目が1〜10位）から得点と内訳を数える
+  // 投票の行（2〜11列目が1〜10位、17列目が同率）から得点と内訳を数える。同率は同じ順位として数える
   function tally(rows){
     var t = {};
-    rows.forEach(function(r){ for(var i = 0; i < 10; i++){ var title = r[2 + i]; if(!title) continue;
+    rows.forEach(function(r){ var rn = rankNums(r[17] || ''), sp = slotPts(rn); for(var i = 0; i < 10; i++){ var title = r[2 + i]; if(!title) continue;
       var x = t[title] || (t[title] = { title:title, points:0, votes:0, ranks:[0,0,0,0,0,0,0,0,0,0], sum:0 });
-      x.points += 10 - i; x.votes++; x.ranks[i]++; x.sum += i + 1; } });
+      x.points += sp[i]; x.votes++; x.ranks[rn[i] - 1]++; x.sum += rn[i]; } });
     var items = Object.keys(t).map(function(k){ var x = t[k]; x.avg = x.sum / x.votes; return x; })
       .sort(function(a, b){ return b.points - a.points || b.ranks[0] - a.ranks[0] || b.votes - a.votes; });
     var prev = null; items.forEach(function(x, i){ x.rank = prev && prev.points === x.points && prev.ranks[0] === x.ranks[0] ? prev.rank : i + 1; prev = x; });
@@ -1364,7 +1391,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     for(var i = 1; i <= 10; i++) h += '<th>' + i + '位</th>';
     h += '</tr></thead><tbody>';
     show.forEach(function(x){
-      h += '<tr><td>' + x.rank + '</td><td class="l song sticky" title="' + esc(x.title) + '">' + esc(x.title) + '</td><td>' + x.points + '</td><td>' + x.votes + '</td><td>' + x.avg.toFixed(1) + '</td>';
+      h += '<tr><td>' + x.rank + '</td><td class="l song sticky" title="' + esc(x.title) + '">' + esc(x.title) + '</td><td>' + fmtP(x.points) + '</td><td>' + x.votes + '</td><td>' + x.avg.toFixed(1) + '</td>';
       x.ranks.forEach(function(v, i){
         var a = v ? .12 + .7 * v / max : 0;
         h += '<td class="h" style="background-color:rgba(233,184,166,' + a.toFixed(2) + ');color:' + (a > .5 ? '#1C0B15' : 'inherit') + '" title="' + esc(x.title) + '：' + (i + 1) + '位に' + v + '人">' + (v || '') + '</td>';
@@ -1382,7 +1409,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       if(!rows.length) return;
       var w = el('div', 'sgc'), hd = el('h4', '', v); hd.appendChild(el('small', '', rows.length + '票')); w.appendChild(hd);
       if(rows.length < MIN_N){ w.appendChild(el('p', 'few', '5票未満のため表示しません')); box.appendChild(w); return; }
-      var ol = el('ol'); tally(rows).slice(0, 5).forEach(function(x){ var li = el('li', '', x.title); li.title = x.title + '：' + x.points + '点'; ol.appendChild(li); });
+      var ol = el('ol'); tally(rows).slice(0, 5).forEach(function(x){ var li = el('li', '', x.title); li.title = x.title + '：' + fmtP(x.points) + '点'; ol.appendChild(li); });
       w.appendChild(ol);
       if(rows.length < 10) w.appendChild(el('p', 'few', '人数が少ないので参考程度に'));
       box.appendChild(w);
@@ -1460,7 +1487,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   function trendData(){
     var rows = rowsOf(CAT), ok = {}; rows.forEach(function(r){ ok[r[1]] = 1; });   // 絞り込み後の人＋削除された票は除く
     var log = (adminData.log || []).filter(function(e){ return e[1] === CAT && ok[e[2]]; })
-      .map(function(e){ return { t:new Date(e[0]).getTime(), tok:e[2], titles:e.slice(3, 13) }; })
+      .map(function(e){ return { t:new Date(e[0]).getTime(), tok:e[2], titles:e.slice(3, 13), tie:e[13] || '' }; })
       .filter(function(e){ return !isNaN(e.t); }).sort(function(a, b){ return a.t - b.t; });
     if(!log.length) return null;
     var t0 = log[0].t, t1 = log[log.length - 1].t, hourly = t1 - t0 < 3 * 864e5;
@@ -1471,8 +1498,8 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     var state = {}, seen = {}, i = 0, points = [];
     buckets.forEach(function(bs, bi){
       var end = bi + 1 < buckets.length ? buckets[bi + 1] : Infinity, fresh = 0;
-      while(i < log.length && log[i].t < end){ if(!seen[log[i].tok]){ seen[log[i].tok] = 1; fresh++; } state[log[i].tok] = log[i].titles; i++; }
-      var rk = {}; tally(Object.keys(state).map(function(k){ return [0, k].concat(state[k]); })).forEach(function(x){ rk[x.title] = { rank:x.rank, points:x.points }; });
+      while(i < log.length && log[i].t < end){ if(!seen[log[i].tok]){ seen[log[i].tok] = 1; fresh++; } state[log[i].tok] = log[i]; i++; }
+      var rk = {}; tally(Object.keys(state).map(function(k){ return [0, k].concat(state[k].titles, [0, '', '', '', '', state[k].tie]); })).forEach(function(x){ rk[x.title] = { rank:x.rank, points:x.points }; });
       points.push({ t:bs, ranks:rk, fresh:fresh, total:Object.keys(state).length });
     });
     return { hourly:hourly, points:points };
@@ -1515,7 +1542,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       var i = pts.length === 1 ? 0 : Math.max(0, Math.min(pts.length - 1, Math.round((x - pl) / xw * (pts.length - 1)))), p = pts[i];
       cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('visibility', 'visible');
       var h = '<b>' + fmtT(p.t, td.hourly) + '（' + p.total + '票）</b>';
-      top.forEach(function(t, k){ var r = p.ranks[t]; h += '<div><i style="background:' + SERIES[k] + '"></i>' + esc(t) + '：' + (r ? r.rank + '位・' + r.points + '点' : '圏外') + '</div>'; });
+      top.forEach(function(t, k){ var r = p.ranks[t]; h += '<div><i style="background:' + SERIES[k] + '"></i>' + esc(t) + '：' + (r ? r.rank + '位・' + fmtP(r.points) + '点' : '圏外') + '</div>'; });
       tip.innerHTML = h; tip.style.display = 'block';
       var px = X(i) / W * rect.width, tw = tip.offsetWidth;
       tip.style.left = Math.max(0, Math.min(rect.width - tw, px + 12 + tw > rect.width ? px - tw - 12 : px + 12)) + 'px'; tip.style.top = '8px';
