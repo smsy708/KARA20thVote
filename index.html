@@ -385,6 +385,16 @@ main{padding-block:20px 120px}
 @media (prefers-reduced-motion:no-preference){.track i{transition:width .7s cubic-bezier(.2,.7,.2,1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>
+(function(){
+  if(!/\.github\.io$/.test(location.hostname)) return;
+  var c = new URLSearchParams(location.search).get('c');
+  window.goatcounter = { path: function(){ return location.pathname + (c === 'love' ? '?c=love' : ''); } };
+  var sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+  sc.setAttribute('data-goatcounter', 'https://smsy708.goatcounter.com/count');
+  document.head.appendChild(sc);
+})();
+</script>
 </head>
 <body>
 <canvas id="crowd" aria-hidden="true"></canvas>
