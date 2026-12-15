@@ -393,6 +393,25 @@ main{padding-block:20px 120px}
 @media (max-width:640px) and (max-width:1019px){header{padding-top:150px}}
 @media (prefers-reduced-motion:no-preference){.track i{transition:width .7s cubic-bezier(.2,.7,.2,1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 演出：開いたときに「20」が灯る／1位の欄が金色に光る／投票の瞬間の「Thank you!」／ランキングを10位から発表 */
+#cheer{position:fixed;left:0;right:0;top:38%;z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;opacity:0;text-shadow:0 0 24px rgba(6,6,8,.95),0 1px 4px rgba(6,6,8,.95)}
+#cheer b{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(44px,9vw,76px);line-height:1;
+  background:linear-gradient(115deg,#FFE6DB 5%,var(--pearl) 40%,var(--gold) 75%,#FFE6DB 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(246,190,170,.45))}
+#cheer span{font-size:15px;letter-spacing:.2em}
+#cheer::before{content:"";position:absolute;left:50%;top:50%;width:min(640px,94vw);height:230px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(6,6,8,.85),rgba(6,6,8,.55) 55%,rgba(6,6,8,0));z-index:-1}
+.slot{border-radius:10px}
+@media (prefers-reduced-motion:no-preference){
+  .hero .big20{animation:lit20 2.4s ease-out both}
+  @keyframes lit20{0%,35%{opacity:.08;filter:drop-shadow(0 0 0 rgba(246,190,170,0))}70%{opacity:1;filter:drop-shadow(0 0 34px rgba(255,214,190,.75))}100%{opacity:1;filter:drop-shadow(0 0 18px rgba(246,190,170,.25))}}
+  .slot.glow{animation:glow1 1.6s ease-out}
+  @keyframes glow1{0%{background:rgba(230,188,116,0);box-shadow:0 0 0 0 rgba(230,188,116,0)}22%{background:rgba(230,188,116,.2);box-shadow:0 0 26px 2px rgba(230,188,116,.55)}100%{background:rgba(230,188,116,0);box-shadow:0 0 0 0 rgba(230,188,116,0)}}
+  #cheer.on{animation:cheer 2.6s ease both}
+  @keyframes cheer{0%{opacity:0;transform:translateY(14px) scale(.94)}18%{opacity:1;transform:none}72%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+  .ri.rv{opacity:0;animation:rv .6s cubic-bezier(.2,.7,.2,1) forwards}
+  .ri.rv.top1{animation-name:rv1;animation-duration:1s}
+  @keyframes rv{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+  @keyframes rv1{0%{opacity:0;transform:scale(.96);box-shadow:0 0 0 0 rgba(230,188,116,0)}40%{opacity:1;transform:none;box-shadow:0 0 34px 4px rgba(230,188,116,.45)}100%{opacity:1;box-shadow:0 0 0 0 rgba(230,188,116,0)}}
+}
 </style>
 <script>
 (function(){
@@ -407,6 +426,7 @@ main{padding-block:20px 120px}
 </head>
 <body>
 <canvas id="crowd" aria-hidden="true"></canvas>
+<div id="cheer" aria-hidden="true"><b>Thank you!</b><span data-i18n="cheer">投票しました</span></div>
 <div class="wrap">
   <header>
     <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="ja" aria-pressed="false">日本語</button><button data-l="en" aria-pressed="false">EN</button><button data-l="ko" aria-pressed="false">한국어</button></div>
@@ -668,7 +688,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   /* ───── 言語（日本語・英語・韓国語） ───── */
   var T = {
     ja: {
-      h1:'20周年コンサートで聴きたい曲・好きな曲', wish:'20周年コンサートが開催されますように…\n発表されたら、KARAとKAMILIAで作り上げる特別なコンサートにしたい。', lead:'KARAの曲から「聴きたい曲」と「好きな曲」を10曲ずつ選んで、順位をつけてください。片方だけでも投票できます。',
+      cheer:'投票しました', h1:'20周年コンサートで聴きたい曲・好きな曲', wish:'20周年コンサートが開催されますように…\n発表されたら、KARAとKAMILIAで作り上げる特別なコンサートにしたい。', lead:'KARAの曲から「聴きたい曲」と「好きな曲」を10曲ずつ選んで、順位をつけてください。片方だけでも投票できます。',
       tabReq:'リクエスト', reqSub:'20周年コンサートへのリクエスト', reqP:'見たい演出、衣装、ユニット曲、欲しいグッズなど、コンサートへのリクエスト（妄想）を自由に書いてください。内容は確認してから一覧に載せます。', reqPh:'例：ジヨンジのステージがもう一度見たい', reqSend:'リクエストを送る', reqSent:'送信しました。確認してから一覧に載ります。', reqPending:'あなたのリクエストのうち、確認待ち：{n}件', reqLeft:'今日あと{n}件送れます（1日5件まで）', reqNoLeft:'今日送れるのは5件までです。また明日送ってください。', reqByLikes:'いいね順', reqByNew:'新着順', reqEmpty:'まだ公開されたリクエストはありません。', reqLike:'いいね', reqUnlike:'いいねを取り消す', reqFail:'送信できませんでした。通信状態を確かめて、もう一度押してください。',
       tabAdmin:'秘密のページ', admEntry:'秘密のページ', admEntryP:'後日解禁される合言葉で、秘密のページにご案内します。', admKeyPh:'合言葉', admOpen:'開く', admBad:'合言葉が違います。', aboutH:'あなたについて', aboutP:'傾向を見るためだけに使います。答えたくない項目は「回答しない」を選んでください。', aNat:'国籍', natTop:'ファンの多い国・地域', natRest:'その他の国・地域（五十音順）', aAge:'年齢', aGender:'性別', aEra:'ファン歴', aPick:'選んでください', needAbout:'国籍・年齢・性別・ファン歴を選んでください（答えたくない項目は「回答しない」）。',
       catAria:'ランキングの種類', catHear:'聴きたい曲', catLove:'好きな曲', votedMark:'✓ 投票済み',
@@ -706,7 +726,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       altTop10H:'あなたの聴きたい曲TOP10のシェア用画像', altTop10L:'あなたの好きな曲TOP10のシェア用画像', altNo1H:'あなたが一番聴きたい曲のシェア用画像', altNo1L:'あなたが一番好きな曲のシェア用画像', locale:'ja-JP'
     },
     en: {
-      h1:'Songs to Hear at the 20th Concert & Favorite Songs', wish:"Here's hoping KARA's 20th Anniversary Concert comes true…\nOnce it's announced, we want it to be a special concert that KARA and KAMILIA create together.", lead:"Pick and rank 10 KARA songs for each list: songs to hear and favorite songs. Voting in just one is fine.",
+      cheer:'Your vote is in', h1:'Songs to Hear at the 20th Concert & Favorite Songs', wish:"Here's hoping KARA's 20th Anniversary Concert comes true…\nOnce it's announced, we want it to be a special concert that KARA and KAMILIA create together.", lead:"Pick and rank 10 KARA songs for each list: songs to hear and favorite songs. Voting in just one is fine.",
       tabReq:'Requests', reqSub:'Requests for the 20th Anniversary Concert', reqP:'Write any request (or dream!) for the concert — staging, outfits, unit songs, merch you want and more. Requests appear in the list after they are reviewed.', reqPh:'e.g. I want to see the Jiyoung & Youngji stage again', reqSend:'Send request', reqSent:'Sent! It will appear in the list after review.', reqPending:'Your requests waiting for review: {n}', reqLeft:'You can send {n} more today (up to 5 a day).', reqNoLeft:'You can send up to 5 requests a day. Please try again tomorrow.', reqByLikes:'Most liked', reqByNew:'Newest', reqEmpty:'No requests have been published yet.', reqLike:'Like', reqUnlike:'Remove like', reqFail:"Couldn't send. Check your connection and try again.",
       tabAdmin:'Secret page', admEntry:'Secret page', admEntryP:'A passphrase will be revealed later to unlock the secret page.', admKeyPh:'Passphrase', admOpen:'Open', admBad:'Wrong passphrase.', aboutH:'About you', aboutP:'Used only to see overall trends. Choose “Prefer not to say” for anything you would rather not answer.', aNat:'Nationality', natTop:'Most fans', natRest:'Other countries & regions (A–Z)', aAge:'Age', aGender:'Gender', aEra:'Fan since', aPick:'Select', needAbout:'Please choose your nationality, age, gender and fan since (“Prefer not to say” is OK).',
       catAria:'Ranking type', catHear:'Want to hear', catLove:'Favorites', votedMark:'✓ Voted',
@@ -744,7 +764,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       altTop10H:'Share image of your Top 10 songs to hear', altTop10L:'Share image of your Top 10 favorite songs', altNo1H:'Share image of the song you most want to hear', altNo1L:'Share image of your favorite song', locale:'en-US'
     },
     ko: {
-      h1:'20주년 콘서트에서 듣고 싶은 곡 · 좋아하는 곡', wish:'20주년 콘서트가 열리기를 바라며…\n발표된다면, KARA와 KAMILIA가 함께 만들어 가는 특별한 콘서트로 만들고 싶어요.', lead:'KARA의 곡 중에서 "듣고 싶은 곡"과 "좋아하는 곡"을 10곡씩 골라 순위를 매겨 주세요. 한쪽만 투표해도 돼요.',
+      cheer:'투표했어요', h1:'20주년 콘서트에서 듣고 싶은 곡 · 좋아하는 곡', wish:'20주년 콘서트가 열리기를 바라며…\n발표된다면, KARA와 KAMILIA가 함께 만들어 가는 특별한 콘서트로 만들고 싶어요.', lead:'KARA의 곡 중에서 "듣고 싶은 곡"과 "좋아하는 곡"을 10곡씩 골라 순위를 매겨 주세요. 한쪽만 투표해도 돼요.',
       tabReq:'리퀘스트', reqSub:'20주년 콘서트에 바라는 리퀘스트', reqP:'보고 싶은 연출, 의상, 유닛곡, 갖고 싶은 굿즈 등 콘서트에 바라는 리퀘스트(망상)를 자유롭게 적어 주세요. 내용은 확인한 뒤 목록에 올려요.', reqPh:'예: 지영·영지의 무대를 다시 보고 싶어요', reqSend:'리퀘스트 보내기', reqSent:'보냈어요. 확인한 뒤 목록에 올라가요.', reqPending:'확인을 기다리는 내 리퀘스트: {n}건', reqLeft:'오늘 {n}건 더 보낼 수 있어요 (하루 5건까지)', reqNoLeft:'하루에 5건까지 보낼 수 있어요. 내일 다시 보내 주세요.', reqByLikes:'좋아요순', reqByNew:'최신순', reqEmpty:'아직 공개된 리퀘스트가 없어요.', reqLike:'좋아요', reqUnlike:'좋아요 취소', reqFail:'보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',
       tabAdmin:'비밀 페이지', admEntry:'비밀 페이지', admEntryP:'나중에 공개되는 암호로 비밀 페이지에 안내해 드려요.', admKeyPh:'암호', admOpen:'열기', admBad:'암호가 틀렸어요.', aboutH:'당신에 대해', aboutP:'전체 경향을 보는 데만 사용해요. 답하고 싶지 않은 항목은 "응답 안 함"을 골라 주세요.', aNat:'국적', natTop:'팬이 많은 나라·지역', natRest:'기타 나라·지역 (가나다순)', aAge:'나이', aGender:'성별', aEra:'팬 경력', aPick:'선택해 주세요', needAbout:'국적·나이·성별·팬 경력을 골라 주세요 (답하고 싶지 않으면 "응답 안 함").',
       catAria:'랭킹 종류', catHear:'듣고 싶은 곡', catLove:'좋아하는 곡', votedMark:'✓ 투표 완료',
@@ -991,27 +1011,36 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   }
   function renderAll(){ renderSongs(); renderSlots(); }
 
+  /* 演出：1位に新しい曲が入ったら、欄が金色に光り、客席が一瞬明るくなる */
+  var MOTION = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function topFx(before){
+    if(!MOTION || !picks[0] || picks[0] === before) return;
+    var li = $('slots').children[0]; if(!li) return;
+    li.classList.remove('glow'); void li.offsetWidth; li.classList.add('glow');
+    if(window.crowdFx) crowdFx.flash(.7);
+  }
+
   /* 操作 */
   $('song-list').addEventListener('click', function(e){
     var b = e.target.closest('.song'); if(!b) return;
-    var id = b.dataset.id, i = picks.indexOf(id);
+    var id = b.dataset.id, i = picks.indexOf(id), top0 = picks[0];
     if(i >= 0){ picks.splice(i, 1); ties.splice(Math.max(0, i - 1), 1); }
     else if(picks.length < 10) picks.push(id);
     else { flash(tr('full'), true); return; }
     flash('');
-    renderAll();
+    renderAll(); topFx(top0);
     // 欄がスクロールしているときは、いま入った曲が見える位置まで動かす
     var ol = $('slots'), li = i < 0 ? ol.children[picks.length - 1] : null;
     if(li && ol.scrollHeight > ol.clientHeight && (li.offsetTop + li.offsetHeight > ol.scrollTop + ol.clientHeight || li.offsetTop < ol.scrollTop)) ol.scrollTop = li.offsetTop - ol.clientHeight / 2;
   });
   $('slots').addEventListener('click', function(e){
     var b = e.target.closest('.mini'); if(!b) return;
-    var i = +b.dataset.i, a = b.dataset.act;
+    var i = +b.dataset.i, a = b.dataset.act, top0 = picks[0];
     if(a === 'del'){ picks.splice(i, 1); ties.splice(Math.max(0, i - 1), 1); }
     if(a === 'tie') ties[i-1] = !ties[i-1];
     if(a === 'up' && i > 0){ var t = picks[i-1]; picks[i-1] = picks[i]; picks[i] = t; }
     if(a === 'down' && i < picks.length - 1){ var u = picks[i+1]; picks[i+1] = picks[i]; picks[i] = u; }
-    renderAll();
+    renderAll(); topFx(top0);
   });
   $('q').addEventListener('input', function(e){ query = e.target.value; renderSongs(); });
   $('chips').addEventListener('click', function(e){
@@ -1068,6 +1097,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       if(wasEdit) saved[c].edits = (saved[c].edits || 0) + 1;
       saved[c].voted = sent; saved[c].votedTie = sentTie; saved[c].draft = []; saved[c].draftTies = []; store(false, saved);
       lastRanking[c] = r;
+      if(MOTION){ if(window.crowdFx) crowdFx.wave(); var ch = $('cheer'); ch.classList.remove('on'); void ch.offsetWidth; ch.classList.add('on'); }
       if(c !== CAT) return;
       editing = false; delete $('share').dataset.ready;
       showVoteView(); renderRanking(r); showTab('rank');
@@ -1241,8 +1271,11 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
 
   /* ランキング */
   var lastRanking = {};      // 種類ごとの最後に受け取ったランキング
+  var revealBusy = 0, revealNext = null;
   function renderRanking(r){
     if(!r) return;
+    if(revealBusy && Date.now() < revealBusy){ revealNext = r; return; }   // 発表の途中は描き直さない
+    revealBusy = 0;
     $('total').textContent = r.total == null ? '' : r.total;
     var locked = !!r.locked;
     $('total-box').hidden = locked;   // 投票前は人数も見せない
@@ -1256,7 +1289,15 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     var ol = $('rank-list'); ol.innerHTML = '';
     $('rank-empty').hidden = r.items.length > 0;
     var max = r.items.length ? r.items[0].points : 1;
-    r.items.forEach(function(it){
+    var reveal = MOTION && cur().voted && !cur().revealed && r.items.length > 0, nTop = Math.min(10, r.items.length);
+    if(reveal){
+      cur().revealed = 1; store(false, saved);
+      var lead = 900, step = 420, endAt = lead + (nTop - 1) * step;
+      revealBusy = Date.now() + endAt + 1200;
+      setTimeout(function(){ if(window.crowdFx) crowdFx.flash(1); }, endAt + 150);
+      setTimeout(function(){ revealBusy = 0; if(revealNext){ var n = revealNext; revealNext = null; renderRanking(n); } }, endAt + 1300);
+    }
+    r.items.forEach(function(it, idx){
       var li = document.createElement('li'); li.className = 'ri' + (it.rank <= 3 ? ' top' + it.rank : '');
       var no = document.createElement('div'); no.className = 'no'; no.textContent = it.rank;
       var m = document.createElement('div');
@@ -1273,6 +1314,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       });
       var trk = document.createElement('div'); trk.className = 'track'; var bar = document.createElement('i'); bar.style.width = Math.max(2, it.points / max * 100) + '%'; trk.appendChild(bar);
       li.appendChild(no); li.appendChild(m); li.appendChild(pt); li.appendChild(trk);
+      if(reveal){ li.classList.add('rv'); li.style.animationDelay = (idx < nTop ? lead + (nTop - 1 - idx) * step : lead - 500) + 'ms'; }
       ol.appendChild(li);
     });
   }
@@ -1811,6 +1853,11 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     g.fillStyle = gr; g.fillRect(0,0,64,64); return s;
   });
   var W, H, dots = [], seed = 5;
+  var T0 = still ? -1e9 : performance.now(), waveT = -1e9, flashT = -1e9, flashA = 0;
+  window.crowdFx = {
+    wave: function(){ waveT = performance.now(); flashT = waveT + 1500; flashA = .6; },
+    flash: function(a){ flashT = performance.now(); flashA = a || 1; }
+  };
   function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
 
   function build(){
@@ -1833,7 +1880,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
         var k = (jx - cx) / (W * 0.55);
         var y = baseY - sag * k * k + (rnd() - .5) * gap * .6;
         if(rnd() < .08) continue;
-        dots.push({ x: jx, y: y, s: size * (.7 + rnd() * .6), c: WEIGHT[Math.floor(rnd() * WEIGHT.length)],
+        dots.push({ t: t, x: jx, y: y, s: size * (.7 + rnd() * .6), c: WEIGHT[Math.floor(rnd() * WEIGHT.length)],
           a: .55 + .45 * t, p: jx * 0.007 + r * 0.18 + rnd() * .5, sw: rnd() * .7, sp: .9 + rnd() * .2 });
       }
     }
@@ -1842,6 +1889,10 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   }
 
   function draw(time){
+    if(!time) time = performance.now();
+    var el = time - T0, we = (time - waveT) / 1600, fe = (time - flashT) / 900;
+    var fl = fe >= 0 && fe < 1 ? flashA * (1 - fe) * (1 - fe) : 0;
+    var wp = we >= 0 && we < 1 ? -.15 + we * 1.3 : null;
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
     // ステージの光（上の中央）
@@ -1869,11 +1920,21 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       var ang = Math.sin(time * 0.0026 * d.sp + d.sw) * .55;
       var len = d.s * 2.6;
       var px = Math.sin(ang) * len, py = (1 - Math.cos(ang)) * len;
-      ctx.globalAlpha = d.a * (.8 + .2 * Math.sin(time * 0.0011 - d.p));
-      ctx.drawImage(sprites[d.c], d.x + px - d.s, d.y + py - d.s, d.s * 2, d.s * 2);
+      var on = el < 2600 ? Math.max(0, Math.min(1, (el - 200 - d.t * 1300) / 500)) : 1;   // 奥から手前へ順に灯る
+      if(!on) continue;
+      var wb = 0;
+      if(wp !== null){ var dx = d.x / W - wp; wb = Math.exp(-dx * dx / .008); }     // 左から右へ流れるウェーブ
+      var sz = d.s * (1 + .45 * wb), lift = wb * len * .9;
+      ctx.globalAlpha = Math.min(1, d.a * (.8 + .2 * Math.sin(time * 0.0011 - d.p)) * on * (1 + 1.1 * wb + .9 * fl));
+      ctx.drawImage(sprites[wb > .5 ? 4 : d.c], d.x + px - sz, d.y + py - lift - sz, sz * 2, sz * 2);
+    }
+    if(fl){   // フラッシュ：ステージから会場全体が明るくなる
+      var fg = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, Math.max(W, H) * .9);
+      fg.addColorStop(0, 'rgba(255,232,214,' + (.22 * fl) + ')'); fg.addColorStop(1, 'rgba(255,232,214,0)');
+      ctx.globalAlpha = 1; ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H);
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    ctx.globalAlpha = .7;
+    ctx.globalAlpha = .7 * Math.min(1, Math.max(0, (el - 900) / 800));
     if(stageImg) ctx.drawImage(stageImg, stageX, stageY, stageImg.width / Math.min(2, window.devicePixelRatio || 1), stageImg.height / Math.min(2, window.devicePixelRatio || 1));
     ctx.globalAlpha = 1;
     // 見出しの文字が読めるよう、左上を少し暗く
