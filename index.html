@@ -396,11 +396,11 @@ main{padding-block:20px 120px}
 @media (prefers-reduced-motion:no-preference){.track i{transition:width .7s cubic-bezier(.2,.7,.2,1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* 演出：開いたときに「20」が灯る／1位の欄が金色に光る／投票の瞬間の「Thank you!」／ランキングを10位から発表 */
-#cheer{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;opacity:0;text-shadow:0 0 24px rgba(6,6,8,.95),0 1px 4px rgba(6,6,8,.95)}
+#cheer{position:fixed;inset:0;right:auto;bottom:auto;width:100%;height:100%;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;opacity:0;text-shadow:0 0 24px rgba(6,6,8,.95),0 1px 4px rgba(6,6,8,.95)}
 #cheer b{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(44px,9vw,76px);line-height:1;
   background:linear-gradient(115deg,#FFE6DB 5%,var(--pearl) 40%,var(--gold) 75%,#FFE6DB 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(246,190,170,.45))}
 #cheer span{font-size:15px;letter-spacing:.2em}
-#cheer::before{content:"";position:absolute;left:50%;top:50%;width:min(640px,94vw);height:230px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(6,6,8,.85),rgba(6,6,8,.55) 55%,rgba(6,6,8,0));z-index:-1}
+#cheer::before{content:"";position:absolute;left:50%;top:50%;width:min(640px,94%);height:min(230px,100%);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(6,6,8,.85),rgba(6,6,8,.55) 55%,rgba(6,6,8,0));z-index:-1}
 .slot{border-radius:10px}
 @media (prefers-reduced-motion:no-preference){
   .hero .big20{animation:lit20 2.4s ease-out both}
@@ -1024,6 +1024,20 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     if(window.crowdFx) crowdFx.flash(.7);
   }
 
+  /* 演出：「Thank you!」はランキングの黒い枠の真ん中に出す（枠が画面に十分見えないときは画面の真ん中） */
+  function showCheer(){
+    if(!MOTION) return;
+    var ch = $('cheer'), box = $('rank-list'), st = ch.style;
+    st.left = st.top = st.width = st.height = '';
+    var r = box && !$('view-rank').hidden ? box.getBoundingClientRect() : null;
+    var top = r ? Math.max(r.top, 0) : 0, bot = r ? Math.min(r.bottom, window.innerHeight) : 0;
+    if(r && r.width > 0 && bot - top >= 180){
+      st.left = r.left + 'px'; st.width = r.width + 'px'; st.top = top + 'px'; st.height = (bot - top) + 'px';
+    }
+    ch.classList.remove('on'); void ch.offsetWidth; ch.classList.add('on');
+  }
+  window.kCheer = showCheer;
+
   /* 操作 */
   $('song-list').addEventListener('click', function(e){
     var b = e.target.closest('.song'); if(!b) return;
@@ -1101,10 +1115,10 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       if(wasEdit) saved[c].edits = (saved[c].edits || 0) + 1;
       saved[c].voted = sent; saved[c].votedTie = sentTie; saved[c].draft = []; saved[c].draftTies = []; store(false, saved);
       lastRanking[c] = r;
-      if(MOTION){ if(window.crowdFx) crowdFx.wave(); var ch = $('cheer'); ch.classList.remove('on'); void ch.offsetWidth; ch.classList.add('on'); }
-      if(c !== CAT) return;
+      if(MOTION && window.crowdFx) crowdFx.wave();
+      if(c !== CAT){ showCheer(); return; }
       editing = false; delete $('share').dataset.ready;
-      showVoteView(); renderRanking(r); showTab('rank');
+      showVoteView(); renderRanking(r); showTab('rank'); showCheer();
     }, function(err){
       var em = (err && err.message) ? err.message.replace(/^Error:\s*/, '') : '';
       if(em === '投票の変更は1回までです。'){ saved[c].edits = 1; store(false, saved); }
