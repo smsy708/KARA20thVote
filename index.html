@@ -60,6 +60,8 @@ header{padding-block:40px 6px;position:relative}
 .lead.wish{white-space:pre-line;color:var(--wine);font-weight:700;margin-bottom:6px}
 h1{font-size:clamp(19px,4.4vw,25px);font-weight:700;margin:6px 0 0;letter-spacing:.04em;text-wrap:balance;word-break:auto-phrase}
 .lead{color:var(--wine-soft);margin:6px 0 0;max-width:58ch;font-size:14px}
+.hero-box{width:fit-content;max-width:100%}
+.hero-box .lead{width:0;min-width:100%;max-width:none}  /* 幅はタイトルに合わせる（説明文は幅を広げない） */
 
 .cats{display:flex;gap:10px;margin-top:22px;max-width:560px}
 .cats button{flex:1 1 0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 16px;border-radius:16px;border:1px solid rgba(248,214,200,.28);background:var(--glass);color:var(--wine-soft);font-weight:700;font-size:15px;letter-spacing:.04em;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .15s,border-color .15s}
@@ -394,7 +396,7 @@ main{padding-block:20px 120px}
 @media (prefers-reduced-motion:no-preference){.track i{transition:width .7s cubic-bezier(.2,.7,.2,1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* 演出：開いたときに「20」が灯る／1位の欄が金色に光る／投票の瞬間の「Thank you!」／ランキングを10位から発表 */
-#cheer{position:fixed;left:0;right:0;top:38%;z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;opacity:0;text-shadow:0 0 24px rgba(6,6,8,.95),0 1px 4px rgba(6,6,8,.95)}
+#cheer{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;opacity:0;text-shadow:0 0 24px rgba(6,6,8,.95),0 1px 4px rgba(6,6,8,.95)}
 #cheer b{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(44px,9vw,76px);line-height:1;
   background:linear-gradient(115deg,#FFE6DB 5%,var(--pearl) 40%,var(--gold) 75%,#FFE6DB 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(246,190,170,.45))}
 #cheer span{font-size:15px;letter-spacing:.2em}
@@ -431,6 +433,7 @@ main{padding-block:20px 120px}
   <header>
     <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="ja" aria-pressed="false">日本語</button><button data-l="en" aria-pressed="false">EN</button><button data-l="ko" aria-pressed="false">한국어</button></div>
     <div class="eyebrow">KARA · 20th ANNIVERSARY CONCERT</div>
+    <div class="hero-box">
     <div class="hero">
       <div class="big20" aria-hidden="true">20</div>
       <div class="hero-txt">
@@ -441,6 +444,7 @@ main{padding-block:20px 120px}
     <p class="lead wish" data-i18n="wish">20周年コンサートが開催されますように…
 発表されたら、KARAとKAMILIAで作り上げる特別なコンサートにしたい。</p>
     <p class="lead" data-i18n="lead">KARAの曲から「聴きたい曲」と「好きな曲」を10曲ずつ選んで、順位をつけてください。片方だけでも投票できます。</p>
+    </div>
     <div class="cats" id="cats" role="group" aria-label="ランキングの種類" data-i18n-aria="catAria">
       <button data-c="hear" aria-pressed="true"><span data-i18n="catHear">聴きたい曲</span><small class="ck" data-ck="hear" hidden data-i18n="votedMark">✓ 投票済み</small></button>
       <button data-c="love" aria-pressed="false"><span data-i18n="catLove">好きな曲</span><small class="ck" data-ck="love" hidden data-i18n="votedMark">✓ 投票済み</small></button>
