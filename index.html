@@ -99,6 +99,16 @@ main{padding-block:20px 120px}
 .year{display:flex;align-items:baseline;gap:12px;font-family:var(--f-serif);font-style:italic;font-size:34px;line-height:1;margin:26px 0 6px}
 .year::after{content:"";flex:1;height:1px;background:var(--line)}
 .songs{list-style:none;margin:0;padding:0}
+/* 読み込み中：曲の行の形をした薄い帯がゆっくり明滅する */
+.loading p{margin:6px 6px 14px;font-size:13px;color:var(--wine-soft)}
+.loading i{display:block;height:46px;margin:0 6px 10px;border-radius:10px;background:linear-gradient(90deg,rgba(255,220,205,.05),rgba(255,220,205,.11),rgba(255,220,205,.05));background-size:200% 100%}
+@media (prefers-reduced-motion:no-preference){.loading i{animation:ld 1.4s ease-in-out infinite}}
+@keyframes ld{0%{background-position:100% 0}100%{background-position:-100% 0}}
+/* 試聴：曲名の右、＋の左に小さな▶（YouTubeで探す） */
+.songs li{position:relative}
+.song .pick{margin-left:34px}
+.play{position:absolute;right:58px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--wine-soft);border:1px solid rgba(248,214,200,.22);text-decoration:none;font-size:11px;padding-left:2px;background:rgba(255,230,220,.03)}
+.play:hover{color:var(--wine);border-color:var(--wine)}
 .song{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 6px;border-radius:0;transition:background .15s}
 .song:hover{background:rgba(255,220,205,.07)}
 .song .meta{flex:1;min-width:0}
@@ -286,6 +296,7 @@ main{padding-block:20px 120px}
 .lock p{margin:0 0 16px;color:var(--wine-soft);font-size:13.5px}
 .ri .bd{font-size:11.5px;color:var(--wine-soft);margin-top:3px;letter-spacing:.02em}
 .ri .bd span+span::before{content:"·";margin:0 6px;opacity:.6}
+.ri .bd span{white-space:nowrap}  /* 「3位 12人」の途中で折り返さない */
 .stat{font-size:12.5px;color:var(--wine-soft);letter-spacing:.06em}
 .stat b{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:44px;line-height:1;color:var(--wine);margin-right:4px}
 .rank-list{list-style:none;margin:0;padding:0;max-width:780px}
@@ -384,6 +395,7 @@ main{padding-block:20px 120px}
   .song .t{font-size:14px}
   .song .s{font-size:11.5px}
   .pick{width:34px;height:34px;font-size:16px}
+  .play{right:45px;width:28px;height:28px}
   .rank-list{padding:2px 12px}
   .ri{padding:9px 2px;gap:4px 10px}
   .ri.top1,.ri.top2,.ri.top3{padding-block:12px}
@@ -524,7 +536,7 @@ main{padding-block:20px 120px}
             <button class="chip" data-f="picked" aria-pressed="false" data-i18n="chipPicked">選んだ曲</button>
           </div>
         </div>
-        <div id="song-list"></div>
+        <div id="song-list"><div class="loading" role="status"><p>曲を読み込んでいます… · Loading songs… · 곡을 불러오는 중…</p><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       </div>
 
       <aside class="mine" id="mine">
@@ -723,7 +735,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       copied:'コピーしました。', copyFail:'コピーできませんでした。上の文章を選んでコピーしてください。', textCopied:'文章をコピーしました。',
       asOf:'{t} 時点', loadFail:'読み込めませんでした。「最新にする」を押してください。',
       pts:'点', votes:'票', bd:'{r} {n}人', rank:'{n}位',
-      kTitle:'タイトル曲', kJp:'日本', kKr:'韓国', kBoth:'韓国・日本',
+      listen:'「{t}」をYouTubeで聴く', kTitle:'タイトル曲', kJp:'日本', kKr:'韓国', kBoth:'韓国・日本',
       shareH:'KARA 20周年コンサートで聴きたい曲に投票しました🎤\nあなたがライブで聴きたい曲は？\n\nあなたも投票してね\n{url}\n{tags}',
       shareL:'KARAの好きな曲に投票しました💗\nあなたが好きなKARAの曲は？\n\nあなたも投票してね\n{url}\n{tags}',
       imgTitleH:'20周年コンサートで聴きたい曲', imgTitleL:'KARAの好きな曲', imgNo1H:'私がいちばん聴きたい曲', imgNo1L:'私がいちばん好きな曲', imgFoot:'投票はリンクから', imgMaking:'画像を作っています…',
@@ -761,7 +773,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       copied:'Copied.', copyFail:"Couldn't copy. Select the text above and copy it.", textCopied:'Text copied.',
       asOf:'as of {t}', loadFail:"Couldn't load. Press Refresh.",
       pts:'pts', votes:'votes', bd:'{r}: {n}', rank:'{o}',
-      kTitle:'Title track', kJp:'Japan', kKr:'Korea', kBoth:'Korea · Japan',
+      listen:'Listen to "{t}" on YouTube', kTitle:'Title track', kJp:'Japan', kKr:'Korea', kBoth:'Korea · Japan',
       shareH:"I voted for the songs I want to hear at KARA's 20th Anniversary Concert 🎤\nWhich songs do you want to hear live?\n\nCast your vote too\n{url}\n{tags}",
       shareL:"I voted for my favorite KARA songs 💗\nWhat are your favorite KARA songs?\n\nCast your vote too\n{url}\n{tags}",
       imgTitleH:'Songs I want to hear at the 20th concert', imgTitleL:'My favorite KARA songs', imgNo1H:'The song I want to hear most', imgNo1L:'My favorite song', imgFoot:'Vote via the link', imgMaking:'Creating image…',
@@ -799,7 +811,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       copied:'복사했어요.', copyFail:'복사하지 못했어요. 위의 텍스트를 선택해서 복사해 주세요.', textCopied:'텍스트를 복사했어요.',
       asOf:'{t} 기준', loadFail:"불러오지 못했어요. '새로고침'을 눌러 주세요.",
       pts:'점', votes:'표', bd:'{r} {n}명', rank:'{n}위',
-      kTitle:'타이틀곡', kJp:'일본', kKr:'한국', kBoth:'한국·일본',
+      listen:'"{t}" YouTube에서 듣기', kTitle:'타이틀곡', kJp:'일본', kKr:'한국', kBoth:'한국·일본',
       shareH:'KARA 20주년 콘서트에서 듣고 싶은 곡에 투표했어요🎤\n당신이 라이브로 듣고 싶은 곡은?\n\n당신도 투표해 주세요\n{url}\n{tags}',
       shareL:'KARA의 좋아하는 곡에 투표했어요💗\n당신이 좋아하는 KARA의 곡은?\n\n당신도 투표해 주세요\n{url}\n{tags}',
       imgTitleH:'20주년 콘서트에서 듣고 싶은 곡', imgTitleL:'내가 좋아하는 KARA의 곡', imgNo1H:'내가 가장 듣고 싶은 곡', imgNo1L:'내가 가장 좋아하는 곡', imgFoot:'투표는 링크에서', imgMaking:'이미지를 만드는 중…',
@@ -973,7 +985,11 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       meta.appendChild(t); meta.appendChild(sub);
       var p = document.createElement('span'); p.className = 'pick'; p.textContent = idx >= 0 ? rankNums(ties)[idx] : '＋';
       p.setAttribute('aria-hidden','true');
-      b.appendChild(meta); b.appendChild(p); li.appendChild(b); ul.appendChild(li);
+      b.appendChild(meta); b.appendChild(p); li.appendChild(b);
+      var pl = document.createElement('a'); pl.className = 'play'; pl.textContent = '▶'; pl.target = '_blank'; pl.rel = 'noopener';
+      pl.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent('KARA ' + s.title);
+      pl.setAttribute('aria-label', tr('listen', { t: dispTitle(s) })); pl.title = tr('listen', { t: dispTitle(s) });
+      li.appendChild(pl); ul.appendChild(li);
     });
     box.innerHTML = '';
     if(!list.length){
