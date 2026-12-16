@@ -438,6 +438,21 @@ main{padding-block:20px 120px}
   @keyframes rv{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
   @keyframes rv1{0%{opacity:0;transform:scale(.96);box-shadow:0 0 0 0 rgba(230,188,116,0)}40%{opacity:1;transform:none;box-shadow:0 0 34px 4px rgba(230,188,116,.45)}100%{opacity:1;box-shadow:0 0 0 0 rgba(230,188,116,0)}}
 }
+/* 開いたときのオープニング映像（初回だけ） */
+#intro{position:fixed;inset:0;z-index:300;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#intro .in-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000 center/cover no-repeat;text-align:center;padding:24px}
+#intro .in-start::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.78))}
+#intro .in-start>*{position:relative}
+#intro .in-eye{font-family:var(--f-serif);letter-spacing:.28em;font-size:12px;color:var(--wine-soft)}
+#intro .in-play{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border:0;border-radius:999px;background:var(--wine);color:var(--pearl-hi);font:700 17px/1 var(--f-body);cursor:pointer;box-shadow:0 0 0 0 rgba(248,214,200,.5);animation:inPulse 2.2s ease-out infinite}
+#intro .in-play svg{width:16px;height:16px}
+#intro .in-note{font-size:12px;color:var(--wine-soft)}
+#intro .in-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;padding:9px 16px;border:1px solid rgba(248,214,200,.35);border-radius:999px;background:rgba(0,0,0,.45);color:var(--wine);font:500 13px/1 var(--f-body);cursor:pointer}
+#intro .in-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold);z-index:2}
+@keyframes inPulse{0%{box-shadow:0 0 0 0 rgba(248,214,200,.45)}100%{box-shadow:0 0 0 18px rgba(248,214,200,0)}}
+@media (prefers-reduced-motion:reduce){#intro .in-play{animation:none}}
 </style>
 <script>
 (function(){
@@ -451,6 +466,41 @@ main{padding-block:20px 120px}
 </script>
 </head>
 <body>
+<div id="intro" hidden>
+  <video playsinline preload="metadata" poster="https://smsy708.github.io/KARA20thVote/opening.jpg" src="https://smsy708.github.io/KARA20thVote/opening.mp4"></video>
+  <div class="in-start" style="background-image:url(https://smsy708.github.io/KARA20thVote/opening.jpg)">
+    <div class="in-eye">KARA · 20th ANNIVERSARY</div>
+    <button type="button" class="in-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg><span data-in="play"></span></button>
+    <div class="in-note" data-in="note"></div>
+  </div>
+  <button type="button" class="in-skip" data-in="skip"></button>
+  <div class="in-bar"></div>
+</div>
+<script>
+/* 初めて開いたときだけ、MVをつないだオープニング映像を出す（ボタンを押すと音ありで流れる） */
+(function(){
+  var KEY='kara20-intro', box=document.getElementById('intro');
+  try{ if(localStorage.getItem(KEY) || /[?&](nointro|admin)/.test(location.search) || location.hash==='#admin') return; }catch(e){ return; }
+  var W={ja:{play:'KARAの20年を見る',note:'約1分・音が出ます',skip:'スキップ ›'},en:{play:'Watch 20 years of KARA',note:'About 1 min · Sound on',skip:'Skip ›'},ko:{play:'KARA의 20년 보기',note:'약 1분 · 소리가 나와요',skip:'건너뛰기 ›'}};
+  var l=null; try{ l=localStorage.getItem('kara20-lang'); }catch(e){}
+  var nav=(navigator.language||'').toLowerCase();
+  l=W[l]?l:nav.indexOf('ko')===0?'ko':nav.indexOf('ja')===0?'ja':'en';
+  [].forEach.call(box.querySelectorAll('[data-in]'),function(el){ el.textContent=W[l][el.dataset.in]; });
+  var v=box.querySelector('video'), start=box.querySelector('.in-start'), bar=box.querySelector('.in-bar'), done=false;
+  function gc(p){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'intro-'+p,title:'オープニング',event:true}); }catch(e){} }
+  function close(how){ if(done) return; done=true; try{ localStorage.setItem(KEY,'1'); }catch(e){} gc(how); try{ v.pause(); }catch(e){}
+    box.classList.add('out'); document.documentElement.style.overflow=''; setTimeout(function(){ box.remove(); },650); }
+  box.hidden=false; document.documentElement.style.overflow='hidden';
+  box.querySelector('.in-play').addEventListener('click',function(){
+    start.hidden=true; v.muted=false; var p=v.play(); gc('play');
+    if(p&&p.catch) p.catch(function(){ v.muted=true; v.play().catch(function(){ close('error'); }); });
+  });
+  box.querySelector('.in-skip').addEventListener('click',function(){ close(start.hidden?'skip-mid':'skip'); });
+  v.addEventListener('timeupdate',function(){ if(v.duration) bar.style.width=(v.currentTime/v.duration*100)+'%'; });
+  v.addEventListener('ended',function(){ close('end'); });
+  v.addEventListener('error',function(){ close('error'); });
+})();
+</script>
 <canvas id="crowd" aria-hidden="true"></canvas>
 <div id="cheer" aria-hidden="true"><b>Thank you!</b><span data-i18n="cheer">投票しました</span></div>
 <div class="wrap">
