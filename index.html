@@ -510,7 +510,7 @@ main{padding-block:20px 120px}
     [].forEach.call(box.querySelectorAll('[data-in]'),function(el){ el.textContent=W[l][el.dataset.in]; }); }
   var v=box.querySelector('video'), start=box.querySelector('.in-start'), bar=box.querySelector('.in-bar'), cap=box.querySelector('.in-cap'), capNow='', done=true, endT=null, ttl=box.querySelector('.in-title'), tIdx=-1;
   /* 曲名を出す時刻（秒）。MV素材/build.py が出す STARTS と合わせる */
-  var TT=[3.3,21.2,25.2,29.1,33.8,38.2,42.2,46.7];
+  var TT=[3.3,21.2,25.2,29.1,33.75,38.15,42.15,46.65];
   var TN={ja:['Lupin','ジャンピン','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO サマー!','ミスター'],en:['Lupin','Jumpin\'','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister'],ko:['Lupin','Jumping','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister']};
   function setTitle(i){ if(i===tIdx) return; tIdx=i; if(i<0) return; ttl.textContent=TN[l][i]; ttl.classList.remove('on'); void ttl.offsetWidth; ttl.classList.add('on'); }
     function setCap(k){ if(k===capNow) return; capNow=k; if(!k){ cap.classList.remove('on'); return; } var n=0; cap.innerHTML=W[l][k].split('\n').map(function(line,li){ return '<span class="ln'+li+'">'+Array.from(line).map(function(c){ return '<span class="ch" style="--i:'+(n++)+'">'+(c===' '?'&nbsp;':c.replace(/&/g,'&amp;').replace(/</g,'&lt;'))+'</span>'; }).join('')+'</span>'; }).join('<br>');
