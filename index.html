@@ -138,8 +138,15 @@ main{padding-block:20px 120px}
 .mini.tie{font-weight:700}
 .mini.tie[aria-pressed="true"]{background:var(--gold);color:#1C0B15;border-color:var(--gold)}
 .slot .n{flex:1;min-width:0;font-weight:700;font-size:14px;overflow-wrap:anywhere}
-.slot .grip{flex:none;width:20px;margin:0 -4px 0 -2px;text-align:center;font-size:17px;font-weight:700;letter-spacing:-5px;color:var(--wine-soft);opacity:.95;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:8px 0}
-.slot .grip:hover{opacity:1}
+.slot .grip{flex:none;display:grid;place-items:center;width:26px;height:34px;margin:0 -4px 0 -4px;border-radius:8px;color:var(--wine-soft);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .2s,color .2s}
+.slot .grip svg{fill:currentColor;display:block}
+.slot .grip:hover,.slot.drag .grip{background:rgba(255,230,220,.1);color:var(--gold)}
+.slot{position:relative}
+.drag-tip{position:absolute;left:62px;top:50%;margin-top:-13px;line-height:18px;z-index:3;padding:4px 10px;border-radius:999px;background:var(--gold);color:#1C0B15;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.drag-tip::after{content:"";position:absolute;left:-5px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:0;border-right-color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){.drag-tip{animation:tipIn .3s ease}.slot.nudge .grip{animation:nudge 1.1s ease 2}}
+@keyframes tipIn{from{opacity:0;transform:translateX(-4px)}}
+@keyframes nudge{0%,100%{transform:none}25%{transform:translateY(-4px)}75%{transform:translateY(4px)}}
 .slots.dragging .slot{transition:transform .15s ease}
 .slots.dragging .slot.drag{transition:none;position:relative;z-index:2;background:rgba(40,20,30,.92);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .slots.dragging{cursor:grabbing}
@@ -546,7 +553,7 @@ main{padding-block:20px 120px}
 
       <aside class="mine" id="mine">
         <h2>My Top 10<small data-i18n-c="mineSub">あなたの聴きたい曲TOP10</small></h2>
-        <p class="hint"><span data-i18n="hint">曲をタップすると上から順に入ります。「⋮⋮」をつかんで動かすか、↑↓で順位を入れ替えられます。1位ほど高い点になります。</span> <button class="link" id="how-link" data-i18n="howSub">ランキングの決まり方</button></p>
+        <p class="hint"><span data-i18n="hint">曲をタップすると上から順に入ります。左の「⠿」をつかんで動かすか、↑↓で順位を入れ替えられます。1位ほど高い点になります。</span> <button class="link" id="how-link" data-i18n="howSub">ランキングの決まり方</button></p>
         <ol class="slots" id="slots"></ol>
         <div class="form">
           <fieldset class="about" id="about">
@@ -724,7 +731,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'投票を変更する（1回まで）', editCancel:'変更をやめる', readyEdit:'この10曲に変更する（1回だけ）', editWarn:'投票の変更は1回だけです。送信したあとは、もう変更できません。', editDone:'投票の変更は済んでいます（変更は1回までです）。',
       searchPh:'曲名・アルバム名で検索（例：ミスター、Step、2013）',
       chipAll:'すべて', chipKr:'韓国の曲', chipJp:'日本オリジナル曲', chipLead:'タイトル曲', chipPicked:'選んだ曲',
-      mineSubH:'あなたの聴きたい曲TOP10', mineSubL:'あなたの好きな曲TOP10', hint:'曲をタップすると上から順に入ります。「⋮⋮」をつかんで動かすか、↑↓で順位を入れ替えられます。決めきれないときは「＝」で、上の曲と同じ順位にできます。', tieA:'「{t}」を上の曲と同じ順位にする', tiePt:'{p}点',
+      dragTip:'つかんで上下に動かせます', mineSubH:'あなたの聴きたい曲TOP10', mineSubL:'あなたの好きな曲TOP10', hint:'曲をタップすると上から順に入ります。左の「⠿」をつかんで動かすか、↑↓で順位を入れ替えられます。決めきれないときは「＝」で、上の曲と同じ順位にできます。', tieA:'「{t}」を上の曲と同じ順位にする', tiePt:'{p}点',
       anon:'名前やメールアドレスは不要です。投票はあとから1回だけ変更できます。',
       previewNote:'これはプレビューです。表示しているのは見た目確認用の仮の投票データです。', previewReset:'プレビューの投票をリセット',
       totalUnit:'人が投票', refresh:'最新にする', shareSub:'投票をシェア',
@@ -762,7 +769,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'Change my vote (once)', editCancel:'Cancel', readyEdit:'Change to these 10 songs (once only)', editWarn:'You can change your vote only once. After sending, it cannot be changed again.', editDone:'You have already changed your vote (only one change is allowed).',
       searchPh:'Search by song or album (e.g. Mister, Step, 2013)',
       chipAll:'All', chipKr:'Korean songs', chipJp:'Japanese originals', chipLead:'Title tracks', chipPicked:'My picks',
-      mineSubH:'Your Top 10 to hear', mineSubL:'Your Top 10 favorites', hint:'Tap a song to add it from the top. Drag "⋮⋮" or use ↑↓ to reorder. Can\'t decide? Tap "＝" to tie a song with the one above.', tieA:'Tie "{t}" with the song above', tiePt:'{p} pts',
+      dragTip:'Drag to reorder', mineSubH:'Your Top 10 to hear', mineSubL:'Your Top 10 favorites', hint:'Tap a song to add it from the top. Drag the dots "⠿" or use ↑↓ to reorder. Can\'t decide? Tap "＝" to tie a song with the one above.', tieA:'Tie "{t}" with the song above', tiePt:'{p} pts',
       anon:"No name or email address is needed. You can change your vote once later.",
       previewNote:'This is a preview. The votes shown are sample data for checking the design.', previewReset:'Reset preview vote',
       totalUnit:'people voted', refresh:'Refresh', shareSub:'Share your vote',
@@ -800,7 +807,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'투표 변경하기 (1회)', editCancel:'변경 취소', readyEdit:'이 10곡으로 변경하기 (1회만)', editWarn:'투표 변경은 한 번만 할 수 있어요. 보낸 뒤에는 다시 변경할 수 없어요.', editDone:'이미 투표를 변경했어요 (변경은 1회까지예요).',
       searchPh:'곡명·앨범명으로 검색 (예: 미스터, Step, 2013)',
       chipAll:'전체', chipKr:'한국 곡', chipJp:'일본 오리지널 곡', chipLead:'타이틀곡', chipPicked:'고른 곡',
-      mineSubH:'나의 듣고 싶은 곡 TOP10', mineSubL:'나의 좋아하는 곡 TOP10', hint:'곡을 탭하면 위에서부터 순서대로 들어가요. "⋮⋮"를 끌거나 ↑↓로 순위를 바꿀 수 있어요. 고르기 어려우면 "＝"로 위의 곡과 같은 순위로 할 수 있어요.', tieA:'"{t}"을(를) 위의 곡과 같은 순위로', tiePt:'{p}점',
+      dragTip:'잡고 위아래로 옮길 수 있어요', mineSubH:'나의 듣고 싶은 곡 TOP10', mineSubL:'나의 좋아하는 곡 TOP10', hint:'곡을 탭하면 위에서부터 순서대로 들어가요. 왼쪽의 "⠿"를 끌거나 ↑↓로 순위를 바꿀 수 있어요. 고르기 어려우면 "＝"로 위의 곡과 같은 순위로 할 수 있어요.', tieA:'"{t}"을(를) 위의 곡과 같은 순위로', tiePt:'{p}점',
       anon:'이름이나 이메일 주소는 필요 없어요. 투표는 나중에 한 번만 변경할 수 있어요.',
       previewNote:'미리보기입니다. 표시된 투표는 디자인 확인용 샘플 데이터예요.', previewReset:'미리보기 투표 초기화',
       totalUnit:'명이 투표', refresh:'새로고침', shareSub:'투표 공유하기',
@@ -1005,6 +1012,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   }
 
   /* TOP10 描画 */
+  var tipUntil = 0;
   function renderSlots(){
     var ol = $('slots'); ol.innerHTML = ''; fixTies();
     var rn = rankNums(ties), sp = slotPts(rn);
@@ -1015,7 +1023,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       if(id){ var pt = document.createElement('small'); pt.textContent = tr('tiePt', { p: fmtP(sp[i]) }); r.appendChild(pt); }
       var n = document.createElement('span'); n.className = 'n'; n.textContent = id ? dispTitle(byId[id]) : tr('empty');
       li.appendChild(r);
-      if(id){ var gp = document.createElement('span'); gp.className = 'grip'; gp.setAttribute('aria-hidden', 'true'); gp.textContent = '⋮⋮'; li.appendChild(gp); li.dataset.i = i; }
+      if(id){ var gp = document.createElement('span'); gp.className = 'grip'; gp.setAttribute('aria-hidden', 'true'); gp.innerHTML = '<svg viewBox="0 0 10 16" width="10" height="16"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></svg>'; li.appendChild(gp); li.dataset.i = i; }
       li.appendChild(n);
       if(id){
         if(i > 0){ var tb = mini('＝', 'tie', i, false, tr('tieA', { t: dispTitle(byId[id]) })); tb.classList.add('tie'); tb.setAttribute('aria-pressed', ties[i-1] ? 'true' : 'false'); li.appendChild(tb); }
@@ -1031,6 +1039,14 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     $('bar-n').textContent = picks.length;
     $('bar-go').textContent = left > 0 ? tr('barCheck') : tr('barGo');
     cur().draft = picks.slice(); cur().draftTies = ties.slice(); store(false, saved);
+    /* はじめて2曲目が入ったとき、1回だけ「つかんで動かせます」を出す */
+    var first = false;
+    if(picks.length >= 2 && !saved.dragTipShown){ saved.dragTipShown = true; store(false, saved); tipUntil = Date.now() + 6000; first = true;
+      setTimeout(function(){ var t = document.querySelector('.drag-tip'); if(t) t.remove(); var nd = document.querySelector('.slot.nudge'); if(nd) nd.classList.remove('nudge'); }, 6100); }
+    if(picks.length >= 2 && Date.now() < tipUntil && ol.children[1]){
+      var tp = document.createElement('span'); tp.className = 'drag-tip'; tp.textContent = tr('dragTip'); ol.children[1].appendChild(tp);
+      if(first) ol.children[1].classList.add('nudge');
+    }
   }
   function mini(label, act, i, dis, aria){
     var b = document.createElement('button'); b.className = 'mini'; b.textContent = label;
@@ -1093,7 +1109,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       var li = g.closest('.slot'), i = +li.dataset.i; e.preventDefault();
       dr = { li: li, i: i, to: i, y0: e.clientY, h: li.getBoundingClientRect().height, id: e.pointerId };
       try{ g.setPointerCapture(e.pointerId); }catch(err){}
-      li.classList.add('drag'); ol.classList.add('dragging');
+      li.classList.add('drag'); ol.classList.add('dragging'); tipUntil = 0; var tq = ol.querySelector('.drag-tip'); if(tq) tq.remove();
     });
     ol.addEventListener('pointermove', function(e){
       if(!dr || e.pointerId !== dr.id) return;
