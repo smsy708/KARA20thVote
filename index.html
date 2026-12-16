@@ -457,6 +457,13 @@ main{padding-block:20px 120px}
 .intro-again{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.28);color:var(--wine);font:500 13px/1 var(--f-body);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
 .intro-again svg{width:11px;height:11px;color:var(--gold)}
 .intro-again:hover,.intro-again:focus-visible{border-color:var(--gold);color:#fff;background:rgba(230,188,116,.12)}
+#intro .in-title{position:absolute;left:6%;bottom:13%;z-index:1;font:italic 700 clamp(30px,6.2vw,76px)/1.05 var(--f-serif);color:#fff;letter-spacing:.03em;text-shadow:0 0 26px rgba(230,188,116,.8),0 2px 14px rgba(0,0,0,.85);opacity:0;pointer-events:none}
+#intro .in-title::after{content:"";display:block;height:3px;width:min(60vw,420px);margin-top:12px;background:linear-gradient(90deg,var(--gold),rgba(230,188,116,0));transform-origin:left;transform:scaleX(0)}
+#intro .in-title.on{animation:tIn 1.9s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .in-title.on::after{animation:tLine .7s .12s ease-out forwards}
+@keyframes tIn{0%{opacity:0;transform:translateX(-48px) skewX(-10deg);filter:blur(8px)}16%{opacity:1;transform:none;filter:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateX(14px)}}
+@keyframes tLine{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){#intro .in-title.on{animation:tFade 1.9s forwards}@keyframes tFade{0%,100%{opacity:0}15%,85%{opacity:1}}}
 #intro .in-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold);z-index:2}
 @keyframes inPulse{0%{box-shadow:0 0 0 0 rgba(248,214,200,.45)}100%{box-shadow:0 0 0 18px rgba(248,214,200,0)}}
 @media (prefers-reduced-motion:reduce){#intro .in-play{animation:none}}
@@ -481,6 +488,7 @@ main{padding-block:20px 120px}
     <div class="in-note" data-in="note"></div>
   </div>
   <div class="in-cap" aria-live="polite"></div>
+  <div class="in-title" aria-hidden="true"></div>
   <button type="button" class="in-skip" data-in="skip"></button>
   <div class="in-bar"></div>
 </div>
@@ -489,12 +497,16 @@ main{padding-block:20px 120px}
    「オープニング映像をもう一度見る」（#intro-again）からはいつでも流せる */
 (function(){
   var KEY='kara20-intro', box=document.getElementById('intro');
-  var W={ja:{play:'KARAの20年を見る',note:'約45秒・音が出ます',skip:'スキップ ›',open:'KARA20周年へ',close:'あなたが聴きたい曲は\nなんですか？'},en:{play:'Watch 20 years of KARA',note:'About 45 sec · Sound on',skip:'Skip ›',open:'Toward KARA\'s 20th Anniversary',close:'Which song do you\nwant to hear?'},ko:{play:'KARA의 20년 보기',note:'약 45초 · 소리가 나와요',skip:'건너뛰기 ›',open:'KARA 20주년을 향해',close:'당신이 듣고 싶은 곡은\n무엇인가요?'}};
+  var W={ja:{play:'KARAの20年を見る',note:'約1分・音が出ます',skip:'スキップ ›',open:'KARA20周年へ',close:'あなたが聴きたい曲は\nなんですか？'},en:{play:'Watch 20 years of KARA',note:'About 1 min · Sound on',skip:'Skip ›',open:'Toward KARA\'s 20th Anniversary',close:'Which song do you\nwant to hear?'},ko:{play:'KARA의 20년 보기',note:'약 1분 · 소리가 나와요',skip:'건너뛰기 ›',open:'KARA 20주년을 향해',close:'당신이 듣고 싶은 곡은\n무엇인가요?'}};
   var l='ja';
   function lang(){ var x=null; try{ x=localStorage.getItem('kara20-lang'); }catch(e){} var nav=(navigator.language||'').toLowerCase();
     l=W[x]?x:nav.indexOf('ko')===0?'ko':nav.indexOf('ja')===0?'ja':'en';
     [].forEach.call(box.querySelectorAll('[data-in]'),function(el){ el.textContent=W[l][el.dataset.in]; }); }
-  var v=box.querySelector('video'), start=box.querySelector('.in-start'), bar=box.querySelector('.in-bar'), cap=box.querySelector('.in-cap'), capNow='', done=true, endT=null;
+  var v=box.querySelector('video'), start=box.querySelector('.in-start'), bar=box.querySelector('.in-bar'), cap=box.querySelector('.in-cap'), capNow='', done=true, endT=null, ttl=box.querySelector('.in-title'), tIdx=-1;
+  /* 曲名を出す時刻（秒）。MV素材/build.py が出す STARTS と合わせる */
+  var TT=[3.3,21.2,25.2,29.1,33.8,38.2,42.2,46.7];
+  var TN={ja:['Lupin','ジャンピン','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO サマー!','ミスター'],en:['Lupin','Jumpin\'','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister'],ko:['Lupin','Jumping','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister']};
+  function setTitle(i){ if(i===tIdx) return; tIdx=i; if(i<0) return; ttl.textContent=TN[l][i]; ttl.classList.remove('on'); void ttl.offsetWidth; ttl.classList.add('on'); }
   cap.style.whiteSpace='pre-line';
   function setCap(k){ if(k===capNow) return; capNow=k; if(!k){ cap.classList.remove('on'); return; } cap.textContent=W[l][k]; cap.classList.toggle('q',k==='close'); cap.classList.add('on'); }
   function gc(p){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'intro-'+p,title:'オープニング',event:true}); }catch(e){} }
@@ -503,7 +515,7 @@ main{padding-block:20px 120px}
   function close(how){ if(done) return; done=true; clearTimeout(endT); try{ localStorage.setItem(KEY,'1'); }catch(e){} gc(how); try{ v.pause(); }catch(e){}
     box.classList.add('out'); document.documentElement.style.overflow='';
     setTimeout(function(){ box.hidden=true; box.classList.remove('out'); var b=document.getElementById('intro-again'); b&&b.focus&&how!=='end'&&b.focus({preventScroll:true}); },650); }
-  function open(withStart){ lang(); done=false; clearTimeout(endT); capNow=''; cap.classList.remove('on'); bar.style.width='0';
+  function open(withStart){ lang(); done=false; clearTimeout(endT); capNow=''; cap.classList.remove('on'); tIdx=-1; ttl.classList.remove('on'); bar.style.width='0';
     try{ v.currentTime=0; }catch(e){}
     start.hidden=!withStart; box.classList.remove('out'); box.hidden=false; document.documentElement.style.overflow='hidden';
     if(!withStart) play(); }
@@ -511,7 +523,8 @@ main{padding-block:20px 120px}
   box.querySelector('.in-skip').addEventListener('click',function(){ close(start.hidden?'skip-mid':'skip'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(start.hidden?'skip-mid':'skip'); });
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#intro-again')){ open(false); gc('replay'); } });
-  v.addEventListener('timeupdate',function(){ if(done||!v.duration) return; var t=v.currentTime; bar.style.width=(t/v.duration*100)+'%'; setCap(t>=0.3&&t<4.3?'open':t>=v.duration-3.6?'close':''); });
+  v.addEventListener('timeupdate',function(){ if(done||!v.duration) return; var t=v.currentTime; bar.style.width=(t/v.duration*100)+'%'; setCap(t>=0.35&&t<2.75?'open':t>=v.duration-3.6?'close':'');
+    var ti=-1; for(var i=0;i<TT.length;i++){ if(t>=TT[i]&&t<TT[i]+1.9) ti=i; } setTitle(ti); });
   v.addEventListener('ended',function(){ setCap('close'); endT=setTimeout(function(){ close('end'); },2200); });
   v.addEventListener('error',function(){ close('error'); });
   try{ if(localStorage.getItem(KEY) || /[?&](nointro|admin)/.test(location.search) || location.hash==='#admin') return; }catch(e){ return; }
