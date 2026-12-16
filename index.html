@@ -453,6 +453,10 @@ main{padding-block:20px 120px}
 #intro .in-cap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:1;padding:0 24px;text-align:center;color:#fff;font:700 clamp(28px,6.4vw,68px)/1.35 var(--f-body);letter-spacing:.06em;text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6);opacity:0;transition:opacity .7s ease;pointer-events:none}
 #intro .in-cap.on{opacity:1}
 #intro .in-cap.q{top:auto;bottom:16%;transform:none}
+/* 「オープニング映像をもう一度見る」 */
+.intro-again{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.28);color:var(--wine);font:500 13px/1 var(--f-body);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.intro-again svg{width:11px;height:11px;color:var(--gold)}
+.intro-again:hover,.intro-again:focus-visible{border-color:var(--gold);color:#fff;background:rgba(230,188,116,.12)}
 #intro .in-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold);z-index:2}
 @keyframes inPulse{0%{box-shadow:0 0 0 0 rgba(248,214,200,.45)}100%{box-shadow:0 0 0 18px rgba(248,214,200,0)}}
 @media (prefers-reduced-motion:reduce){#intro .in-play{animation:none}}
@@ -481,30 +485,37 @@ main{padding-block:20px 120px}
   <div class="in-bar"></div>
 </div>
 <script>
-/* 初めて開いたときだけ、MVをつないだオープニング映像を出す（ボタンを押すと音ありで流れる） */
+/* 初めて開いたときだけ、MVをつないだオープニング映像を出す（ボタンを押すと音ありで流れる）。
+   「オープニング映像をもう一度見る」（#intro-again）からはいつでも流せる */
 (function(){
   var KEY='kara20-intro', box=document.getElementById('intro');
-  try{ if(localStorage.getItem(KEY) || /[?&](nointro|admin)/.test(location.search) || location.hash==='#admin') return; }catch(e){ return; }
   var W={ja:{play:'KARAの20年を見る',note:'約45秒・音が出ます',skip:'スキップ ›',open:'KARA20周年へ',close:'あなたが聴きたい曲は\nなんですか？'},en:{play:'Watch 20 years of KARA',note:'About 45 sec · Sound on',skip:'Skip ›',open:'Toward KARA\'s 20th Anniversary',close:'Which song do you\nwant to hear?'},ko:{play:'KARA의 20년 보기',note:'약 45초 · 소리가 나와요',skip:'건너뛰기 ›',open:'KARA 20주년을 향해',close:'당신이 듣고 싶은 곡은\n무엇인가요?'}};
-  var l=null; try{ l=localStorage.getItem('kara20-lang'); }catch(e){}
-  var nav=(navigator.language||'').toLowerCase();
-  l=W[l]?l:nav.indexOf('ko')===0?'ko':nav.indexOf('ja')===0?'ja':'en';
-  [].forEach.call(box.querySelectorAll('[data-in]'),function(el){ el.textContent=W[l][el.dataset.in]; });
-  var v=box.querySelector('video'), start=box.querySelector('.in-start'), bar=box.querySelector('.in-bar'), cap=box.querySelector('.in-cap'), capNow='', done=false;
+  var l='ja';
+  function lang(){ var x=null; try{ x=localStorage.getItem('kara20-lang'); }catch(e){} var nav=(navigator.language||'').toLowerCase();
+    l=W[x]?x:nav.indexOf('ko')===0?'ko':nav.indexOf('ja')===0?'ja':'en';
+    [].forEach.call(box.querySelectorAll('[data-in]'),function(el){ el.textContent=W[l][el.dataset.in]; }); }
+  var v=box.querySelector('video'), start=box.querySelector('.in-start'), bar=box.querySelector('.in-bar'), cap=box.querySelector('.in-cap'), capNow='', done=true, endT=null;
   cap.style.whiteSpace='pre-line';
   function setCap(k){ if(k===capNow) return; capNow=k; if(!k){ cap.classList.remove('on'); return; } cap.textContent=W[l][k]; cap.classList.toggle('q',k==='close'); cap.classList.add('on'); }
   function gc(p){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'intro-'+p,title:'オープニング',event:true}); }catch(e){} }
-  function close(how){ if(done) return; done=true; try{ localStorage.setItem(KEY,'1'); }catch(e){} gc(how); try{ v.pause(); }catch(e){}
-    box.classList.add('out'); document.documentElement.style.overflow=''; setTimeout(function(){ box.remove(); },650); }
-  box.hidden=false; document.documentElement.style.overflow='hidden';
-  box.querySelector('.in-play').addEventListener('click',function(){
-    start.hidden=true; v.muted=false; var p=v.play(); gc('play');
-    if(p&&p.catch) p.catch(function(){ v.muted=true; v.play().catch(function(){ close('error'); }); });
-  });
+  function play(){ start.hidden=true; v.muted=false; var p=v.play();
+    if(p&&p.catch) p.catch(function(){ v.muted=true; v.play().catch(function(){ close('error'); }); }); }
+  function close(how){ if(done) return; done=true; clearTimeout(endT); try{ localStorage.setItem(KEY,'1'); }catch(e){} gc(how); try{ v.pause(); }catch(e){}
+    box.classList.add('out'); document.documentElement.style.overflow='';
+    setTimeout(function(){ box.hidden=true; box.classList.remove('out'); var b=document.getElementById('intro-again'); b&&b.focus&&how!=='end'&&b.focus({preventScroll:true}); },650); }
+  function open(withStart){ lang(); done=false; clearTimeout(endT); capNow=''; cap.classList.remove('on'); bar.style.width='0';
+    try{ v.currentTime=0; }catch(e){}
+    start.hidden=!withStart; box.classList.remove('out'); box.hidden=false; document.documentElement.style.overflow='hidden';
+    if(!withStart) play(); }
+  box.querySelector('.in-play').addEventListener('click',function(){ play(); gc('play'); });
   box.querySelector('.in-skip').addEventListener('click',function(){ close(start.hidden?'skip-mid':'skip'); });
-  v.addEventListener('timeupdate',function(){ if(!v.duration) return; var t=v.currentTime; bar.style.width=(t/v.duration*100)+'%'; setCap(t>=0.3&&t<4.3?'open':t>=v.duration-3.6?'close':''); });
-  v.addEventListener('ended',function(){ setCap('close'); setTimeout(function(){ close('end'); },2200); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(start.hidden?'skip-mid':'skip'); });
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#intro-again')){ open(false); gc('replay'); } });
+  v.addEventListener('timeupdate',function(){ if(done||!v.duration) return; var t=v.currentTime; bar.style.width=(t/v.duration*100)+'%'; setCap(t>=0.3&&t<4.3?'open':t>=v.duration-3.6?'close':''); });
+  v.addEventListener('ended',function(){ setCap('close'); endT=setTimeout(function(){ close('end'); },2200); });
   v.addEventListener('error',function(){ close('error'); });
+  try{ if(localStorage.getItem(KEY) || /[?&](nointro|admin)/.test(location.search) || location.hash==='#admin') return; }catch(e){ return; }
+  open(true);
 })();
 </script>
 <canvas id="crowd" aria-hidden="true"></canvas>
@@ -524,6 +535,7 @@ main{padding-block:20px 120px}
     <p class="lead wish" data-i18n="wish">20周年コンサートが開催されますように…
 発表されたら、KARAとKAMILIAで作り上げる特別なコンサートにしたい。</p>
     <p class="lead" data-i18n="lead">KARAの曲から「聴きたい曲」と「好きな曲」を10曲ずつ選んで、順位をつけてください。片方だけでも投票できます。</p>
+    <button type="button" class="intro-again" id="intro-again"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg><span data-i18n="introAgain">オープニング映像をもう一度見る</span></button>
     </div>
     <div class="cats" id="cats" role="group" aria-label="ランキングの種類" data-i18n-aria="catAria">
       <button data-c="hear" aria-pressed="true"><span data-i18n="catHear">聴きたい曲</span><small class="ck" data-ck="hear" hidden data-i18n="votedMark">✓ 投票済み</small></button>
@@ -787,7 +799,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'投票を変更する（1回まで）', editCancel:'変更をやめる', readyEdit:'この10曲に変更する（1回だけ）', editWarn:'投票の変更は1回だけです。送信したあとは、もう変更できません。', editDone:'投票の変更は済んでいます（変更は1回までです）。',
       searchPh:'曲名・アルバム名で検索（例：ミスター、Step、2013）',
       chipAll:'すべて', chipKr:'韓国の曲', chipJp:'日本オリジナル曲', chipLead:'タイトル曲', chipPicked:'選んだ曲',
-      dragTip:'つかんで上下に動かせます', mineSubH:'あなたの聴きたい曲TOP10', mineSubL:'あなたの好きな曲TOP10', hint:'曲をタップすると上から順に入ります。左の「⠿」をつかんで動かすか、↑↓で順位を入れ替えられます。決めきれないときは「＝」で、上の曲と同じ順位にできます。', tieA:'「{t}」を上の曲と同じ順位にする', tiePt:'{p}点',
+      dragTip:'つかんで上下に動かせます', introAgain:'オープニング映像をもう一度見る', mineSubH:'あなたの聴きたい曲TOP10', mineSubL:'あなたの好きな曲TOP10', hint:'曲をタップすると上から順に入ります。左の「⠿」をつかんで動かすか、↑↓で順位を入れ替えられます。決めきれないときは「＝」で、上の曲と同じ順位にできます。', tieA:'「{t}」を上の曲と同じ順位にする', tiePt:'{p}点',
       anon:'名前やメールアドレスは不要です。投票はあとから1回だけ変更できます。',
       previewNote:'これはプレビューです。表示しているのは見た目確認用の仮の投票データです。', previewReset:'プレビューの投票をリセット',
       totalUnit:'人が投票', refresh:'最新にする', shareSub:'投票をシェア',
@@ -825,7 +837,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'Change my vote (once)', editCancel:'Cancel', readyEdit:'Change to these 10 songs (once only)', editWarn:'You can change your vote only once. After sending, it cannot be changed again.', editDone:'You have already changed your vote (only one change is allowed).',
       searchPh:'Search by song or album (e.g. Mister, Step, 2013)',
       chipAll:'All', chipKr:'Korean songs', chipJp:'Japanese originals', chipLead:'Title tracks', chipPicked:'My picks',
-      dragTip:'Drag to reorder', mineSubH:'Your Top 10 to hear', mineSubL:'Your Top 10 favorites', hint:'Tap a song to add it from the top. Drag the dots "⠿" or use ↑↓ to reorder. Can\'t decide? Tap "＝" to tie a song with the one above.', tieA:'Tie "{t}" with the song above', tiePt:'{p} pts',
+      dragTip:'Drag to reorder', introAgain:'Watch the opening again', mineSubH:'Your Top 10 to hear', mineSubL:'Your Top 10 favorites', hint:'Tap a song to add it from the top. Drag the dots "⠿" or use ↑↓ to reorder. Can\'t decide? Tap "＝" to tie a song with the one above.', tieA:'Tie "{t}" with the song above', tiePt:'{p} pts',
       anon:"No name or email address is needed. You can change your vote once later.",
       previewNote:'This is a preview. The votes shown are sample data for checking the design.', previewReset:'Reset preview vote',
       totalUnit:'people voted', refresh:'Refresh', shareSub:'Share your vote',
@@ -863,7 +875,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'투표 변경하기 (1회)', editCancel:'변경 취소', readyEdit:'이 10곡으로 변경하기 (1회만)', editWarn:'투표 변경은 한 번만 할 수 있어요. 보낸 뒤에는 다시 변경할 수 없어요.', editDone:'이미 투표를 변경했어요 (변경은 1회까지예요).',
       searchPh:'곡명·앨범명으로 검색 (예: 미스터, Step, 2013)',
       chipAll:'전체', chipKr:'한국 곡', chipJp:'일본 오리지널 곡', chipLead:'타이틀곡', chipPicked:'고른 곡',
-      dragTip:'잡고 위아래로 옮길 수 있어요', mineSubH:'나의 듣고 싶은 곡 TOP10', mineSubL:'나의 좋아하는 곡 TOP10', hint:'곡을 탭하면 위에서부터 순서대로 들어가요. 왼쪽의 "⠿"를 끌거나 ↑↓로 순위를 바꿀 수 있어요. 고르기 어려우면 "＝"로 위의 곡과 같은 순위로 할 수 있어요.', tieA:'"{t}"을(를) 위의 곡과 같은 순위로', tiePt:'{p}점',
+      dragTip:'잡고 위아래로 옮길 수 있어요', introAgain:'오프닝 영상 다시 보기', mineSubH:'나의 듣고 싶은 곡 TOP10', mineSubL:'나의 좋아하는 곡 TOP10', hint:'곡을 탭하면 위에서부터 순서대로 들어가요. 왼쪽의 "⠿"를 끌거나 ↑↓로 순위를 바꿀 수 있어요. 고르기 어려우면 "＝"로 위의 곡과 같은 순위로 할 수 있어요.', tieA:'"{t}"을(를) 위의 곡과 같은 순위로', tiePt:'{p}점',
       anon:'이름이나 이메일 주소는 필요 없어요. 투표는 나중에 한 번만 변경할 수 있어요.',
       previewNote:'미리보기입니다. 표시된 투표는 디자인 확인용 샘플 데이터예요.', previewReset:'미리보기 투표 초기화',
       totalUnit:'명이 투표', refresh:'새로고침', shareSub:'투표 공유하기',
