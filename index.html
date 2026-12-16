@@ -450,13 +450,19 @@ main{padding-block:20px 120px}
 #intro .in-play svg{width:16px;height:16px}
 #intro .in-note{font-size:12px;color:var(--wine-soft)}
 #intro .in-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;padding:9px 16px;border:1px solid rgba(248,214,200,.35);border-radius:999px;background:rgba(0,0,0,.45);color:var(--wine);font:500 13px/1 var(--f-body);cursor:pointer}
-#intro .in-cap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:1;padding:0 24px;text-align:center;color:#fff;font:700 clamp(28px,6.4vw,68px)/1.35 var(--f-body);letter-spacing:.06em;text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6);opacity:0;transition:opacity .7s ease;pointer-events:none}
-#intro .in-cap.on{opacity:1}
-#intro .in-cap.q{top:auto;bottom:16%;transform:none}
-/* 「オープニング映像をもう一度見る」 */
-.intro-again{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.28);color:var(--wine);font:500 13px/1 var(--f-body);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
-.intro-again svg{width:11px;height:11px;color:var(--gold)}
-.intro-again:hover,.intro-again:focus-visible{border-color:var(--gold);color:#fff;background:rgba(230,188,116,.12)}
+#intro .in-cap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:1;padding:0 24px;text-align:center;color:#fff;font:500 clamp(26px,5vw,58px)/1.3 var(--f-body);letter-spacing:.16em;text-shadow:0 0 22px rgba(255,255,255,.25),0 2px 16px rgba(0,0,0,.85);opacity:0;filter:blur(8px);transition:opacity .8s ease,filter .8s ease;pointer-events:none}
+#intro .in-cap.on{opacity:1;filter:none;animation:capTrk 3.2s cubic-bezier(.15,.7,.2,1) forwards}
+#intro .in-cap .ch{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.3em) scale(1.2)}
+#intro .in-cap.on .ch{animation:chIn 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 60ms + .1s)}
+#intro .in-cap::after{content:"";display:block;margin:18px auto 0;height:1px;width:min(52vw,380px);background:linear-gradient(90deg,rgba(230,188,116,0),var(--gold),rgba(230,188,116,0));transform:scaleX(0);transition:transform 1.4s .7s cubic-bezier(.2,.7,.2,1)}
+#intro .in-cap.on::after{transform:scaleX(1)}
+#intro .in-cap.q{top:auto;bottom:12%;transform:none;font:italic 600 clamp(30px,5.4vw,66px)/1.08 var(--f-serif);letter-spacing:.06em}
+#intro .in-cap.q.on{animation:capTrkQ 3.2s cubic-bezier(.15,.7,.2,1) forwards}
+#intro .in-cap.q .ln1 .ch{color:var(--gold);font-size:1.35em;text-shadow:0 0 28px rgba(230,188,116,.55),0 2px 16px rgba(0,0,0,.85)}
+@keyframes chIn{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes capTrk{from{letter-spacing:.6em}to{letter-spacing:.16em}}
+@keyframes capTrkQ{from{letter-spacing:.32em}to{letter-spacing:.06em}}
+@media (prefers-reduced-motion:reduce){#intro .in-cap.on,#intro .in-cap.q.on{animation:none}#intro .in-cap .ch{opacity:1;filter:none;transform:none}#intro .in-cap.on .ch{animation:none}}
 #intro .in-title{position:absolute;left:6%;bottom:13%;z-index:1;font:italic 700 clamp(30px,6.2vw,76px)/1.05 var(--f-serif);color:#fff;letter-spacing:.03em;text-shadow:0 0 26px rgba(230,188,116,.8),0 2px 14px rgba(0,0,0,.85);opacity:0;pointer-events:none}
 #intro .in-title::after{content:"";display:block;height:3px;width:min(60vw,420px);margin-top:12px;background:linear-gradient(90deg,var(--gold),rgba(230,188,116,0));transform-origin:left;transform:scaleX(0)}
 #intro .in-title.on{animation:tIn 1.9s cubic-bezier(.2,.8,.2,1) forwards}
@@ -497,7 +503,7 @@ main{padding-block:20px 120px}
    「オープニング映像をもう一度見る」（#intro-again）からはいつでも流せる */
 (function(){
   var KEY='kara20-intro', box=document.getElementById('intro');
-  var W={ja:{play:'KARAの20年を見る',note:'約1分・音が出ます',skip:'スキップ ›',open:'KARA20周年へ',close:'あなたが聴きたい曲は\nなんですか？'},en:{play:'Watch 20 years of KARA',note:'About 1 min · Sound on',skip:'Skip ›',open:'Toward KARA\'s 20th Anniversary',close:'Which song do you\nwant to hear?'},ko:{play:'KARA의 20년 보기',note:'약 1분 · 소리가 나와요',skip:'건너뛰기 ›',open:'KARA 20주년을 향해',close:'당신이 듣고 싶은 곡은\n무엇인가요?'}};
+  var W={ja:{play:'KARAの20年を見る',note:'約1分・音が出ます',skip:'スキップ ›',open:'KARA20周年へ',close:'Request Your\nTop 10'},en:{play:'Watch 20 years of KARA',note:'About 1 min · Sound on',skip:'Skip ›',open:'Toward KARA\'s 20th Anniversary',close:'Request Your\nTop 10'},ko:{play:'KARA의 20년 보기',note:'약 1분 · 소리가 나와요',skip:'건너뛰기 ›',open:'KARA 20주년을 향해',close:'Request Your\nTop 10'}};
   var l='ja';
   function lang(){ var x=null; try{ x=localStorage.getItem('kara20-lang'); }catch(e){} var nav=(navigator.language||'').toLowerCase();
     l=W[x]?x:nav.indexOf('ko')===0?'ko':nav.indexOf('ja')===0?'ja':'en';
@@ -507,8 +513,8 @@ main{padding-block:20px 120px}
   var TT=[3.3,21.2,25.2,29.1,33.8,38.2,42.2,46.7];
   var TN={ja:['Lupin','ジャンピン','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO サマー!','ミスター'],en:['Lupin','Jumpin\'','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister'],ko:['Lupin','Jumping','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister']};
   function setTitle(i){ if(i===tIdx) return; tIdx=i; if(i<0) return; ttl.textContent=TN[l][i]; ttl.classList.remove('on'); void ttl.offsetWidth; ttl.classList.add('on'); }
-  cap.style.whiteSpace='pre-line';
-  function setCap(k){ if(k===capNow) return; capNow=k; if(!k){ cap.classList.remove('on'); return; } cap.textContent=W[l][k]; cap.classList.toggle('q',k==='close'); cap.classList.add('on'); }
+    function setCap(k){ if(k===capNow) return; capNow=k; if(!k){ cap.classList.remove('on'); return; } var n=0; cap.innerHTML=W[l][k].split('\n').map(function(line,li){ return '<span class="ln'+li+'">'+Array.from(line).map(function(c){ return '<span class="ch" style="--i:'+(n++)+'">'+(c===' '?'&nbsp;':c.replace(/&/g,'&amp;').replace(/</g,'&lt;'))+'</span>'; }).join('')+'</span>'; }).join('<br>');
+    cap.classList.remove('on'); cap.classList.toggle('q',k==='close'); void cap.offsetWidth; cap.classList.add('on'); }
   function gc(p){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'intro-'+p,title:'オープニング',event:true}); }catch(e){} }
   function play(){ start.hidden=true; v.muted=false; var p=v.play();
     if(p&&p.catch) p.catch(function(){ v.muted=true; v.play().catch(function(){ close('error'); }); }); }
