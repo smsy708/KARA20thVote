@@ -138,6 +138,11 @@ main{padding-block:20px 120px}
 .mini.tie{font-weight:700}
 .mini.tie[aria-pressed="true"]{background:var(--gold);color:#1C0B15;border-color:var(--gold)}
 .slot .n{flex:1;min-width:0;font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.slot .grip{flex:none;width:20px;margin:0 -4px 0 -2px;text-align:center;font-size:17px;font-weight:700;letter-spacing:-5px;color:var(--wine-soft);opacity:.95;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:8px 0}
+.slot .grip:hover{opacity:1}
+.slots.dragging .slot{transition:transform .15s ease}
+.slots.dragging .slot.drag{transition:none;position:relative;z-index:2;background:rgba(40,20,30,.92);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.slots.dragging{cursor:grabbing}
 .slot.blank .r{opacity:.35}
 .slot.blank .n{color:var(--wine-soft);font-weight:400;opacity:.6;font-size:13px}
 .mini{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,230,220,.08);font-size:13px;line-height:1;flex:none}
@@ -541,7 +546,7 @@ main{padding-block:20px 120px}
 
       <aside class="mine" id="mine">
         <h2>My Top 10<small data-i18n-c="mineSub">あなたの聴きたい曲TOP10</small></h2>
-        <p class="hint"><span data-i18n="hint">曲をタップすると上から順に入ります。↑↓で順位を入れ替えられます。1位ほど高い点になります。</span> <button class="link" id="how-link" data-i18n="howSub">ランキングの決まり方</button></p>
+        <p class="hint"><span data-i18n="hint">曲をタップすると上から順に入ります。「⋮⋮」をつかんで動かすか、↑↓で順位を入れ替えられます。1位ほど高い点になります。</span> <button class="link" id="how-link" data-i18n="howSub">ランキングの決まり方</button></p>
         <ol class="slots" id="slots"></ol>
         <div class="form">
           <fieldset class="about" id="about">
@@ -719,7 +724,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'投票を変更する（1回まで）', editCancel:'変更をやめる', readyEdit:'この10曲に変更する（1回だけ）', editWarn:'投票の変更は1回だけです。送信したあとは、もう変更できません。', editDone:'投票の変更は済んでいます（変更は1回までです）。',
       searchPh:'曲名・アルバム名で検索（例：ミスター、Step、2013）',
       chipAll:'すべて', chipKr:'韓国の曲', chipJp:'日本オリジナル曲', chipLead:'タイトル曲', chipPicked:'選んだ曲',
-      mineSubH:'あなたの聴きたい曲TOP10', mineSubL:'あなたの好きな曲TOP10', hint:'曲をタップすると上から順に入ります。↑↓で順位を入れ替えられます。決めきれないときは「＝」で、上の曲と同じ順位にできます。', tieA:'「{t}」を上の曲と同じ順位にする', tiePt:'{p}点',
+      mineSubH:'あなたの聴きたい曲TOP10', mineSubL:'あなたの好きな曲TOP10', hint:'曲をタップすると上から順に入ります。「⋮⋮」をつかんで動かすか、↑↓で順位を入れ替えられます。決めきれないときは「＝」で、上の曲と同じ順位にできます。', tieA:'「{t}」を上の曲と同じ順位にする', tiePt:'{p}点',
       anon:'名前やメールアドレスは不要です。投票はあとから1回だけ変更できます。',
       previewNote:'これはプレビューです。表示しているのは見た目確認用の仮の投票データです。', previewReset:'プレビューの投票をリセット',
       totalUnit:'人が投票', refresh:'最新にする', shareSub:'投票をシェア',
@@ -757,7 +762,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'Change my vote (once)', editCancel:'Cancel', readyEdit:'Change to these 10 songs (once only)', editWarn:'You can change your vote only once. After sending, it cannot be changed again.', editDone:'You have already changed your vote (only one change is allowed).',
       searchPh:'Search by song or album (e.g. Mister, Step, 2013)',
       chipAll:'All', chipKr:'Korean songs', chipJp:'Japanese originals', chipLead:'Title tracks', chipPicked:'My picks',
-      mineSubH:'Your Top 10 to hear', mineSubL:'Your Top 10 favorites', hint:'Tap a song to add it from the top. Use ↑↓ to reorder. Can\'t decide? Tap "＝" to tie a song with the one above.', tieA:'Tie "{t}" with the song above', tiePt:'{p} pts',
+      mineSubH:'Your Top 10 to hear', mineSubL:'Your Top 10 favorites', hint:'Tap a song to add it from the top. Drag "⋮⋮" or use ↑↓ to reorder. Can\'t decide? Tap "＝" to tie a song with the one above.', tieA:'Tie "{t}" with the song above', tiePt:'{p} pts',
       anon:"No name or email address is needed. You can change your vote once later.",
       previewNote:'This is a preview. The votes shown are sample data for checking the design.', previewReset:'Reset preview vote',
       totalUnit:'people voted', refresh:'Refresh', shareSub:'Share your vote',
@@ -795,7 +800,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       editVote:'투표 변경하기 (1회)', editCancel:'변경 취소', readyEdit:'이 10곡으로 변경하기 (1회만)', editWarn:'투표 변경은 한 번만 할 수 있어요. 보낸 뒤에는 다시 변경할 수 없어요.', editDone:'이미 투표를 변경했어요 (변경은 1회까지예요).',
       searchPh:'곡명·앨범명으로 검색 (예: 미스터, Step, 2013)',
       chipAll:'전체', chipKr:'한국 곡', chipJp:'일본 오리지널 곡', chipLead:'타이틀곡', chipPicked:'고른 곡',
-      mineSubH:'나의 듣고 싶은 곡 TOP10', mineSubL:'나의 좋아하는 곡 TOP10', hint:'곡을 탭하면 위에서부터 순서대로 들어가요. ↑↓로 순위를 바꿀 수 있어요. 고르기 어려우면 "＝"로 위의 곡과 같은 순위로 할 수 있어요.', tieA:'"{t}"을(를) 위의 곡과 같은 순위로', tiePt:'{p}점',
+      mineSubH:'나의 듣고 싶은 곡 TOP10', mineSubL:'나의 좋아하는 곡 TOP10', hint:'곡을 탭하면 위에서부터 순서대로 들어가요. "⋮⋮"를 끌거나 ↑↓로 순위를 바꿀 수 있어요. 고르기 어려우면 "＝"로 위의 곡과 같은 순위로 할 수 있어요.', tieA:'"{t}"을(를) 위의 곡과 같은 순위로', tiePt:'{p}점',
       anon:'이름이나 이메일 주소는 필요 없어요. 투표는 나중에 한 번만 변경할 수 있어요.',
       previewNote:'미리보기입니다. 표시된 투표는 디자인 확인용 샘플 데이터예요.', previewReset:'미리보기 투표 초기화',
       totalUnit:'명이 투표', refresh:'새로고침', shareSub:'투표 공유하기',
@@ -1009,7 +1014,9 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       var r = document.createElement('span'); r.className = 'r' + (rn[i] === 1 ? ' g' : ''); r.textContent = rn[i];
       if(id){ var pt = document.createElement('small'); pt.textContent = tr('tiePt', { p: fmtP(sp[i]) }); r.appendChild(pt); }
       var n = document.createElement('span'); n.className = 'n'; n.textContent = id ? dispTitle(byId[id]) : tr('empty');
-      li.appendChild(r); li.appendChild(n);
+      li.appendChild(r);
+      if(id){ var gp = document.createElement('span'); gp.className = 'grip'; gp.setAttribute('aria-hidden', 'true'); gp.textContent = '⋮⋮'; li.appendChild(gp); li.dataset.i = i; }
+      li.appendChild(n);
       if(id){
         if(i > 0){ var tb = mini('＝', 'tie', i, false, tr('tieA', { t: dispTitle(byId[id]) })); tb.classList.add('tie'); tb.setAttribute('aria-pressed', ties[i-1] ? 'true' : 'false'); li.appendChild(tb); }
         li.appendChild(mini('↑', 'up', i, i === 0, tr('up', { t: dispTitle(byId[id]) })));
@@ -1076,6 +1083,35 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     if(a === 'down' && i < picks.length - 1){ var u = picks[i+1]; picks[i+1] = picks[i]; picks[i] = u; }
     renderAll(); topFx(top0);
   });
+  /* ドラッグで並べ替え：曲名の左の「⋮⋮」をつかんで上下に動かす（↑↓ボタンもそのまま使える） */
+  (function(){
+    var ol = $('slots'), dr = null;
+    function at(y){ var lis = [].slice.call(ol.children, 0, picks.length), k = 0;
+      for(var j = 0; j < lis.length; j++){ var r = lis[j].getBoundingClientRect(); if(y > r.top + r.height / 2) k = j; } return k; }
+    ol.addEventListener('pointerdown', function(e){
+      var g = e.target.closest('.grip'); if(!g || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      var li = g.closest('.slot'), i = +li.dataset.i; e.preventDefault();
+      dr = { li: li, i: i, to: i, y0: e.clientY, h: li.getBoundingClientRect().height, id: e.pointerId };
+      try{ g.setPointerCapture(e.pointerId); }catch(err){}
+      li.classList.add('drag'); ol.classList.add('dragging');
+    });
+    ol.addEventListener('pointermove', function(e){
+      if(!dr || e.pointerId !== dr.id) return;
+      var dy = e.clientY - dr.y0; dr.li.style.transform = 'translateY(' + dy + 'px)';
+      var lis = [].slice.call(ol.children, 0, picks.length), r0 = lis[0].getBoundingClientRect(), rl = lis[lis.length - 1].getBoundingClientRect();
+      var to = Math.max(0, Math.min(picks.length - 1, Math.round(dy / dr.h) + dr.i)); dr.to = to;
+      lis.forEach(function(x, j){ if(x === dr.li) return; var s2 = 0;
+        if(dr.i < to && j > dr.i && j <= to) s2 = -dr.h; if(dr.i > to && j < dr.i && j >= to) s2 = dr.h;
+        x.style.transform = s2 ? 'translateY(' + s2 + 'px)' : ''; });
+    });
+    function end(e){
+      if(!dr || (e && e.pointerId !== dr.id)) return;
+      var d = dr; dr = null; ol.classList.remove('dragging');
+      [].forEach.call(ol.children, function(x){ x.style.transform = ''; x.classList.remove('drag'); });
+      if(d.to !== d.i){ var top0 = picks[0], it = picks.splice(d.i, 1)[0]; picks.splice(d.to, 0, it); renderAll(); topFx(top0); }
+    }
+    ol.addEventListener('pointerup', end); ol.addEventListener('pointercancel', end);
+  })();
   $('q').addEventListener('input', function(e){ query = e.target.value; renderSongs(); });
   $('chips').addEventListener('click', function(e){
     var c = e.target.closest('.chip'); if(!c) return;
@@ -1131,6 +1167,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       if(wasEdit) saved[c].edits = (saved[c].edits || 0) + 1;
       saved[c].voted = sent; saved[c].votedTie = sentTie; saved[c].draft = []; saved[c].draftTies = []; store(false, saved);
       lastRanking[c] = r;
+      try{ if(window.goatcounter && goatcounter.count) goatcounter.count({ path: (wasEdit ? 'vote-edit-' : 'vote-done-') + c, title: wasEdit ? '投票を変更' : '投票した', event: true }); }catch(err){}
       if(MOTION && window.crowdFx) crowdFx.wave();
       if(c !== CAT){ showCheer(); return; }
       editing = false; delete $('share').dataset.ready;
@@ -1178,6 +1215,9 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     }
     try{ navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); }catch(e){ fallback(); }
   }
+  /* シェアのボタンが押された回数を数える（GitHub版のアクセス解析） */
+  $('share').addEventListener('click', function(e){ var a = e.target.closest('#sh-x,#sh-insta,#sh-threads,#sh-copy'); if(!a) return;
+    try{ if(window.goatcounter && goatcounter.count) goatcounter.count({ path: 'share-' + a.id.slice(3), title: 'シェア', event: true }); }catch(err){} });
   $('sh-copy').addEventListener('click', function(){
     copyText(function(ok){ shMsg(ok ? tr('copied') : tr('copyFail'), !ok); });
   });
@@ -1865,10 +1905,16 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   function run(){ var sc = document.createElement('script'); sc.textContent = document.getElementById('main-js').textContent; document.body.appendChild(sc); }
   function fail(){ var p = document.createElement('p'); p.style.cssText = 'position:fixed;left:16px;right:16px;top:16px;z-index:99;padding:12px 16px;border-radius:12px;background:#2a1c1a;color:#ffe8de;font-size:14px';
     p.textContent = '読み込めませんでした。通信状態を確かめて、ページを再読み込みしてください。 / Failed to load. Please reload. / 불러오지 못했어요. 새로고침해 주세요.'; document.body.appendChild(p); }
+  /* 前回読み込んだ曲リストを端末に覚えておき、2回目からはすぐ表示する（裏で最新を読み込んで次回に使う） */
+  var KEY = 'kara20-init', cached = null, started = false;
+  try{ cached = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){}
+  if(cached && Array.isArray(cached.songs) && cached.songs.length){ SONGS = cached.songs; SHARE = cached.share; started = true; run(); }
   fetch(API, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ fn:'init' }) })
     .then(function(r){ return r.json(); })
-    .then(function(j){ if(!j.ok) throw new Error(j.error); SONGS = j.data.songs; SHARE = j.data.share; run(); })
-    .catch(fail);
+    .then(function(j){ if(!j.ok) throw new Error(j.error);
+      try{ localStorage.setItem(KEY, JSON.stringify({ songs: j.data.songs, share: j.data.share, t: Date.now() })); }catch(e){}
+      if(!started){ SONGS = j.data.songs; SHARE = j.data.share; started = true; run(); } })
+    .catch(function(){ if(!started) fail(); });
 })();
 </script>
 <script>
