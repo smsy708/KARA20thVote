@@ -484,6 +484,16 @@ main{padding-block:20px 120px}
 <script>
 (function(){
   if(!/\.github\.io$/.test(location.hostname)) return;
+  var q = new URLSearchParams(location.search), msg = '';
+  try{
+    if(q.has('notrack')){ localStorage.setItem('skipgc','t'); msg = 'この端末は訪問者数に数えません'; }
+    if(q.has('track')){ localStorage.removeItem('skipgc'); msg = 'この端末も訪問者数に数えます'; }
+  }catch(e){}
+  var show = function(){ var t = document.createElement('div'); t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111a;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;z-index:9999';
+    document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 3000); };
+  if(msg){ if(document.body) show(); else addEventListener('DOMContentLoaded', show); }
+  try{ if(localStorage.getItem('skipgc') === 't' || navigator.webdriver) return; }catch(e){}
   var c = new URLSearchParams(location.search).get('c');
   window.goatcounter = { path: function(){ return location.pathname + (c === 'love' ? '?c=love' : ''); } };
   var sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
