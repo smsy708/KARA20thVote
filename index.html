@@ -477,9 +477,12 @@ main{padding-block:20px 120px}
 .intro-again{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.28);color:var(--wine-soft);font:500 11.5px/1 var(--f-body);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
 .intro-again svg{width:8px;height:8px;color:var(--gold)}
 .intro-again:hover,.intro-again:focus-visible{border-color:var(--gold);color:#fff;background:rgba(230,188,116,.12)}
+#intro .in-sound{position:absolute;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid rgba(248,214,200,.35);border-radius:999px;background:rgba(0,0,0,.45);color:var(--wine);font:500 13px/1 var(--f-body);cursor:pointer;animation:inPulse 2.2s ease-out infinite}
+#intro .in-sound svg{width:16px;height:16px}
+#intro .in-sound[hidden]{display:none}
 #intro .in-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold);z-index:2}
 @keyframes inPulse{0%{box-shadow:0 0 0 0 rgba(248,214,200,.45)}100%{box-shadow:0 0 0 18px rgba(248,214,200,0)}}
-@media (prefers-reduced-motion:reduce){#intro .in-play{animation:none}}
+@media (prefers-reduced-motion:reduce){#intro .in-play,#intro .in-sound{animation:none}}
 </style>
 <script>
 (function(){
@@ -511,6 +514,7 @@ main{padding-block:20px 120px}
   </div>
   <div class="in-cap" aria-live="polite"></div>
   <div class="in-title" aria-hidden="true"></div>
+  <button type="button" class="in-sound" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3.5v11L5 10H2z" fill="currentColor"/><path d="M11 5.5l4 5M15 5.5l-4 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-in="sound"></span></button>
   <button type="button" class="in-skip" data-in="skip"></button>
   <div class="in-bar"></div>
 </div>
@@ -519,12 +523,13 @@ main{padding-block:20px 120px}
    「オープニング映像をもう一度見る」（#intro-again）からはいつでも流せる */
 (function(){
   var KEY='kara20-intro', box=document.getElementById('intro');
-  var W={ja:{play:'KARAの20年を見る',skip:'スキップ ›',open:'KARA20周年へ',close:'Request Your\nTop 10'},en:{play:'Watch 20 years of KARA',skip:'Skip ›',open:'Toward KARA\'s 20th Anniversary',close:'Request Your\nTop 10'},ko:{play:'KARA의 20년 보기',skip:'건너뛰기 ›',open:'KARA 20주년을 향해',close:'Request Your\nTop 10'}};
+  var W={ja:{play:'KARAの20年を見る',skip:'スキップ ›',sound:'タップで音を出す',open:'KARA20周年へ',close:'Request Your\nTop 10'},en:{play:'Watch 20 years of KARA',skip:'Skip ›',sound:'Tap for sound',open:'Toward KARA\'s 20th Anniversary',close:'Request Your\nTop 10'},ko:{play:'KARA의 20년 보기',skip:'건너뛰기 ›',sound:'탭하면 소리가 나와요',open:'KARA 20주년을 향해',close:'Request Your\nTop 10'}};
   var l='ja';
   function lang(){ var x=null; try{ x=localStorage.getItem('kara20-lang'); }catch(e){} var nav=(navigator.language||'').toLowerCase();
     l=W[x]?x:nav.indexOf('ko')===0?'ko':nav.indexOf('ja')===0?'ja':'en';
     [].forEach.call(box.querySelectorAll('[data-in]'),function(el){ el.textContent=W[l][el.dataset.in]; }); }
-  var v=box.querySelector('video'), start=box.querySelector('.in-start'), bar=box.querySelector('.in-bar'), cap=box.querySelector('.in-cap'), capNow='', done=true, endT=null, ttl=box.querySelector('.in-title'), tIdx=-1;
+  var v=box.querySelector('video'), start=box.querySelector('.in-start'), bar=box.querySelector('.in-bar'), cap=box.querySelector('.in-cap'), capNow='', done=true, endT=null, ttl=box.querySelector('.in-title'), tIdx=-1, snd=box.querySelector('.in-sound');
+  v.addEventListener('volumechange',function(){ snd.hidden=!v.muted; });
   /* 曲名を出す時刻（秒）。MV素材/build.py が出す STARTS と合わせる */
   var TT=[3.3,10.94,15.22,19.09,24.26,29.19,33.04,38.01];
   var TN={ja:['Lupin','ジャンピン','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO サマー!','ミスター'],en:['Lupin','Jumpin\'','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister'],ko:['Lupin','Jumping','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister']};
@@ -533,7 +538,7 @@ main{padding-block:20px 120px}
     cap.classList.remove('on'); cap.classList.toggle('q',k==='close'); void cap.offsetWidth; cap.classList.add('on'); }
   function gc(p){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'intro-'+p,title:'オープニング',event:true}); }catch(e){} }
   function play(){ start.hidden=true; v.muted=false; var p=v.play();
-    if(p&&p.catch) p.catch(function(){ v.muted=true; v.play().catch(function(){ close('error'); }); }); }
+    if(p&&p.catch) p.catch(function(){ v.muted=true; snd.hidden=false; v.play().catch(function(){ close('error'); }); }); }
   function close(how){ if(done) return; done=true; clearTimeout(endT); try{ localStorage.setItem(KEY,'1'); }catch(e){} gc(how); try{ v.pause(); }catch(e){}
     box.classList.add('out'); document.documentElement.style.overflow='';
     setTimeout(function(){ box.hidden=true; box.classList.remove('out'); var b=document.getElementById('intro-again'); b&&b.focus&&how!=='end'&&b.focus({preventScroll:true}); },650); }
@@ -543,7 +548,7 @@ main{padding-block:20px 120px}
     if(!withStart) play(); }
   box.querySelector('.in-play').addEventListener('click',function(){ play(); gc('play'); });
   /* 自動再生は音なしになることが多いので、画面に触れたら音を出す */
-  box.addEventListener('click',function(e){ if(e.target.closest('.in-skip')) return; if(v.muted&&!done) v.muted=false; });
+  box.addEventListener('click',function(e){ if(e.target.closest('.in-skip')) return; if(v.muted&&!done){ v.muted=false; gc('unmute'); } });
   box.querySelector('.in-skip').addEventListener('click',function(){ close(start.hidden?'skip-mid':'skip'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(start.hidden?'skip-mid':'skip'); });
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#intro-again')){ open(false); gc('replay'); } });
