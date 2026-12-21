@@ -515,7 +515,7 @@ main{padding-block:20px 120px}
   <div class="in-bar"></div>
 </div>
 <script>
-/* 初めて開いたときだけ、MVをつないだオープニング映像を出す（ボタンを押すと音ありで流れる）。
+/* 初めて開いたときだけ、MVをつないだオープニング映像を自動で流す（音が止められていれば消音で流し、画面に触れると音が出る）。
    「オープニング映像をもう一度見る」（#intro-again）からはいつでも流せる */
 (function(){
   var KEY='kara20-intro', box=document.getElementById('intro');
@@ -542,6 +542,8 @@ main{padding-block:20px 120px}
     start.hidden=!withStart; box.classList.remove('out'); box.hidden=false; document.documentElement.style.overflow='hidden';
     if(!withStart) play(); }
   box.querySelector('.in-play').addEventListener('click',function(){ play(); gc('play'); });
+  /* 自動再生は音なしになることが多いので、画面に触れたら音を出す */
+  box.addEventListener('click',function(e){ if(e.target.closest('.in-skip')) return; if(v.muted&&!done) v.muted=false; });
   box.querySelector('.in-skip').addEventListener('click',function(){ close(start.hidden?'skip-mid':'skip'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(start.hidden?'skip-mid':'skip'); });
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#intro-again')){ open(false); gc('replay'); } });
@@ -550,7 +552,7 @@ main{padding-block:20px 120px}
   v.addEventListener('ended',function(){ setCap('close'); endT=setTimeout(function(){ close('end'); },2200); });
   v.addEventListener('error',function(){ close('error'); });
   try{ if(localStorage.getItem(KEY) || /[?&](nointro|admin)/.test(location.search) || location.hash==='#admin') return; }catch(e){ return; }
-  open(true);
+  open(false); gc('auto');
 })();
 </script>
 <canvas id="crowd" aria-hidden="true"></canvas>
