@@ -508,7 +508,6 @@ main{padding-block:20px 120px}
   <div class="in-start" style="background-image:url(https://smsy708.github.io/KARA20thVote/opening.jpg)">
     <div class="in-eye">KARA · 20th ANNIVERSARY</div>
     <button type="button" class="in-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg><span data-in="play"></span></button>
-    <div class="in-note" data-in="note"></div>
   </div>
   <div class="in-cap" aria-live="polite"></div>
   <div class="in-title" aria-hidden="true"></div>
@@ -520,7 +519,7 @@ main{padding-block:20px 120px}
    「オープニング映像をもう一度見る」（#intro-again）からはいつでも流せる */
 (function(){
   var KEY='kara20-intro', box=document.getElementById('intro');
-  var W={ja:{play:'KARAの20年を見る',note:'約1分・音が出ます',skip:'スキップ ›',open:'KARA20周年へ',close:'Request Your\nTop 10'},en:{play:'Watch 20 years of KARA',note:'About 1 min · Sound on',skip:'Skip ›',open:'Toward KARA\'s 20th Anniversary',close:'Request Your\nTop 10'},ko:{play:'KARA의 20년 보기',note:'약 1분 · 소리가 나와요',skip:'건너뛰기 ›',open:'KARA 20주년을 향해',close:'Request Your\nTop 10'}};
+  var W={ja:{play:'KARAの20年を見る',skip:'スキップ ›',open:'KARA20周年へ',close:'Request Your\nTop 10'},en:{play:'Watch 20 years of KARA',skip:'Skip ›',open:'Toward KARA\'s 20th Anniversary',close:'Request Your\nTop 10'},ko:{play:'KARA의 20년 보기',skip:'건너뛰기 ›',open:'KARA 20주년을 향해',close:'Request Your\nTop 10'}};
   var l='ja';
   function lang(){ var x=null; try{ x=localStorage.getItem('kara20-lang'); }catch(e){} var nav=(navigator.language||'').toLowerCase();
     l=W[x]?x:nav.indexOf('ko')===0?'ko':nav.indexOf('ja')===0?'ja':'en';
