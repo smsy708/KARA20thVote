@@ -578,8 +578,7 @@ main{padding-block:20px 120px}
         <h1 data-i18n-html="h1">20周年コンサートで<br class="sp-br">聴きたい曲・好きな曲</h1>
       </div>
     </div>
-    <p class="lead wish" data-i18n="wish">20周年コンサートが開催されますように…
-発表されたら、KARAとKAMILIAで作り上げる特別なコンサートにしたい。</p>
+    <p class="lead wish" data-i18n="wish">20周年コンサートが開催されますように…</p>
     <p class="lead" data-i18n="lead">KARAの曲から「聴きたい曲」と「好きな曲」を10曲ずつ選んで、順位をつけてください。片方だけでも投票できます。</p>
     <p class="lead fan-note" data-i18n="fanNote">※実際のコンサートとは関係ありません</p>
     <button type="button" class="intro-again" id="intro-again"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg><span data-i18n="introAgain">オープニング映像をもう一度見る</span></button>
@@ -831,7 +830,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   /* ───── 言語（日本語・英語・韓国語） ───── */
   var T = {
     ja: {
-      cheer:'投票しました', h1:'20周年コンサートで<br class="sp-br">聴きたい曲・好きな曲', wish:'20周年コンサートが開催されますように…\n発表されたら、KARAとKAMILIAで作り上げる特別なコンサートにしたい。', lead:'KARAの曲から「聴きたい曲」と「好きな曲」を10曲ずつ選んで、順位をつけてください。片方だけでも投票できます。', fanNote:'※実際のコンサートとは関係ありません',
+      cheer:'投票しました', h1:'20周年コンサートで<br class="sp-br">聴きたい曲・好きな曲', wish:'20周年コンサートが開催されますように…', lead:'KARAの曲から「聴きたい曲」と「好きな曲」を10曲ずつ選んで、順位をつけてください。片方だけでも投票できます。', fanNote:'※実際のコンサートとは関係ありません',
       tabReq:'リクエスト', reqSub:'20周年コンサートへのリクエスト', reqP:'見たい演出、衣装、ユニット曲、欲しいグッズなど、コンサートへのリクエスト（妄想）を自由に書いてください。内容は確認してから一覧に載せます。', reqPh:'例：ジヨンジのステージがもう一度見たい', reqSend:'リクエストを送る', reqSent:'送信しました。確認してから一覧に載ります。', reqPending:'あなたのリクエストのうち、確認待ち：{n}件', reqLeft:'今日あと{n}件送れます（1日5件まで）', reqNoLeft:'今日送れるのは5件までです。また明日送ってください。', reqByLikes:'いいね順', reqByNew:'新着順', reqEmpty:'まだ公開されたリクエストはありません。', reqLike:'いいね', reqUnlike:'いいねを取り消す', reqFail:'送信できませんでした。通信状態を確かめて、もう一度押してください。',
       tabAdmin:'秘密のページ', admEntry:'秘密のページ', admEntryP:'後日解禁される合言葉で、秘密のページにご案内します。', admKeyPh:'合言葉', admOpen:'開く', admBad:'合言葉が違います。', aboutH:'あなたについて', aboutP:'傾向を見るためだけに使います。答えたくない項目は「回答しない」を選んでください。', aNat:'国籍', natTop:'ファンの多い国・地域', natRest:'その他の国・地域（五十音順）', aAge:'年齢', aGender:'性別', aEra:'ファン歴', aPick:'選んでください', needAbout:'国籍・年齢・性別・ファン歴を選んでください（答えたくない項目は「回答しない」）。',
       catAria:'ランキングの種類', catHear:'聴きたい曲', catLove:'好きな曲', votedMark:'✓ 投票済み',
@@ -869,7 +868,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       altTop10H:'あなたの聴きたい曲TOP10のシェア用画像', altTop10L:'あなたの好きな曲TOP10のシェア用画像', altNo1H:'あなたが一番聴きたい曲のシェア用画像', altNo1L:'あなたが一番好きな曲のシェア用画像', locale:'ja-JP'
     },
     en: {
-      cheer:'Your vote is in', h1:'Songs to Hear at the 20th Concert<br class="sp-br"> &amp; Favorite Songs', wish:"Here's hoping KARA's 20th Anniversary Concert comes true…\nOnce it's announced, we want it to be a special concert that KARA and KAMILIA create together.", lead:"Pick and rank 10 KARA songs for each list: songs to hear and favorite songs. Voting in just one is fine.", fanNote:"*Not affiliated with any actual concert",
+      cheer:'Your vote is in', h1:'Songs to Hear at the 20th Concert<br class="sp-br"> &amp; Favorite Songs', wish:"Here's hoping KARA's 20th Anniversary Concert comes true…", lead:"Pick and rank 10 KARA songs for each list: songs to hear and favorite songs. Voting in just one is fine.", fanNote:"*Not affiliated with any actual concert",
       tabReq:'Requests', reqSub:'Requests for the 20th Anniversary Concert', reqP:'Write any request (or dream!) for the concert — staging, outfits, unit songs, merch you want and more. Requests appear in the list after they are reviewed.', reqPh:'e.g. I want to see the Jiyoung & Youngji stage again', reqSend:'Send request', reqSent:'Sent! It will appear in the list after review.', reqPending:'Your requests waiting for review: {n}', reqLeft:'You can send {n} more today (up to 5 a day).', reqNoLeft:'You can send up to 5 requests a day. Please try again tomorrow.', reqByLikes:'Most liked', reqByNew:'Newest', reqEmpty:'No requests have been published yet.', reqLike:'Like', reqUnlike:'Remove like', reqFail:"Couldn't send. Check your connection and try again.",
       tabAdmin:'Secret page', admEntry:'Secret page', admEntryP:'A passphrase will be revealed later to unlock the secret page.', admKeyPh:'Passphrase', admOpen:'Open', admBad:'Wrong passphrase.', aboutH:'About you', aboutP:'Used only to see overall trends. Choose “Prefer not to say” for anything you would rather not answer.', aNat:'Nationality', natTop:'Most fans', natRest:'Other countries & regions (A–Z)', aAge:'Age', aGender:'Gender', aEra:'Fan since', aPick:'Select', needAbout:'Please choose your nationality, age, gender and fan since (“Prefer not to say” is OK).',
       catAria:'Ranking type', catHear:'Want to hear', catLove:'Favorites', votedMark:'✓ Voted',
@@ -907,7 +906,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       altTop10H:'Share image of your Top 10 songs to hear', altTop10L:'Share image of your Top 10 favorite songs', altNo1H:'Share image of the song you most want to hear', altNo1L:'Share image of your favorite song', locale:'en-US'
     },
     ko: {
-      cheer:'투표했어요', h1:'20주년 콘서트에서<br class="sp-br"> 듣고 싶은 곡 · 좋아하는 곡', wish:'20주년 콘서트가 열리기를 바라며…\n발표된다면, KARA와 KAMILIA가 함께 만들어 가는 특별한 콘서트로 만들고 싶어요.', lead:'KARA의 곡 중에서 "듣고 싶은 곡"과 "좋아하는 곡"을 10곡씩 골라 순위를 매겨 주세요. 한쪽만 투표해도 돼요.', fanNote:'※실제 콘서트와는 관계없습니다',
+      cheer:'투표했어요', h1:'20주년 콘서트에서<br class="sp-br"> 듣고 싶은 곡 · 좋아하는 곡', wish:'20주년 콘서트가 열리기를 바라며…', lead:'KARA의 곡 중에서 "듣고 싶은 곡"과 "좋아하는 곡"을 10곡씩 골라 순위를 매겨 주세요. 한쪽만 투표해도 돼요.', fanNote:'※실제 콘서트와는 관계없습니다',
       tabReq:'리퀘스트', reqSub:'20주년 콘서트에 바라는 리퀘스트', reqP:'보고 싶은 연출, 의상, 유닛곡, 갖고 싶은 굿즈 등 콘서트에 바라는 리퀘스트(망상)를 자유롭게 적어 주세요. 내용은 확인한 뒤 목록에 올려요.', reqPh:'예: 지영·영지의 무대를 다시 보고 싶어요', reqSend:'리퀘스트 보내기', reqSent:'보냈어요. 확인한 뒤 목록에 올라가요.', reqPending:'확인을 기다리는 내 리퀘스트: {n}건', reqLeft:'오늘 {n}건 더 보낼 수 있어요 (하루 5건까지)', reqNoLeft:'하루에 5건까지 보낼 수 있어요. 내일 다시 보내 주세요.', reqByLikes:'좋아요순', reqByNew:'최신순', reqEmpty:'아직 공개된 리퀘스트가 없어요.', reqLike:'좋아요', reqUnlike:'좋아요 취소', reqFail:'보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',
       tabAdmin:'비밀 페이지', admEntry:'비밀 페이지', admEntryP:'나중에 공개되는 암호로 비밀 페이지에 안내해 드려요.', admKeyPh:'암호', admOpen:'열기', admBad:'암호가 틀렸어요.', aboutH:'당신에 대해', aboutP:'전체 경향을 보는 데만 사용해요. 답하고 싶지 않은 항목은 "응답 안 함"을 골라 주세요.', aNat:'국적', natTop:'팬이 많은 나라·지역', natRest:'기타 나라·지역 (가나다순)', aAge:'나이', aGender:'성별', aEra:'팬 경력', aPick:'선택해 주세요', needAbout:'국적·나이·성별·팬 경력을 골라 주세요 (답하고 싶지 않으면 "응답 안 함").',
       catAria:'랭킹 종류', catHear:'듣고 싶은 곡', catLove:'좋아하는 곡', votedMark:'✓ 투표 완료',
