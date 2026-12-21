@@ -510,7 +510,7 @@ main{padding-block:20px 120px}
 </head>
 <body>
 <div id="intro" hidden>
-  <video playsinline preload="metadata" poster="https://smsy708.github.io/KARA20thVote/opening.jpg" src="https://smsy708.github.io/KARA20thVote/opening.mp4"></video>
+  <video playsinline preload="metadata" poster="https://smsy708.github.io/KARA20thVote/opening.jpg" src="https://smsy708.github.io/KARA20thVote/opening.mp4?v=15"></video>
   <div class="in-start" style="background-image:url(https://smsy708.github.io/KARA20thVote/opening.jpg)">
     <div class="in-eye">KARA · 20th ANNIVERSARY</div>
     <button type="button" class="in-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg><span data-in="play"></span></button>
@@ -535,7 +535,7 @@ main{padding-block:20px 120px}
   function sndUI(){ snd.classList.toggle('muted',v.muted); snd.setAttribute('aria-label',W[l][v.muted?'sound':'mute']); }
   v.addEventListener('volumechange',sndUI);
   /* 曲名を出す時刻（秒）。MV素材/build.py が出す STARTS と合わせる */
-  var TT=[3.3,10.94,15.22,19.09,24.26,29.19,33.04,38.01];
+  var TT=[3.3,9.34,12.67,15.68,19.3,22.44,25.44,30.82];
   var TN={ja:['Lupin','ジャンピン','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO サマー!','ミスター'],en:['Lupin','Jumpin\'','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister'],ko:['Lupin','Jumping','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister']};
   function setTitle(i){ if(i===tIdx) return; tIdx=i; if(i<0) return; ttl.textContent=TN[l][i]; ttl.classList.remove('on'); void ttl.offsetWidth; ttl.classList.add('on'); }
     function setCap(k){ if(k===capNow) return; capNow=k; if(!k){ cap.classList.remove('on'); return; } var n=0; cap.innerHTML=W[l][k].split('\n').map(function(line,li){ return '<span class="ln'+li+'">'+Array.from(line).map(function(c){ return '<span class="ch" style="--i:'+(n++)+'">'+(c===' '?'&nbsp;':c.replace(/&/g,'&amp;').replace(/</g,'&lt;'))+'</span>'; }).join('')+'</span>'; }).join('<br>');
