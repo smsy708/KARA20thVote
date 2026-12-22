@@ -1387,17 +1387,22 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     g.fillStyle = pearl; g.font = 'italic 400 54px ' + serif; g.fillText(kind === 'no1' ? 'My No.1' : 'My Top 10', L + 300, 250);
     fit(trc('imgTitle'), '700 {s}px ' + sans, 38, W - L - 300 - 40); g.fillText(trc('imgTitle'), L + 300, 315);
     if(kind === 'no1'){
-      var mrn = rankNums(cur().votedTie || ''), top = myTitles().filter(function(x, i){ return mrn[i] === 1; }).join(' / ');
+      var mrn = rankNums(cur().votedTie || ''), tops = myTitles().filter(function(x, i){ return mrn[i] === 1; });
       var glow = g.createRadialGradient(W / 2, 760, 0, W / 2, 760, 520);
       glow.addColorStop(0, 'rgba(255,226,212,.16)'); glow.addColorStop(1, 'rgba(255,226,212,0)');
       g.fillStyle = glow; g.fillRect(0, 380, W, 760);
       g.textAlign = 'center';
       g.fillStyle = soft; g.font = '500 40px ' + sans; g.fillText(trc('imgNo1'), W / 2, 560);
       g.fillStyle = gold; g.font = 'italic 400 64px ' + serif; g.fillText('No.1', W / 2, 650);
-      var tg2 = g.createLinearGradient(0, 700, 0, 860); tg2.addColorStop(0, '#FFF1EA'); tg2.addColorStop(1, '#F6C9B8');
-      g.fillStyle = tg2; fit(top, '700 {s}px ' + sans, 150, W - L * 2); g.fillText(top, W / 2, 830);
-      g.fillStyle = soft; fit(releaseLine(), '500 {s}px ' + sans, 36, W - L * 2); g.fillText(releaseLine(), W / 2, 910);
-      g.fillStyle = 'rgba(248,214,200,.3)'; g.fillRect(W / 2 - 60, 970, 120, 2);
+      // 1位が1曲なら大きく1行。同率1位は1曲ずつ縦に並べ、文字の大きさはいちばん長い曲名にそろえる
+      var tn = tops.length, lh = tn > 1 ? Math.min(136, 440 / tn) : 0, bot = tn > 1 ? 700 + lh * tn : 860, fs = tn > 1 ? Math.floor(lh * .76) : 150;
+      var tg2 = g.createLinearGradient(0, 700, 0, bot); tg2.addColorStop(0, '#FFF1EA'); tg2.addColorStop(1, '#F6C9B8');
+      g.fillStyle = tg2;
+      tops.forEach(function(x){ fit(x, '700 {s}px ' + sans, fs, W - L * 2); fs = Math.min(fs, parseFloat(g.font.match(/([\d.]+)px/)[1])); });
+      g.font = '700 ' + fs + 'px ' + sans;
+      tops.forEach(function(x, i){ g.fillText(x, W / 2, tn > 1 ? 700 + lh * (i + .5) + fs * .36 : 830); });
+      if(tn === 1){ g.fillStyle = soft; fit(releaseLine(), '500 {s}px ' + sans, 36, W - L * 2); g.fillText(releaseLine(), W / 2, 910); }
+      g.fillStyle = 'rgba(248,214,200,.3)'; g.fillRect(W / 2 - 60, tn > 1 ? bot + 36 : 970, 120, 2);
       g.textAlign = 'left';
     } else {
       var t = myTitles(), y0 = 445, rowH = 74, trn = rankNums(cur().votedTie || '');
