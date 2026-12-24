@@ -510,8 +510,8 @@ main{padding-block:20px 120px}
 </head>
 <body>
 <div id="intro" hidden>
-  <video playsinline preload="metadata" poster="https://smsy708.github.io/KARA20thVote/opening.jpg" src="https://smsy708.github.io/KARA20thVote/opening.mp4?v=15"></video>
-  <div class="in-start" style="background-image:url(https://smsy708.github.io/KARA20thVote/opening.jpg)">
+  <video playsinline preload="metadata" src="https://smsy708.github.io/KARA20thVote/opening.mp4?v=16"></video>
+  <div class="in-start" style="background-image:url(https://smsy708.github.io/KARA20thVote/opening.jpg?v=16)">
     <div class="in-eye">KARA · 20th ANNIVERSARY</div>
     <button type="button" class="in-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg><span data-in="play"></span></button>
   </div>
@@ -534,8 +534,8 @@ main{padding-block:20px 120px}
   var v=box.querySelector('video'), start=box.querySelector('.in-start'), bar=box.querySelector('.in-bar'), cap=box.querySelector('.in-cap'), capNow='', done=true, endT=null, ttl=box.querySelector('.in-title'), tIdx=-1, snd=box.querySelector('.in-sound');
   function sndUI(){ snd.classList.toggle('muted',v.muted); snd.setAttribute('aria-label',W[l][v.muted?'sound':'mute']); }
   v.addEventListener('volumechange',sndUI);
-  /* 曲名を出す時刻（秒）。MV素材/build.py が出す STARTS と合わせる */
-  var TT=[3.3,9.34,12.67,15.68,19.3,22.44,25.44,30.82];
+  /* 新案C（2026-12-24）は曲名・最初と最後の文字を映像に入れてあるので、重ねる文字は出さない。前の版に戻すときは TT に時刻を入れ、BAKED を false に */
+  var TT=[], BAKED=true;
   var TN={ja:['Lupin','ジャンピン','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO サマー!','ミスター'],en:['Lupin','Jumpin\'','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister'],ko:['Lupin','Jumping','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister']};
   function setTitle(i){ if(i===tIdx) return; tIdx=i; if(i<0) return; ttl.textContent=TN[l][i]; ttl.classList.remove('on'); void ttl.offsetWidth; ttl.classList.add('on'); }
     function setCap(k){ if(k===capNow) return; capNow=k; if(!k){ cap.classList.remove('on'); return; } var n=0; cap.innerHTML=W[l][k].split('\n').map(function(line,li){ return '<span class="ln'+li+'">'+Array.from(line).map(function(c){ return '<span class="ch" style="--i:'+(n++)+'">'+(c===' '?'&nbsp;':c.replace(/&/g,'&amp;').replace(/</g,'&lt;'))+'</span>'; }).join('')+'</span>'; }).join('<br>');
@@ -556,9 +556,9 @@ main{padding-block:20px 120px}
   box.querySelector('.in-skip').addEventListener('click',function(){ close(start.hidden?'skip-mid':'skip'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(start.hidden?'skip-mid':'skip'); });
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#intro-again')){ open(false); gc('replay'); } });
-  v.addEventListener('timeupdate',function(){ if(done||!v.duration) return; var t=v.currentTime; bar.style.width=(t/v.duration*100)+'%'; setCap(t>=0.35&&t<2.75?'open':t>=v.duration-3.6?'close':'');
+  v.addEventListener('timeupdate',function(){ if(done||!v.duration) return; var t=v.currentTime; bar.style.width=(t/v.duration*100)+'%'; setCap(BAKED?'':t>=0.35&&t<2.75?'open':t>=v.duration-3.6?'close':'');
     var ti=-1; for(var i=0;i<TT.length;i++){ if(t>=TT[i]&&t<TT[i]+1.9) ti=i; } setTitle(ti); });
-  v.addEventListener('ended',function(){ setCap('close'); endT=setTimeout(function(){ close('end'); },2200); });
+  v.addEventListener('ended',function(){ if(!BAKED) setCap('close'); endT=setTimeout(function(){ close('end'); },BAKED?150:2200); });
   v.addEventListener('error',function(){ close('error'); });
   try{ if(localStorage.getItem(KEY) || /[?&](nointro|admin)/.test(location.search) || location.hash==='#admin') return; }catch(e){ return; }
   open(false); gc('auto');
