@@ -57,7 +57,6 @@ header{padding-block:40px 6px;position:relative}
 .big20 canvas{position:absolute;left:-14px;top:-14px;width:calc(100% + 28px);height:calc(100% + 28px)}
 #fx20{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-txt{padding-bottom:6px;min-width:0}
-.hero-txt .en{font-family:var(--f-serif);font-style:italic;font-size:clamp(20px,4.6vw,30px);line-height:1.1;display:block}
 
 .lead.wish{white-space:pre-line;color:var(--wine);font-weight:700;margin-bottom:6px}
 h1{font-size:clamp(19px,4.4vw,25px);font-weight:700;margin:6px 0 0;letter-spacing:.04em;text-wrap:balance;word-break:auto-phrase}
@@ -92,7 +91,7 @@ main{padding-block:20px 120px}
 .rank-list{background:rgba(11,11,14,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:4px 18px}
 .ri:last-child{border-bottom:0}
 #crowd{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-@media (max-width:1259px){header{padding-top:312px}}
+@media (max-width:1259px){header{padding-top:calc(clamp(470px,120vw,640px)*.259 + 5px)}}   /* LED画面の「KARA／20th ANNIVERSARY」のすぐ下から。見出しはマイクに重なる */
 .eyebrow::after{background:var(--pearl)}
 .lead,.hero,.eyebrow{text-shadow:0 1px 3px rgba(6,6,8,.9),0 0 16px rgba(6,6,8,.9)}
 .lead{color:#F1DED8;text-wrap:pretty}
@@ -424,7 +423,7 @@ main{padding-block:20px 120px}
   .req-item{padding:10px 12px;gap:10px}
   .req-item .tx{font-size:13.5px;line-height:1.6}
 }
-@media (max-width:640px){header{padding-top:226px}.hero-box::before{inset:30px 4px 6px;box-shadow:0 0 22px 14px rgba(7,7,9,.66)}}
+@media (max-width:640px){.hero-box::before{inset:30px 4px 6px;box-shadow:0 0 22px 14px rgba(7,7,9,.66)}}
 @media (prefers-reduced-motion:no-preference){.track i{transition:width .7s cubic-bezier(.2,.7,.2,1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* 演出：1位の欄が金色に光る／投票の瞬間の「Thank you!」／ランキングを10位から発表 */
@@ -530,7 +529,7 @@ main{padding-block:20px 120px}
    「オープニング映像をもう一度見る」（#intro-again）からはいつでも流せる */
 (function(){
   var KEY='kara20-intro', box=document.getElementById('intro');
-  var W={ja:{play:'KARAの20年を見る',skip:'スキップ ›',sound:'音を出す',mute:'音を消す',open:'KARA20周年へ',close:'Request Your\nTop 10'},en:{play:'Watch 20 years of KARA',skip:'Skip ›',sound:'Sound on',mute:'Mute',open:'Toward KARA\'s 20th Anniversary',close:'Request Your\nTop 10'},ko:{play:'KARA의 20년 보기',skip:'건너뛰기 ›',sound:'소리 켜기',mute:'소리 끄기',open:'KARA 20주년을 향해',close:'Request Your\nTop 10'}};
+  var W={ja:{play:'KARAの20年を見る',skip:'スキップ ›',sound:'音を出す',mute:'音を消す',open:'KARA20周年へ',close:'What’s Your\nKARA Top 10?'},en:{play:'Watch 20 years of KARA',skip:'Skip ›',sound:'Sound on',mute:'Mute',open:'Toward KARA\'s 20th Anniversary',close:'What’s Your\nKARA Top 10?'},ko:{play:'KARA의 20년 보기',skip:'건너뛰기 ›',sound:'소리 켜기',mute:'소리 끄기',open:'KARA 20주년을 향해',close:'What’s Your\nKARA Top 10?'}};
   var l='ja';
   function lang(){ var x=null; try{ x=localStorage.getItem('kara20-lang'); }catch(e){} var nav=(navigator.language||'').toLowerCase();
     l=W[x]?x:nav.indexOf('ko')===0?'ko':nav.indexOf('ja')===0?'ja':'en';
@@ -582,7 +581,6 @@ main{padding-block:20px 120px}
     <div class="hero">
       <div class="big20" id="big20" aria-hidden="true"><svg viewBox="0 0 1000 650"><defs><linearGradient id="g20" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3DC"/><stop offset=".42" stop-color="#FFD9A0"/><stop offset=".78" stop-color="#E9B566"/><stop offset="1" stop-color="#FFEBCB"/></linearGradient></defs><path fill="url(#g20)" fill-rule="evenodd" d="M895.6 12.2L878.9 6.4L853.7 1.3L840.2 0.6L839.6 0L818.9 0L818.3 0.6L804.8 1.3L779 6.4L759 12.9L734.5 23.8L714.6 35.4L690.1 52.8L673.3 67L655.9 83.8L635.3 107L614.7 134L598.6 158.5L579.3 192.7L565.7 221L550.9 257.7L541.2 286.7L531.6 322.2L525.1 352.4L520 386L517.4 412.4L517.4 420.7L516.8 421.4L516.8 433.6L516.1 434.3L516.8 483.9L521.3 511.6L529 537.4L534.8 551.5L548.3 576.7L562.5 595.4L578.6 611.5L600.5 627.6L615.3 635.3L636.6 643L657.2 647.6L675.3 649.5L704.3 648.8L728.7 645L754.5 637.2L778.4 626.9L792.5 619.2L815.1 604.4L836.3 587.6L858.2 567L882.7 539.3L902.1 513.5L918.8 487.8L937.5 454.3L949.7 428.5L962.6 396.9L974.2 362.8L983.2 329.9L991 293.2L995.5 262.9L996.1 251.3L997.4 244.8L998.1 228.1L998.7 227.4L999.4 174.6L997.4 155.9L992.3 130.2L984.5 107L973.6 83.8L962.6 66.4L947.2 47.7L933 34.8L916.9 23.2ZM849.2 8.4L864 14.8L870.5 19.3L882.1 30.9L890.5 43.2L898.8 61.9L905.9 87L909.8 110.2L911.7 129.5L913 172.7L912.4 173.3L911.7 201L907.9 238.4L896.3 306.7L886.6 349.2L878.2 380.2L858.2 441.4L846.6 471L835.1 497.4L812.5 541.2L799.6 561.9L782.2 585.7L775.1 594.1L750.6 617.9L736.5 628.2L722.3 636L707.5 641.1L695.9 643L677.2 643L666.2 641.1L650.1 634L645 630.2L632.7 617.9L623.1 603.1L617.9 591.5L610.2 565.7L606.3 544.5L603.7 520.6L603.1 499.4L602.4 498.7L602.4 473.6L603.1 472.9L603.7 447.8L608.2 405.9L614 369.2L620.5 336.3L636.6 271.3L646.3 239.7L657.9 206.2L670.1 175.3L683 146.3L693.9 124.4L706.8 101.8L726.2 72.8L735.8 60.6L748.1 47L764.8 31.6L780.9 20L794.5 12.9L808 8.4L819.6 6.4L838.3 6.4ZM434.9 30.3L415.6 18.7L404 13.5L384.7 7.1L363.4 2.6L337.6 0L313.1 0L312.5 0.6L303.5 0.6L292.5 1.9L274.5 5.2L259.7 9L239.7 16.1L215.9 27.7L206.2 33.5L188.8 45.7L175.3 57.3L161.7 71.5L148.8 87.6L133.4 112.8L122.4 137.9L118.6 150.1L114.7 167.5L112.8 183L112.8 196.5L112.1 197.2L114 215.2L116.6 222.9L120.5 230.7L127.6 239.7L134 244.8L143.7 250L158.5 253.9L174 253.9L188.8 250L200.4 243.6L209.4 235.2L217.1 221.6L220.4 209.4L221 193.9L220.4 188.1L217.8 179.1L212 168.8L204.3 161.1L199.7 157.9L189.4 152.7L181.1 150.1L170.7 148.8L161.1 149.5L146.9 153.4L132.1 161.7L121.8 172L121.1 171.4L122.4 161.7L129.5 137.9L142.4 110.8L150.8 97.3L166.2 77.3L182.3 60.6L195.9 49L214.6 36.1L236.5 24.5L253.2 18L271.9 13.5L286.1 11.6L312.5 11.6L325.4 13.5L338.3 17.4L348.6 22.6L357.6 29L369.8 41.2L378.9 53.5L386 67L391.1 81.2L395.6 98.6L399.5 125L399.5 134L400.1 134.7L399.5 164.3L396.3 186.2L392.4 202.3L382.1 232L366.6 264.2L346.6 295.7L320.9 328.6L293.2 357.6L265.5 382.7L13.5 581.2L11 585.1L8.4 599.9L0 636L0.6 640.5L2.6 641.1L382.7 641.1L385.3 639.8L414.3 504.5L414.3 500L413 498.7L409.1 499.4L407.9 501.9L396.9 556.1L394.3 561.2L52.8 561.2L52.2 559.9L380.2 299.6L419.5 263.5L435.6 246.1L453.6 224.2L470.4 198.5L476.8 186.2L484.5 166.2L487.8 150.8L488.4 125L486.5 110.2L483.9 99.2L478.1 83.1L472.3 71.5L465.9 61.2L456.2 49L447.2 39.9Z"/></svg></div>
       <div class="hero-txt">
-        <span class="en">Request Your Top 10</span>
         <h1 data-i18n-html="h1">20周年コンサートで<br class="sp-br">聴きたい曲・好きな曲</h1>
       </div>
     </div>
@@ -2184,13 +2182,13 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     if(W < 1260) return;
-    // 見出しの文字が読めるよう、左上を少し暗く（狭い画面は見出しがステージの下なので不要）
+    // 見出しの文字が読めるよう、左上を少し暗く（狭い画面は soft() でステージの下半分を暗くしている）
     var vg = ctx.createRadialGradient(Math.min(W * .22, 300), Math.min(H * .2, 170), 0, Math.min(W * .22, 300), Math.min(H * .2, 170), Math.max(420, W * .45));
     vg.addColorStop(0, 'rgba(6,6,8,.78)'); vg.addColorStop(.6, 'rgba(6,6,8,.45)'); vg.addColorStop(1, 'rgba(6,6,8,0)');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   }
 
-  /* ステージの画像（1440×810）を置く場所。広い画面は見出しの右、狭い画面は見出しの上。舞台の手前のふちは画像の上から92% */
+  /* ステージの画像（1440×810）を置く場所。広い画面は見出しの右、狭い画面は見出しの後ろの上寄り（LED画面の文字だけ見出しより上に出る）。舞台の手前のふちは画像の上から92% */
   var S = { x: 0, y: 0, w: 1, h: 1, cx: 0 }, raw = [], stageImg = null, stageB = null, stageT = 0;
   function placeStage(){
     if(W >= 1260){
@@ -2198,8 +2196,8 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       S.w = Math.min(1150, (W - 10 - hr) / .64); S.h = S.w * .5625;
       S.x = hr - S.w * .165; S.y = Math.min(-8, 500 - S.h * .92);
     } else {
-      S.w = W > 640 ? 640 : Math.max(470, W * 1.2); S.h = S.w * .5625;
-      S.x = W / 2 - S.w * .495; S.y = -22;
+      S.w = Math.min(640, Math.max(470, W * 1.2)); S.h = S.w * .5625;
+      S.x = W / 2 - S.w * .495; S.y = -10;
     }
     S.cx = S.x + S.w / 2;
   }
@@ -2210,7 +2208,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   function soft(img, dpr){       // ふちを暗い会場になじませた1枚を作っておき、毎フレーム貼るだけにする
     var c = document.createElement('canvas'), k = Math.min(dpr, 1440 / S.w); c.width = Math.round(S.w * k); c.height = Math.round(S.h * k);
     var g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height); g.globalCompositeOperation = 'destination-in';
-    [[g.createLinearGradient(0, 0, c.width, 0), [[0,0],[.13,1],[.9,1],[1,0]]], [g.createLinearGradient(0, 0, 0, c.height), [[0,0],[.07,1],[.9,1],[.98,0]]]].forEach(function(m){
+    [[g.createLinearGradient(0, 0, c.width, 0), [[0,0],[.13,1],[.9,1],[1,0]]], [g.createLinearGradient(0, 0, 0, c.height), W >= 1260 ? [[0,0],[.07,1],[.9,1],[.98,0]] : [[0,0],[.07,1],[.46,1],[.58,.5],[.88,.34],[.98,0]]]].forEach(function(m){
       m[1].forEach(function(q){ m[0].addColorStop(q[0], 'rgba(0,0,0,' + q[1] + ')'); }); g.fillStyle = m[0]; g.fillRect(0, 0, c.width, c.height); });
     return c;
   }
