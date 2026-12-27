@@ -23,7 +23,7 @@
   --pearl:#F6C9B8;        /* ペンライトの色 */
   --wine-soft:#C7A3A6;    /* 補足の文字 */
   --line:rgba(248,214,200,.16);
-  --glass:rgba(14,14,17,.66);
+  --glass:rgba(12,12,15,.78);
   --glass-strong:rgba(28,27,31,.82);
   --gold:#E6BC74;         /* 1位・タイトル曲 */
   --err:#FF8E8E; --ok:#86D9A8;
@@ -52,8 +52,9 @@ header{padding-block:40px 6px;position:relative}
 .eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.32em;font-weight:500}
 .eyebrow::after{content:"";flex:1;max-width:120px;height:1px;background:var(--wine);opacity:.4}
 .hero{display:flex;align-items:flex-end;gap:4px 18px;flex-wrap:wrap;margin:14px 0 10px}
-.big20{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(84px,20vw,148px);line-height:.82;letter-spacing:-.04em;
-  background:linear-gradient(115deg,#FFE6DB 5%,var(--pearl) 40%,var(--gold) 75%,#FFE6DB 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big20{position:relative;width:clamp(128px,31vw,214px);aspect-ratio:1.78;flex:none}   /* 映像の最後と同じ、光の粒でできた「20」（末尾の hero20 が描く） */
+.big20 canvas{position:absolute;left:-14px;top:-14px;width:calc(100% + 28px);height:calc(100% + 28px)}
+#fx20{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-txt{padding-bottom:6px;min-width:0}
 .hero-txt .en{font-family:var(--f-serif);font-style:italic;font-size:clamp(20px,4.6vw,30px);line-height:1.1;display:block}
 
@@ -63,7 +64,8 @@ h1{font-size:clamp(19px,4.4vw,25px);font-weight:700;margin:6px 0 0;letter-spacin
 .lead.fan-note{font-size:11.5px;opacity:.78;margin-top:4px}
 .sp-br{display:none}
 @media (max-width:640px){.sp-br{display:inline}}
-.hero-box{width:fit-content;max-width:100%}
+.hero-box{width:fit-content;max-width:100%;position:relative;isolation:isolate}
+.hero-box::before{content:"";position:absolute;inset:14px 6px 6px;z-index:-1;border-radius:40px;background:rgba(7,7,9,.66);box-shadow:0 0 36px 34px rgba(7,7,9,.66);pointer-events:none}  /* 文字の後ろだけ客席の光を弱める */
 .hero-box .lead{width:0;min-width:100%;max-width:none}  /* 幅はタイトルに合わせる（説明文は幅を広げない） */
 
 .cats{display:flex;gap:10px;margin-top:22px;max-width:560px}
@@ -85,15 +87,14 @@ main{padding-block:20px 120px}
 /* 曲リスト */
 .tools{display:flex;flex-direction:column;gap:10px;position:sticky;top:0;z-index:2;padding-block:10px;
   background:rgba(10,10,12,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 0 18px 18px}
-#song-list{background:rgba(13,13,16,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:2px 18px 14px;margin-top:6px}
-.rank-list{background:rgba(13,13,16,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:4px 18px}
+#song-list{background:rgba(11,11,14,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:2px 18px 14px;margin-top:6px}
+.rank-list{background:rgba(11,11,14,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:4px 18px}
 .ri:last-child{border-bottom:0}
 #crowd{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 @media (max-width:1019px){header{padding-top:216px}}
 .eyebrow::after{background:var(--pearl)}
 .lead,.hero,.eyebrow{text-shadow:0 1px 3px rgba(6,6,8,.9),0 0 16px rgba(6,6,8,.9)}
-.lead{color:#E9D2CB}
-.hero .big20{text-shadow:none;filter:drop-shadow(0 0 18px rgba(246,190,170,.25))}
+.lead{color:#F1DED8;text-wrap:pretty}
 .search{width:100%;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:var(--glass-strong)}
 .search::placeholder{color:var(--wine-soft);opacity:.75}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -275,6 +276,9 @@ main{padding-block:20px 120px}
 }
 /* スマホの下部バー */
 .bar{display:none}
+.bar-lights{position:absolute;left:0;right:0;top:-2px;display:flex;gap:3px;height:3px;padding:0 3px}
+.bar-lights i{flex:1;border-radius:3px;background:rgba(248,214,200,.16);transition:background .3s,box-shadow .3s}
+.bar-lights i.on{background:#FFD978;box-shadow:0 0 10px 1px rgba(255,205,100,.75)}
 @media (max-width:860px){
   .mine{position:static;order:-1}   /* スマホでは選んだ曲（My Top 10）を曲の一覧より上に */
   .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;align-items:center;gap:12px;
@@ -422,16 +426,15 @@ main{padding-block:20px 120px}
 @media (max-width:640px) and (max-width:1019px){header{padding-top:150px}}
 @media (prefers-reduced-motion:no-preference){.track i{transition:width .7s cubic-bezier(.2,.7,.2,1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-/* 演出：開いたときに「20」が灯る／1位の欄が金色に光る／投票の瞬間の「Thank you!」／ランキングを10位から発表 */
+/* 演出：1位の欄が金色に光る／投票の瞬間の「Thank you!」／ランキングを10位から発表 */
 #cheer{position:fixed;inset:0;right:auto;bottom:auto;width:100%;height:100%;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;opacity:0;text-shadow:0 0 24px rgba(6,6,8,.95),0 1px 4px rgba(6,6,8,.95)}
 #cheer b{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(44px,9vw,76px);line-height:1;
   background:linear-gradient(115deg,#FFE6DB 5%,var(--pearl) 40%,var(--gold) 75%,#FFE6DB 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(246,190,170,.45))}
 #cheer span{font-size:15px;letter-spacing:.2em}
 #cheer::before{content:"";position:absolute;left:50%;top:50%;width:min(640px,94%);height:min(230px,100%);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(6,6,8,.85),rgba(6,6,8,.55) 55%,rgba(6,6,8,0));z-index:-1}
+#cheer.under::before{display:none}
 .slot{border-radius:10px}
 @media (prefers-reduced-motion:no-preference){
-  .hero .big20{animation:lit20 2.4s ease-out both}
-  @keyframes lit20{0%,35%{opacity:.08;filter:drop-shadow(0 0 0 rgba(246,190,170,0))}70%{opacity:1;filter:drop-shadow(0 0 34px rgba(255,214,190,.75))}100%{opacity:1;filter:drop-shadow(0 0 18px rgba(246,190,170,.25))}}
   .slot.glow{animation:glow1 1.6s ease-out}
   @keyframes glow1{0%{background:rgba(230,188,116,0);box-shadow:0 0 0 0 rgba(230,188,116,0)}22%{background:rgba(230,188,116,.2);box-shadow:0 0 26px 2px rgba(230,188,116,.55)}100%{background:rgba(230,188,116,0);box-shadow:0 0 0 0 rgba(230,188,116,0)}}
   #cheer.on{animation:cheer 2.6s ease both}
@@ -543,10 +546,11 @@ main{padding-block:20px 120px}
   function gc(p){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'intro-'+p,title:'オープニング',event:true}); }catch(e){} }
   function play(){ start.hidden=true; snd.hidden=false; v.muted=false; sndUI(); var p=v.play();
     if(p&&p.catch) p.catch(function(){ v.muted=true; v.play().catch(function(){ close('error'); }); }); }
-  function close(how){ if(done) return; done=true; clearTimeout(endT); try{ localStorage.setItem(KEY,'1'); }catch(e){} gc(how); try{ v.pause(); }catch(e){}
+  function close(how,hand){ if(done) return; done=true; clearTimeout(endT); try{ localStorage.setItem(KEY,'1'); }catch(e){} gc(how); if(!hand){ try{ v.pause(); }catch(e){} }
+    if(window.hero20) hero20.go(hand?v.getBoundingClientRect():null);   /* 映像の「20」の光が、見出しの「20」に集まる */
     box.classList.add('out'); document.documentElement.style.overflow='';
     setTimeout(function(){ box.hidden=true; box.classList.remove('out'); var b=document.getElementById('intro-again'); b&&b.focus&&how!=='end'&&b.focus({preventScroll:true}); },650); }
-  function open(withStart){ lang(); done=false; clearTimeout(endT); capNow=''; cap.classList.remove('on'); tIdx=-1; ttl.classList.remove('on'); bar.style.width='0';
+  function open(withStart){ lang(); done=false; if(window.hero20) hero20.hide(); clearTimeout(endT); capNow=''; cap.classList.remove('on'); tIdx=-1; ttl.classList.remove('on'); bar.style.width='0';
     try{ v.currentTime=0; }catch(e){}
     start.hidden=!withStart; box.classList.remove('out'); box.hidden=false; document.documentElement.style.overflow='hidden';
     if(!withStart) play(); }
@@ -556,7 +560,10 @@ main{padding-block:20px 120px}
   box.querySelector('.in-skip').addEventListener('click',function(){ close(start.hidden?'skip-mid':'skip'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(start.hidden?'skip-mid':'skip'); });
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#intro-again')){ open(false); gc('replay'); } });
-  v.addEventListener('timeupdate',function(){ if(done||!v.duration) return; var t=v.currentTime; bar.style.width=(t/v.duration*100)+'%'; setCap(BAKED?'':t>=0.35&&t<2.75?'open':t>=v.duration-3.6?'close':'');
+  /* 映像は最後の0.35秒で黒く消えるので、その直前に光の「20」をページへ引き継ぐ（音の余韻はそのまま流す） */
+  var HAND=47.15, watching=false;
+  function watch(){ if(done||v.currentTime<HAND-2){ watching=false; return; } if(v.currentTime>=HAND){ watching=false; close('end',true); return; } requestAnimationFrame(watch); }
+  v.addEventListener('timeupdate',function(){ if(done||!v.duration) return; var t=v.currentTime; if(BAKED&&!watching&&t>=HAND-1.5){ watching=true; watch(); } bar.style.width=(t/v.duration*100)+'%'; setCap(BAKED?'':t>=0.35&&t<2.75?'open':t>=v.duration-3.6?'close':'');
     var ti=-1; for(var i=0;i<TT.length;i++){ if(t>=TT[i]&&t<TT[i]+1.9) ti=i; } setTitle(ti); });
   v.addEventListener('ended',function(){ if(!BAKED) setCap('close'); endT=setTimeout(function(){ close('end'); },BAKED?150:2200); });
   v.addEventListener('error',function(){ close('error'); });
@@ -572,7 +579,7 @@ main{padding-block:20px 120px}
     <div class="eyebrow">KARA · 20th ANNIVERSARY CONCERT</div>
     <div class="hero-box">
     <div class="hero">
-      <div class="big20" aria-hidden="true">20</div>
+      <div class="big20" id="big20" aria-hidden="true"></div>
       <div class="hero-txt">
         <span class="en">Request Your Top 10</span>
         <h1 data-i18n-html="h1">20周年コンサートで<br class="sp-br">聴きたい曲・好きな曲</h1>
@@ -808,6 +815,7 @@ main{padding-block:20px 120px}
 </main>
 
 <div class="bar" id="bar">
+  <div class="bar-lights" id="bar-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="count"><b id="bar-n">0</b> <span data-i18n="barUnit">/ 10曲</span></div>
   <button class="btn" id="bar-go">TOP10を確認</button>
 </div>
@@ -1152,6 +1160,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     sb.textContent = left > 0 ? tr('left', { n: left }) : tr(editing ? 'readyEdit' : 'ready');
     $('bar-n').textContent = picks.length;
     $('bar-go').textContent = left > 0 ? tr('barCheck') : tr('barGo');
+    syncCrowd();
     cur().draft = picks.slice(); cur().draftTies = ties.slice(); store(false, saved);
     /* はじめて2曲目が入ったとき、1回だけ「つかんで動かせます」を出す */
     var first = false;
@@ -1161,6 +1170,12 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       var tp = document.createElement('span'); tp.className = 'drag-tip'; tp.textContent = tr('dragTip'); ol.children[1].appendChild(tp);
       if(first) ol.children[1].classList.add('nudge');
     }
+  }
+  /* 選んだ曲の数だけ客席に光が灯る（1曲で1割、10曲で満員。投票済みなら満員のまま） */
+  function syncCrowd(){
+    var n = cur().voted && !editing ? 10 : picks.length;
+    [].forEach.call($('bar-lights').children, function(el, i){ el.className = i < n ? 'on' : ''; });
+    window.crowdLevel = n; if(window.crowdFx) crowdFx.fill(n);
   }
   function mini(label, act, i, dis, aria){
     var b = document.createElement('button'); b.className = 'mini'; b.textContent = label;
@@ -1178,10 +1193,12 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   }
 
   /* 演出：「Thank you!」はランキングの黒い枠の真ん中に出す（枠が画面に十分見えないときは画面の真ん中） */
-  function showCheer(){
+  function showCheer(y){
     if(!MOTION) return;
     var ch = $('cheer'), box = $('rank-list'), st = ch.style;
     st.left = st.top = st.width = st.height = '';
+    ch.classList.toggle('under', !!y);
+    if(y){ st.top = y + 'px'; st.height = '130px'; ch.classList.remove('on'); void ch.offsetWidth; ch.classList.add('on'); return; }   // 光の「20」の下に出す
     var r = box && !$('view-rank').hidden ? box.getBoundingClientRect() : null;
     var top = r ? Math.max(r.top, 0) : 0, bot = r ? Math.min(r.bottom, window.innerHeight) : 0;
     if(r && r.width > 0 && bot - top >= 180){
@@ -1301,7 +1318,13 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       if(MOTION && window.crowdFx) crowdFx.wave();
       if(c !== CAT){ showCheer(); return; }
       editing = false; delete $('share').dataset.ready;
-      showVoteView(); renderRanking(r); showTab('rank'); showCheer();
+      showVoteView();
+      // 客席の光が集まって「20」を描く → そのあとランキングの発表へ
+      var y20 = 0; try{ if(MOTION && window.hero20) y20 = hero20.form(); }catch(e){ y20 = 0; }
+      if(!y20){ renderRanking(r); showTab('rank'); showCheer(); return; }
+      $('rank-lock').hidden = $('total-box').hidden = true; revealBusy = Date.now() + 3000; revealNext = r;
+      showTab('rank'); setTimeout(function(){ showCheer(y20); }, 850);
+      setTimeout(function(){ revealBusy = 0; var n = revealNext || (c === CAT ? r : null); revealNext = null; renderRanking(n); }, 3000);
     }, function(err){
       var em = (err && err.message) ? err.message.replace(/^Error:\s*/, '') : '';
       if(em === '投票の変更は1回までです。'){ saved[c].edits = 1; store(false, saved); }
@@ -1451,6 +1474,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   // 投票タブの表示：今の種類に投票済みなら選んだTOP10、まだなら曲リスト
   function showVoteView(){
     var v = !!cur().voted && !editing;
+    syncCrowd();
     $('voted').hidden = !v; $('vote-ui').hidden = v; $('edit-cancel').hidden = !editing; $('edit-warn').hidden = !editing;
     var usedEdit = (cur().edits || 0) >= 1;
     $('edit-vote').hidden = usedEdit; $('edit-done').hidden = !usedEdit;
@@ -2058,7 +2082,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   var cv = document.getElementById('crowd'); if(!cv || !cv.getContext) return;
   var ctx = cv.getContext('2d');
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var COLORS = ['255,214,198','248,196,178','255,232,222','242,176,160','255,246,240'];
+  var COLORS = ['255,214,198','248,196,178','255,232,222','242,176,160','255,246,240','255,214,110'];
   var WEIGHT = [0,0,0,1,1,2,3,4];               // パールピーチが多め、ときどき白
   var sprites = COLORS.map(function(c){
     var s = document.createElement('canvas'); s.width = s.height = 64;
@@ -2068,11 +2092,19 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     g.fillStyle = gr; g.fillRect(0,0,64,64); return s;
   });
   var W, H, dots = [], seed = 5;
-  var T0 = still ? -1e9 : performance.now(), waveT = -1e9, flashT = -1e9, flashA = 0;
+  var level = 0, T0 = still ? -1e9 : performance.now(), waveT = -1e9, flashT = -1e9, flashA = 0;
   window.crowdFx = {
     wave: function(){ waveT = performance.now(); flashT = waveT + 1500; flashA = .6; },
-    flash: function(a){ flashT = performance.now(); flashA = a || 1; }
+    flash: function(a){ flashT = performance.now(); flashA = a || 1; },
+    relight: function(){ if(!still) T0 = performance.now(); },          // 奥から手前へ灯し直す（オープニングが終わったとき）
+    fill: function(n){                                                   // n曲ぶん（1曲で1割）の席に光が灯る
+      if(n === level) return; level = n;
+      var now = performance.now();
+      dots.forEach(function(d){ var on = d.k < lim(); if(on !== d.on){ d.on = on; d.tc = still ? -1e9 : now + d.x / W * 420 + d.k * 160; } });
+      if(still) draw(0);
+    }
   };
+  function lim(){ return .08 + .092 * level + .001; }       // 選ぶ前も1割弱はともしておく
   function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
 
   function build(){
@@ -2080,7 +2112,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     W = window.innerWidth; H = window.innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    dots = []; seed = 5;
+    level = window.crowdLevel || 0; dots = []; seed = 5;
     var cx = W / 2, scale = Math.min(1.2, Math.max(.65, W / 1100));
     // スタンド席（奥・左右へせり上がる弧）とアリーナ席（手前・ほぼ水平）
     var rows = 44;
@@ -2097,6 +2129,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
         if(rnd() < .08) continue;
         dots.push({ t: t, x: jx, y: y, s: size * (.7 + rnd() * .6), c: WEIGHT[Math.floor(rnd() * WEIGHT.length)],
           a: .55 + .45 * t, p: jx * 0.007 + r * 0.18 + rnd() * .5, sw: rnd() * .7, sp: .9 + rnd() * .2 });
+        var nd = dots[dots.length - 1]; nd.k = rnd(); nd.on = nd.k < lim(); nd.tc = -1e9;
       }
     }
     buildStage(dpr);
@@ -2139,9 +2172,11 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       if(!on) continue;
       var wb = 0;
       if(wp !== null){ var dx = d.x / W - wp; wb = Math.exp(-dx * dx / .008); }     // 左から右へ流れるウェーブ
-      var sz = d.s * (1 + .45 * wb), lift = wb * len * .9;
-      ctx.globalAlpha = Math.min(1, d.a * (.8 + .2 * Math.sin(time * 0.0011 - d.p)) * on * (1 + 1.1 * wb + .9 * fl));
-      ctx.drawImage(sprites[wb > .5 ? 4 : d.c], d.x + px - sz, d.y + py - lift - sz, sz * 2, sz * 2);
+      var q = (time - d.tc) / 320, lit = q <= 0 ? 0 : q >= 1 ? 1 : q, pop = d.on && q > 0 && q < 4 ? Math.exp(-q * 1.1) * Math.min(1, q * 3) : 0;
+      if(!d.on) lit = 1 - lit;
+      var sz = d.s * (1 + .45 * wb + .9 * pop), lift = wb * len * .9;
+      ctx.globalAlpha = Math.min(1, d.a * (.8 + .2 * Math.sin(time * 0.0011 - d.p)) * on * (.13 + .87 * lit) * (1 + 1.1 * wb + .9 * fl + 1.2 * pop));
+      ctx.drawImage(sprites[pop > .25 ? 5 : wb > .5 ? 4 : d.c], d.x + px - sz, d.y + py - lift - sz, sz * 2, sz * 2);
     }
     if(fl){   // フラッシュ：ステージから会場全体が明るくなる
       var fg = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, Math.max(W, H) * .9);
@@ -2240,6 +2275,104 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(build, 150); });
   build();
   if(!still) requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* 光の粒でできた「20」。見出しの「20」・オープニング映像からの引き継ぎ・投票した瞬間の客席の「20」を、同じ点の並びで描く。
+   PTS は「20」の形の中に均等に置いた1100点（x,yを0〜255で）。先頭からどこで切っても均等 */
+(function(){
+  var box = document.getElementById('big20'); if(!box) return;
+  var PTS = atob('O871Prr2QASRXgZVvAT4r1hqbfUH85C50nPRujGHr4wwQWUcEa23SGS3GhTXKJ4d2/P8dJ/lJO6xv3FLTDZS60mZiIvllOnQHl0qseVeQnCnYxTULhqPODv0z0vD0w8zUMPCJ5qHVAxy0s8GXkBgiesgo6agQ2tnsR7V12DYR1HTlz2uI8okliAxPiXos/aT63hQg6DH4z+x3/pazPFYKQfHMNqHcrSmF0gV7UjYmm+UoLNvqvRyum0x3QzDPr6+Sh9WUqoKMwRg9ZTO3YGrNDqZJEgvxd2n1130xR2y3cQ9O5oxZFUqW0btP4emf1WXCN4uncUS5eRNau1PnVpq4RFbJwkjHomh72YzLM0xrFHvohPARL9ozIpNOhS2M1rHHt4RIDDv4ivB5+wzVdjWPQZAqdOXSaOUaXySe9QXts+btayuPuBHqtGo33AZocYBxv6nJNxMy8gpM2Fks13M3EkL84BUQlsYWHu7GDW2N3iQkWhB3JTMHrMHWugXNOIZiGLe1WIuGiX9hKW50oWo5Ed+mNwipeWkRWHrwSfYYXO56Fe4yLrS5u2K1MhOWaJwQxasmnBbrUMPRKI0RDE8vlMcTEU25Ny1svircvugt7bmg5qXn9dHjPhMC7nd4bF+liRdWSO7pFAbx1aI404Q4+drKYuXv/C1pRRCRc0/Y+jT9XLkG/UdTzYfDdOqxdBkQaCbpuxB7N2Qa/DRScs0p/dpj6xPoELOuycePtwzD/XB9EvkGFZrv+K6vNhLuVg4nntTdFAo8nPExjiMkVFOkUz1KeS/M4d+JVQqJjhD2GiWPCxNQJNpJuXGuj1Y9fNVDFCvzqTvVGLZd14k2x/dXLHsYsVRzzQQsz6zmFxNNtYgEKKIjoWnPrvJz1gqzLAq8i1rU289l1cxk9egoGbI59VRrBjGNDkIJTyWZtAnlq4e0pBG7FsX4KAp7paazs0SFrMqvVuR97s6MCr1RCJs17ES5Hf1pdUM/JHYi0B7RzxevSwP1bKcT4qV5TRyxeCLCuhn8U4WQfXP0kKzFCs1yKmJYX48cUx0jXbWvi+sSivBC9M04OwQymdeslJP2Wc2rVwjsTA2kMXBGx6drmgkKR/pKabI0trOJhSjWwk1yChl2j7r4q6//ugrmHn3iLfd8UdSNU9PHLzgnT8Ot8GfnkbkY0gHSk8HbHGruSqV7a24Dt1AMM8TPlvS5CI4OZs8Wt+dvoxabeuu17E0yQpRt66lobHMs46clIixtclHVsHWfzT1ZWxB2BJNK0CoSelJO6UOKGA3zPs4giVeJOBhFcTcS2KVcebZMSOTLy+2L+Q/G/l7Ys8H095mPNhdL23O9F/Z6bcfrIDWR+DMlpMuLPSciqvdJ6MeF6q28b5DpN1S9Q7Bpy6bRdirWB8tBsYcP8ZCqRbL/GSj0O1vxvBe4lThs4e+7qafNJ3X37zhwABECllfrCIdHEdqJ50WG2xK8DvdeVgS6p5lhJ6R7Sly7dUgEbc4J7UpGT1ZcxroH0bPw0gUD+zRngtZRFk9RFuE5Yuqaivr8owzf4u12tcoHqioN79BZ+3K5xiqkuBU6oHaVVlCXGVmdtoWi2kLPZti6FKgFOe9SoXDu+HdGy6xSANOpcgg9EymTH0mwx8oZCXyreljHanIPU89qVnN5VNq4DibJEais2Yi1TjtDdz3ctKO5NIgw6rs0XxfUTq1vxNvZErBDMg/M0NNoFSaxdJCOK2Vt0vscNtDgxnYVkrhEONq2JdHdrPX4Ebif7UXYz/oPOy3LNU7AbXlEtsLLjt70e2msNHdtwWp3EdI253Ta9AZ9DVpt/58UhT4m6gctK7hlNnGOx9XzlSBUoyfqb/OCL9txoylYVs75sy+sMeuO0XHQjxM0tcypMCt5CFWNN2jSK8LuzGwdqd3lsdEme9/VC1CKWPgMb1mwTySX2xc8WdMl4EaRPC+viBoLh02NpMYwYyMr5VsXklaU1mX0y6M+6hPML/cazrpqRM39LSLf9tvIk5GA+njongpUilGNhaeNDnFviySPj64k6nfIMj3u7dH9TM7ojwlMz6ar/PHweqUV+1QRyvdJrZdeHFTmZ6a4p/PqyzzahRTR7e3+rdQ0LG41m245Zz0Thf1Q4tOmWfp+lKqovhhJvVP8JOZAlj8mZqtsJ6fg+RWobr8bBrPOd/ocw2yFSOj5RPnUXu7EL87Qt9cEE0ORtLRELdB7NVgHcMtr1amayoWkbIhOdy9mR4064dpp5fZDqBNnmwPOhP0T+LerrCrSpFEkqMsJq7wXE7LKsVB59ZwyRUKREcczjhVJLVWXsinNfKUmF5PITASH7fDOKjMNDSmDlTINK7lRdNdjUDxhcUJIkLW79MscUQfy9tiT2GakIl4u9AvpUg0Ip2twhlPNYjpiZ5zjWLVY1pTOKBk81q/Uk2LcODl9kVnZiAYl6eXNc72J5GVUS6DL/WzjzPDmipL3V/p7GgTRdPP53zNK7vCHFWb2EcmJs+vb85R6cheSNs5yN/VpviCyjc9CTIZC/CuS9I79lPFzedZTFMy1bfIP3S0vPuLpY1y9bpEo2IVuu5W302wYbrvpNcZ8NDLqRNAvtos2ULciE9wod8at1+3V+XiMhquwu1Miw9VNEXWkC1FVzEqoE+9kXOsY1w48MdTOzgObmvktOFgygSqPVZ3kjXL1rY6m4GoURzuY9Uh2z6AveiSSyctxSPYuELtjb8+05K9lEQh45m6oyWvhJCjx0PhpbLQLr6KVKm+beK/xtp+j34aWyw5E86SWO2cVo8sHyCYNy82CWV8bUTeFKHrXNlLPVKan5fpNWG+iISwGD+p7KTiwmhwb79KoN4uVxiaVmjU6d2if45MyS9eX1Zvnokl5+w6WiSsESZO87pLTRTGICKseJKCCdjd6M7YjpX1ebMj0R8xCgrO0wY00A=='), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N = window.innerWidth < 700 ? 700 : 1100, P = [], TAU = Math.PI * 2;
+  for(var i = 0; i < N; i++) P.push({ u: PTS.charCodeAt(i * 2) / 255, v: PTS.charCodeAt(i * 2 + 1) / 255, r: Math.random(), q: Math.random(), a: Math.random() * TAU, c: i % 9 === 0 ? 2 : i % 4 === 0 ? 1 : 0 });
+  var SP = ['255,206,96','255,228,160','255,244,226'].map(function(c){
+    var s = document.createElement('canvas'); s.width = s.height = 48; var g = s.getContext('2d'), gr = g.createRadialGradient(24,24,0,24,24,24);
+    gr.addColorStop(0,'rgba(255,252,236,1)'); gr.addColorStop(.2,'rgba(' + c + ',1)'); gr.addColorStop(.42,'rgba(' + c + ',.4)'); gr.addColorStop(1,'rgba(' + c + ',0)');
+    g.fillStyle = gr; g.fillRect(0,0,48,48); return s; });
+  function dprOf(){ return Math.min(2, window.devicePixelRatio || 1); }
+
+  /* 見出しの「20」 */
+  var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), PAD = 14, bw = 0, bh = 0, shown = 0; box.appendChild(cv);
+  function size(){ var d = dprOf(); bw = box.offsetWidth; bh = box.offsetHeight; cv.width = (bw + PAD * 2) * d; cv.height = (bh + PAD * 2) * d; ctx.setTransform(d,0,0,d,0,0); }
+  function dotR(w){ return w * (N < 1000 ? .0245 : .021); }
+  function head(t){
+    ctx.clearRect(0,0,bw + PAD * 2,bh + PAD * 2); if(shown <= 0) return;
+    ctx.globalCompositeOperation = 'lighter'; var r0 = dotR(bw);
+    for(var i = 0; i < N; i++){ var p = P[i], tw = .72 + .28 * Math.sin(t * .0016 * (1 + p.q) + p.a), r = r0 * (.8 + .5 * p.r);
+      ctx.globalAlpha = Math.min(1, shown * tw); ctx.drawImage(SP[p.c], PAD + p.u * bw - r, PAD + p.v * bh - r, r * 2, r * 2); }
+    ctx.globalAlpha = 1;
+  }
+
+  /* 画面全体に重ねる紙 */
+  var fc = null, fx = null, FW = 0, FH = 0, run = 0;
+  function sheet(z){ if(!fc){ fc = document.createElement('canvas'); fc.id = 'fx20'; fc.setAttribute('aria-hidden','true'); fx = fc.getContext('2d'); }
+    if(!fc.parentNode) document.body.appendChild(fc);
+    var d = Math.min(1.5, dprOf()); FW = window.innerWidth; FH = window.innerHeight; fc.width = FW * d; fc.height = FH * d; fx.setTransform(d,0,0,d,0,0); fc.style.zIndex = z; }
+  function drop(){ if(fc && fc.parentNode) fc.parentNode.removeChild(fc); }
+  function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function io(x){ x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function seat(p){ return [FW * (-.05 + 1.1 * p.r), FH * (.42 + .62 * p.q)]; }      // 客席のどこか
+  /* 映像の最後のコマ（1920×1080）の「20」の四隅から求めた変換 */
+  var H = (function(){ var q = [[604.5,401.5],[1317.5,406],[1503,803],[426,797]];
+    var x0=q[0][0],y0=q[0][1],x1=q[1][0],y1=q[1][1],x2=q[2][0],y2=q[2][1],x3=q[3][0],y3=q[3][1];
+    var dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/D,h=(dx1*sy-sx*dy1)/D;
+    return function(u,v){ var w=g*u+h*v+1; return [((x1-x0+g*x1)*u+(x3-x0+h*x3)*v+x0)/w, ((y1-y0+g*y1)*u+(y3-y0+h*y3)*v+y0)/w]; }; })();
+
+  /* 光が見出しに集まる。vr＝映像の表示位置（なければ客席から集まる） */
+  function go(vr){
+    var id = ++run; size();
+    if(window.crowdFx) crowdFx.relight();
+    var b0 = box.getBoundingClientRect();
+    if(still || b0.bottom < 0 || b0.top > window.innerHeight){ shown = 1; head(0); drop(); return; }
+    shown = 0; head(0); sheet(301);
+    var k = vr ? Math.min(vr.width / 1920, vr.height / 1080) : 0, ox = vr ? vr.left + (vr.width - 1920 * k) / 2 : 0, oy = vr ? vr.top + (vr.height - 1080 * k) / 2 : 0;
+    var S = P.map(function(p){ if(!vr) return seat(p); var h = H(p.u, p.v); return [ox + h[0] * k, oy + h[1] * k]; });
+    var r0 = vr ? 15 * k : 5, hold = vr ? 180 : 350, DUR = 1150, SPR = 520, t0 = performance.now(), lit = false, amp = Math.min(FW, FH) * (vr ? .16 : .06);
+    (function step(){
+      if(id !== run) return;
+      var t = performance.now() - t0, b = box.getBoundingClientRect(), r1 = dotR(b.width), end = hold + SPR + DUR;
+      fx.clearRect(0,0,FW,FH); fx.globalCompositeOperation = 'lighter';
+      var out = clamp((t - end + 120) / 260);
+      for(var i = 0; i < N; i++){ var p = P[i], e = io((t - hold - p.q * SPR) / DUR), m = Math.sin(Math.PI * e) * amp * (.35 + p.r);
+        var x = S[i][0] + (b.left + p.u * b.width - S[i][0]) * e + Math.cos(p.a) * m, y = S[i][1] + (b.top + p.v * b.height - S[i][1]) * e + Math.sin(p.a) * m;
+        var r = (r0 + (r1 - r0) * e) * (.8 + .5 * p.r);
+        fx.globalAlpha = Math.min(1, t / (vr ? 140 : 500)) * (1 - out) * (.8 + .2 * Math.sin(t * .01 + p.a)); fx.drawImage(SP[p.c], x - r, y - r, r * 2, r * 2); }
+      shown = out; if(out > 0) head(performance.now());
+      if(!lit && t > end - 200){ lit = true; if(window.crowdFx) crowdFx.flash(.7); }
+      if(out < 1) requestAnimationFrame(step); else drop();
+    })();
+  }
+
+  /* 投票した瞬間：客席の光が集まって大きな「20」になり、また客席へ戻る。文字を置く高さ（px）を返す */
+  function form(){
+    if(still) return 0;
+    var id = ++run; shown = 1; size(); head(0); sheet(59);
+    var w = Math.min(560, FW * .8), h = w / 1.78; if(h > FH * .42){ h = FH * .42; w = h * 1.78; }
+    var x0 = (FW - w) / 2, y0 = FH * .43 - h / 2, r1 = dotR(w) * .92, t0 = performance.now(), S = P.map(seat), IN = 900, SPR = 350, OUT = 2700;
+    (function step(){
+      if(id !== run) return;
+      var t = performance.now() - t0, bk = clamp(t / 400) * (1 - clamp((t - OUT - 100) / 700));
+      fx.clearRect(0,0,FW,FH); fx.globalCompositeOperation = 'source-over'; fx.globalAlpha = bk * .84; fx.fillStyle = '#060608'; fx.fillRect(0,0,FW,FH);
+      fx.globalCompositeOperation = 'lighter';
+      for(var i = 0; i < N; i++){ var p = P[i], e = io((t - p.q * SPR) / IN), o = io((t - OUT - p.r * 250) / 800);
+        var tx = x0 + p.u * w, ty = y0 + p.v * h, m = Math.sin(Math.PI * e) * 40 * p.r;
+        var x = S[i][0] + (tx - S[i][0]) * e + Math.cos(p.a) * m, y = S[i][1] + (ty - S[i][1]) * e + Math.sin(p.a) * m;
+        x += (S[i][0] - x) * o; y += (S[i][1] - y) * o;
+        var r = (4 + (r1 - 4) * e * (1 - o)) * (.8 + .5 * p.r);
+        fx.globalAlpha = Math.min(1, t / 250) * (1 - o) * (.78 + .22 * Math.sin(t * .006 * (1 + p.q) + p.a)); fx.drawImage(SP[p.c], x - r, y - r, r * 2, r * 2); }
+      if(t < OUT + 1100) requestAnimationFrame(step); else drop();
+    })();
+    return Math.round(y0 + h + 22);
+  }
+
+  window.hero20 = { go: go, form: form, hide: function(){ run++; shown = 0; drop(); size(); head(0); } };
+  size();
+  var rt, vis = true, last = 0;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ size(); head(performance.now()); }, 150); });
+  if(window.IntersectionObserver) new IntersectionObserver(function(e){ vis = e[e.length - 1].isIntersecting; }).observe(box);
+  if(!still) (function tw(ts){ if(vis && !document.hidden && shown >= 1 && ts - last > 80){ last = ts; head(ts); } requestAnimationFrame(tw); })(0);
+  var it = document.getElementById('intro');
+  if(!it || it.hidden || it.classList.contains('out')) go(null);     // 映像が流れているときは、終わったときに go が呼ばれる
 })();
 </script>
 </body>
