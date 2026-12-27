@@ -52,7 +52,8 @@ header{padding-block:40px 6px;position:relative}
 .eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.32em;font-weight:500}
 .eyebrow::after{content:"";flex:1;max-width:120px;height:1px;background:var(--wine);opacity:.4}
 .hero{display:flex;align-items:flex-end;gap:4px 18px;flex-wrap:wrap;margin:14px 0 10px}
-.big20{position:relative;width:clamp(128px,31vw,214px);aspect-ratio:1.78;flex:none}   /* 映像の最後と同じ、光の粒でできた「20」（末尾の hero20 が描く） */
+.big20{position:relative;width:clamp(96px,25vw,152px);aspect-ratio:1.538;flex:none;margin-right:4px}   /* 細い「20」。光の粒（末尾の hero20）が集まってこの形になる */
+.big20 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;filter:drop-shadow(0 0 14px rgba(255,196,110,.38))}
 .big20 canvas{position:absolute;left:-14px;top:-14px;width:calc(100% + 28px);height:calc(100% + 28px)}
 #fx20{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-txt{padding-bottom:6px;min-width:0}
@@ -91,7 +92,7 @@ main{padding-block:20px 120px}
 .rank-list{background:rgba(11,11,14,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:4px 18px}
 .ri:last-child{border-bottom:0}
 #crowd{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-@media (max-width:1019px){header{padding-top:216px}}
+@media (max-width:1259px){header{padding-top:270px}}
 .eyebrow::after{background:var(--pearl)}
 .lead,.hero,.eyebrow{text-shadow:0 1px 3px rgba(6,6,8,.9),0 0 16px rgba(6,6,8,.9)}
 .lead{color:#F1DED8;text-wrap:pretty}
@@ -423,7 +424,7 @@ main{padding-block:20px 120px}
   .req-item{padding:10px 12px;gap:10px}
   .req-item .tx{font-size:13.5px;line-height:1.6}
 }
-@media (max-width:640px) and (max-width:1019px){header{padding-top:150px}}
+@media (max-width:640px){header{padding-top:202px}.hero-box::before{inset:30px 4px 6px;box-shadow:0 0 22px 14px rgba(7,7,9,.66)}}
 @media (prefers-reduced-motion:no-preference){.track i{transition:width .7s cubic-bezier(.2,.7,.2,1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* 演出：1位の欄が金色に光る／投票の瞬間の「Thank you!」／ランキングを10位から発表 */
@@ -579,7 +580,7 @@ main{padding-block:20px 120px}
     <div class="eyebrow">KARA · 20th ANNIVERSARY CONCERT</div>
     <div class="hero-box">
     <div class="hero">
-      <div class="big20" id="big20" aria-hidden="true"></div>
+      <div class="big20" id="big20" aria-hidden="true"><svg viewBox="0 0 1000 650"><defs><linearGradient id="g20" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3DC"/><stop offset=".42" stop-color="#FFD9A0"/><stop offset=".78" stop-color="#E9B566"/><stop offset="1" stop-color="#FFEBCB"/></linearGradient></defs><path fill="url(#g20)" fill-rule="evenodd" d="M895.6 12.2L878.9 6.4L853.7 1.3L840.2 0.6L839.6 0L818.9 0L818.3 0.6L804.8 1.3L779 6.4L759 12.9L734.5 23.8L714.6 35.4L690.1 52.8L673.3 67L655.9 83.8L635.3 107L614.7 134L598.6 158.5L579.3 192.7L565.7 221L550.9 257.7L541.2 286.7L531.6 322.2L525.1 352.4L520 386L517.4 412.4L517.4 420.7L516.8 421.4L516.8 433.6L516.1 434.3L516.8 483.9L521.3 511.6L529 537.4L534.8 551.5L548.3 576.7L562.5 595.4L578.6 611.5L600.5 627.6L615.3 635.3L636.6 643L657.2 647.6L675.3 649.5L704.3 648.8L728.7 645L754.5 637.2L778.4 626.9L792.5 619.2L815.1 604.4L836.3 587.6L858.2 567L882.7 539.3L902.1 513.5L918.8 487.8L937.5 454.3L949.7 428.5L962.6 396.9L974.2 362.8L983.2 329.9L991 293.2L995.5 262.9L996.1 251.3L997.4 244.8L998.1 228.1L998.7 227.4L999.4 174.6L997.4 155.9L992.3 130.2L984.5 107L973.6 83.8L962.6 66.4L947.2 47.7L933 34.8L916.9 23.2ZM849.2 8.4L864 14.8L870.5 19.3L882.1 30.9L890.5 43.2L898.8 61.9L905.9 87L909.8 110.2L911.7 129.5L913 172.7L912.4 173.3L911.7 201L907.9 238.4L896.3 306.7L886.6 349.2L878.2 380.2L858.2 441.4L846.6 471L835.1 497.4L812.5 541.2L799.6 561.9L782.2 585.7L775.1 594.1L750.6 617.9L736.5 628.2L722.3 636L707.5 641.1L695.9 643L677.2 643L666.2 641.1L650.1 634L645 630.2L632.7 617.9L623.1 603.1L617.9 591.5L610.2 565.7L606.3 544.5L603.7 520.6L603.1 499.4L602.4 498.7L602.4 473.6L603.1 472.9L603.7 447.8L608.2 405.9L614 369.2L620.5 336.3L636.6 271.3L646.3 239.7L657.9 206.2L670.1 175.3L683 146.3L693.9 124.4L706.8 101.8L726.2 72.8L735.8 60.6L748.1 47L764.8 31.6L780.9 20L794.5 12.9L808 8.4L819.6 6.4L838.3 6.4ZM434.9 30.3L415.6 18.7L404 13.5L384.7 7.1L363.4 2.6L337.6 0L313.1 0L312.5 0.6L303.5 0.6L292.5 1.9L274.5 5.2L259.7 9L239.7 16.1L215.9 27.7L206.2 33.5L188.8 45.7L175.3 57.3L161.7 71.5L148.8 87.6L133.4 112.8L122.4 137.9L118.6 150.1L114.7 167.5L112.8 183L112.8 196.5L112.1 197.2L114 215.2L116.6 222.9L120.5 230.7L127.6 239.7L134 244.8L143.7 250L158.5 253.9L174 253.9L188.8 250L200.4 243.6L209.4 235.2L217.1 221.6L220.4 209.4L221 193.9L220.4 188.1L217.8 179.1L212 168.8L204.3 161.1L199.7 157.9L189.4 152.7L181.1 150.1L170.7 148.8L161.1 149.5L146.9 153.4L132.1 161.7L121.8 172L121.1 171.4L122.4 161.7L129.5 137.9L142.4 110.8L150.8 97.3L166.2 77.3L182.3 60.6L195.9 49L214.6 36.1L236.5 24.5L253.2 18L271.9 13.5L286.1 11.6L312.5 11.6L325.4 13.5L338.3 17.4L348.6 22.6L357.6 29L369.8 41.2L378.9 53.5L386 67L391.1 81.2L395.6 98.6L399.5 125L399.5 134L400.1 134.7L399.5 164.3L396.3 186.2L392.4 202.3L382.1 232L366.6 264.2L346.6 295.7L320.9 328.6L293.2 357.6L265.5 382.7L13.5 581.2L11 585.1L8.4 599.9L0 636L0.6 640.5L2.6 641.1L382.7 641.1L385.3 639.8L414.3 504.5L414.3 500L413 498.7L409.1 499.4L407.9 501.9L396.9 556.1L394.3 561.2L52.8 561.2L52.2 559.9L380.2 299.6L419.5 263.5L435.6 246.1L453.6 224.2L470.4 198.5L476.8 186.2L484.5 166.2L487.8 150.8L488.4 125L486.5 110.2L483.9 99.2L478.1 83.1L472.3 71.5L465.9 61.2L456.2 49L447.2 39.9Z"/></svg></div>
       <div class="hero-txt">
         <span class="en">Request Your Top 10</span>
         <h1 data-i18n-html="h1">20周年コンサートで<br class="sp-br">聴きたい曲・好きな曲</h1>
@@ -2077,12 +2078,12 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
 })();
 </script>
 <script>
-/* 背景：暗いコンサート会場。アリーナ席とスタンド席にパールピーチのペンライトが光る（画像は使わず描画） */
+/* 背景：オープニング映像と同じ会場。ステージ（LED画面・花道・スタンドマイク6本）は映像の3D会場から描き出した stage.jpg、客席のペンライトはここで描く */
 (function(){
   var cv = document.getElementById('crowd'); if(!cv || !cv.getContext) return;
   var ctx = cv.getContext('2d');
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var COLORS = ['255,214,198','248,196,178','255,232,222','242,176,160','255,246,240','255,214,110'];
+  var COLORS = ['255,206,168','250,188,146','255,230,204','240,168,130','255,246,236','255,214,110'];
   var WEIGHT = [0,0,0,1,1,2,3,4];               // パールピーチが多め、ときどき白
   var sprites = COLORS.map(function(c){
     var s = document.createElement('canvas'); s.width = s.height = 64;
@@ -2113,6 +2114,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     level = window.crowdLevel || 0; dots = []; seed = 5;
+    placeStage();
     var cx = W / 2, scale = Math.min(1.2, Math.max(.65, W / 1100));
     // スタンド席（奥・左右へせり上がる弧）とアリーナ席（手前・ほぼ水平）
     var rows = 44;
@@ -2127,6 +2129,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
         var k = (jx - cx) / (W * 0.55);
         var y = baseY - sag * k * k + (rnd() - .5) * gap * .6;
         if(rnd() < .08) continue;
+        if(onStage(jx, y)) continue;                 // 画面・ステージ・花道の上には客席を置かない
         dots.push({ t: t, x: jx, y: y, s: size * (.7 + rnd() * .6), c: WEIGHT[Math.floor(rnd() * WEIGHT.length)],
           a: .55 + .45 * t, p: jx * 0.007 + r * 0.18 + rnd() * .5, sw: rnd() * .7, sp: .9 + rnd() * .2 });
         var nd = dots[dots.length - 1]; nd.k = rnd(); nd.on = nd.k < lim(); nd.tc = -1e9;
@@ -2144,8 +2147,8 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
     // ステージの光（上の中央）
-    var sg = ctx.createRadialGradient(W / 2, -H * .05, 0, W / 2, -H * .05, Math.max(W, H) * .7);
-    sg.addColorStop(0, 'rgba(255,236,226,.12)'); sg.addColorStop(.5, 'rgba(255,236,226,.025)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    var sg = ctx.createRadialGradient(S.cx, S.y + S.h * .4, 0, S.cx, S.y + S.h * .4, Math.max(W * .6, S.w * .9));
+    sg.addColorStop(0, 'rgba(255,196,140,.12)'); sg.addColorStop(.5, 'rgba(255,186,130,.03)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
     // 客席の上にたまる光のもや
     var mist = ctx.createLinearGradient(0, H * .15, 0, H);
@@ -2154,12 +2157,17 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     // ステージからの照明
     for(var b = 0; b < 5; b++){
       var ang = Math.PI / 2 + (b - 2) * 0.32 + Math.sin(time * 0.00022 + b * 1.7) * 0.22;
-      var len = H * 1.4, ox = W / 2 + (b - 2) * W * 0.06, w = 0.045;
+      var len = H * 1.4, ox = S.cx + (b - 2) * S.w * 0.2, w = 0.045;
       var g = ctx.createLinearGradient(ox, -10, ox + Math.cos(ang) * len, Math.sin(ang) * len);
-      g.addColorStop(0, 'rgba(255,225,212,.12)'); g.addColorStop(.6, 'rgba(255,225,212,.025)'); g.addColorStop(1, 'rgba(255,225,212,0)');
+      g.addColorStop(0, 'rgba(255,214,170,.10)'); g.addColorStop(.6, 'rgba(255,208,160,.02)'); g.addColorStop(1, 'rgba(255,208,160,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ox, -10);
       ctx.lineTo(ox + Math.cos(ang - w) * len, Math.sin(ang - w) * len);
       ctx.lineTo(ox + Math.cos(ang + w) * len, Math.sin(ang + w) * len); ctx.closePath(); ctx.fill();
+    }
+    // ステージ：灯りが入ってから、ゆっくり息をするように明るさが動く
+    if(stageImg){
+      ctx.globalAlpha = Math.min(1, Math.max(0, (el - 500) / 900)) * Math.min(1, Math.max(0, (time - stageT) / 700)) * Math.min(1, .84 + .06 * Math.sin(time * .0009) + .35 * fl);
+      ctx.drawImage(stageImg, S.x, S.y, S.w, S.h);
     }
     // ペンライト：ウェーブのように明るさが流れ、手前ほど大きく揺れる
     for(var i = 0; i < dots.length; i++){
@@ -2184,88 +2192,37 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       ctx.globalAlpha = 1; ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H);
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    ctx.globalAlpha = .7 * Math.min(1, Math.max(0, (el - 900) / 800));
-    if(stageImg) ctx.drawImage(stageImg, stageX, stageY, stageImg.width / Math.min(2, window.devicePixelRatio || 1), stageImg.height / Math.min(2, window.devicePixelRatio || 1));
-    ctx.globalAlpha = 1;
-    // 見出しの文字が読めるよう、左上を少し暗く
+    if(W < 1260) return;
+    // 見出しの文字が読めるよう、左上を少し暗く（狭い画面は見出しがステージの下なので不要）
     var vg = ctx.createRadialGradient(Math.min(W * .22, 300), Math.min(H * .2, 170), 0, Math.min(W * .22, 300), Math.min(H * .2, 170), Math.max(420, W * .45));
     vg.addColorStop(0, 'rgba(6,6,8,.78)'); vg.addColorStop(.6, 'rgba(6,6,8,.45)'); vg.addColorStop(1, 'rgba(6,6,8,0)');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   }
 
-  /* ステージと6本のスタンドマイク。「STEP」のMVのような、細い白のスタンドにカプセル形の半透明マイク。
-     build時に1枚の画像に描いておき、毎フレーム貼るだけ */
-  var MIC_TILT = [0, 0, 0, 0, 0, 0];
-  function mic(g, x, y, h, tilt){
-    var u = h / 10;
-    g.save(); g.translate(x, y); g.lineCap = 'round';
-    // 丸い台座
-    var bg = g.createLinearGradient(0, -.5*u, 0, 0);
-    bg.addColorStop(0, 'rgba(255,246,241,.85)'); bg.addColorStop(1, 'rgba(230,200,190,.55)');
-    g.fillStyle = bg; g.beginPath(); g.ellipse(0, -.16*u, .95*u, .22*u, 0, 0, 6.29); g.fill();
-    // 細いポール
-    var pg = g.createLinearGradient(-.08*u, 0, .08*u, 0);
-    pg.addColorStop(0, 'rgba(225,200,192,.8)'); pg.addColorStop(.5, 'rgba(255,250,247,.95)'); pg.addColorStop(1, 'rgba(225,200,192,.8)');
-    g.strokeStyle = pg; g.lineWidth = .14*u;
-    g.beginPath(); g.moveTo(0, -.3*u); g.lineTo(0, -7.3*u); g.stroke();
-    // カプセル形のマイク（半透明で、内側から光る）
-    var mw = .62*u, mh = 1.9*u, top = -7.3*u - mh, r = mw;
-    function capsule(){ g.beginPath(); g.moveTo(-mw, top + r); g.arc(0, top + r, r, Math.PI, 0); g.lineTo(mw, top + mh - r * .55);
-      g.quadraticCurveTo(mw, top + mh, 0, top + mh); g.quadraticCurveTo(-mw, top + mh, -mw, top + mh - r * .55); g.closePath(); }
-    var hg = g.createLinearGradient(-mw, 0, mw, 0);
-    hg.addColorStop(0, 'rgba(240,226,222,.55)'); hg.addColorStop(.35, 'rgba(255,255,255,.92)'); hg.addColorStop(1, 'rgba(232,214,210,.5)');
-    g.fillStyle = hg; capsule(); g.fill();
-    // 上のグリル部分（少し濃い帯）
-    g.save(); capsule(); g.clip();
-    g.fillStyle = 'rgba(190,170,172,.35)'; g.fillRect(-mw, top, mw * 2, mh * .38);
-    g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(-mw, top + mh * .38, mw * 2, .05*u);
-    g.restore();
-    g.restore();
+  /* ステージの画像（1440×810）を置く場所。広い画面は見出しの右、狭い画面は見出しの上 */
+  var S = { x: 0, y: 0, w: 1, h: 1, cx: 0 }, raw = null, stageImg = null, stageT = 0;
+  function placeStage(){
+    var wide = W >= 1260;
+    S.w = wide ? 1060 : W > 640 ? 780 : Math.max(500, W * 1.36);
+    S.h = S.w * .5625;
+    S.cx = wide ? Math.min(W - 260, Math.max(20, (W - 1100) / 2 + 20) + 900) : W / 2;
+    S.x = S.cx - S.w / 2; S.y = wide ? -56 : W > 640 ? -56 : -42;
   }
-  var stageImg = null, stageX = 0, stageY = 0;
-  function buildStage(dpr){
-    var wide = W >= 1020, fh, cx, base;
-    if(wide){
-      var wrapLeft = Math.max(20, (W - 1100) / 2 + 20);
-      fh = 165; cx = Math.min(W - 240, wrapLeft + 840); base = 288;
-    } else {
-      fh = Math.min(140, W * .3); cx = W / 2; base = 210;
-    }
-    var gap = fh * (wide ? .38 : .33), rw = gap * 5 + fh * 3.2, rh = fh * 2.1;
-    var c = document.createElement('canvas'); c.width = Math.round(rw * dpr); c.height = Math.round(rh * dpr);
-    var g = c.getContext('2d'); g.scale(dpr, dpr);
-    var ox = rw / 2, oy = rh - fh * .45;                 // 画像内での床の位置
-    // 逆光
-    var gl = g.createRadialGradient(ox, oy - fh * .55, 0, ox, oy - fh * .55, rw * .52);
-    gl.addColorStop(0, 'rgba(255,236,226,.3)'); gl.addColorStop(.25, 'rgba(255,205,186,.16)');
-    gl.addColorStop(.6, 'rgba(236,150,140,.12)'); gl.addColorStop(1, 'rgba(236,150,140,0)');
-    g.fillStyle = gl; g.fillRect(0, 0, rw, rh);
-    // 床の反射
-    g.save(); g.translate(ox, oy); g.scale(1, .12);
-    var fl = g.createRadialGradient(0, 0, 0, 0, 0, rw * .45);
-    fl.addColorStop(0, 'rgba(255,225,212,.4)'); fl.addColorStop(1, 'rgba(255,225,212,0)');
-    g.fillStyle = fl; g.beginPath(); g.arc(0, 0, rw * .45, 0, 6.29); g.fill(); g.restore();
-    // マイクごとのスポットライト
-    for(var k = 0; k < 6; k++){
-      var mx = ox + (k - 2.5) * gap, half = gap * .62;
-      var cg = g.createLinearGradient(0, 0, 0, oy);
-      cg.addColorStop(0, 'rgba(255,232,222,.01)'); cg.addColorStop(1, 'rgba(255,224,210,.14)');
-      g.fillStyle = cg; g.beginPath(); g.moveTo(mx - gap * .08, 0); g.lineTo(mx + gap * .08, 0);
-      g.lineTo(mx + half, oy); g.lineTo(mx - half, oy); g.closePath(); g.fill();
-      g.save(); g.translate(mx, oy); g.scale(1, .2);
-      var pg = g.createRadialGradient(0, 0, 0, 0, 0, half * 1.1);
-      pg.addColorStop(0, 'rgba(255,238,230,.4)'); pg.addColorStop(1, 'rgba(255,238,230,0)');
-      g.fillStyle = pg; g.beginPath(); g.arc(0, 0, half * 1.1, 0, 6.29); g.fill(); g.restore();
-    }
-    // マイク（別の紙に描いてから、輪郭が光るように重ねる）
-    var f = document.createElement('canvas'); f.width = c.width; f.height = c.height;
-    var fg = f.getContext('2d'); fg.scale(dpr, dpr);
-    for(var m = 0; m < 6; m++) mic(fg, ox + (m - 2.5) * gap, oy, fh * .78, MIC_TILT[m]);
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.shadowColor = 'rgba(255,236,228,.55)'; g.shadowBlur = 16 * dpr;
-    g.drawImage(f, 0, 0);
-    stageImg = c; stageX = cx - ox; stageY = base - oy;
+  function onStage(x, y){
+    var u = (x - S.x) / S.w, v = (y - S.y) / S.h;
+    if(v < .775 && u > .02 && u < .98) return true;
+    return v < 1.02 && Math.abs(u - .5) < .068 + (v - .775) * .24;
   }
+  function buildStage(dpr){       // ふちを暗い会場になじませた1枚を作っておき、毎フレーム貼るだけにする
+    if(!raw) return;
+    var c = document.createElement('canvas'), k = Math.min(dpr, 1440 / S.w); c.width = Math.round(S.w * k); c.height = Math.round(S.h * k);
+    var g = c.getContext('2d'); g.drawImage(raw, 0, 0, c.width, c.height); g.globalCompositeOperation = 'destination-in';
+    var a = g.createLinearGradient(0, 0, c.width, 0); [[0,0],[.2,1],[.8,1],[1,0]].forEach(function(q){ a.addColorStop(q[0], 'rgba(0,0,0,' + q[1] + ')'); }); g.fillStyle = a; g.fillRect(0, 0, c.width, c.height);
+    a = g.createLinearGradient(0, 0, 0, c.height); (W < 1260 ? [[0,.5],[.12,1],[.75,1],[.86,0]] : [[0,.5],[.12,1],[.8,1],[1,0]]).forEach(function(q){ a.addColorStop(q[0], 'rgba(0,0,0,' + q[1] + ')'); }); g.fillStyle = a; g.fillRect(0, 0, c.width, c.height);
+    stageImg = c;
+  }
+  var im = new Image(); im.onload = function(){ raw = im; stageT = still ? -1e9 : performance.now(); buildStage(Math.min(2, window.devicePixelRatio || 1)); if(still) draw(0); };
+  im.src = 'https://smsy708.github.io/KARA20thVote/stage.jpg?v=1';
 
   var last = 0;
   function loop(ts){
@@ -2279,12 +2236,13 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
 </script>
 <script>
 /* 光の粒でできた「20」。見出しの「20」・オープニング映像からの引き継ぎ・投票した瞬間の客席の「20」を、同じ点の並びで描く。
-   PTS は「20」の形の中に均等に置いた1100点（x,yを0〜255で）。先頭からどこで切っても均等 */
+   PTS は映像の太い「20」、PT2 はページの細い「20」の中に均等に置いた1100点（x,yを0〜255で。同じ番号どうしが近い）。先頭700点だけでも均等 */
 (function(){
   var box = document.getElementById('big20'); if(!box) return;
+  var svg = box.querySelector('svg'), AR = 1.538, PT2 = atob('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');
   var PTS = atob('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'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var N = window.innerWidth < 700 ? 700 : 1100, P = [], TAU = Math.PI * 2;
-  for(var i = 0; i < N; i++) P.push({ u: PTS.charCodeAt(i * 2) / 255, v: PTS.charCodeAt(i * 2 + 1) / 255, r: Math.random(), q: Math.random(), a: Math.random() * TAU, c: i % 9 === 0 ? 2 : i % 4 === 0 ? 1 : 0 });
+  for(var i = 0; i < N; i++) P.push({ u: PTS.charCodeAt(i * 2) / 255, v: PTS.charCodeAt(i * 2 + 1) / 255, x: PT2.charCodeAt(i * 2) / 255, y: PT2.charCodeAt(i * 2 + 1) / 255, r: Math.random(), q: Math.random(), a: Math.random() * TAU, c: i % 9 === 0 ? 2 : i % 4 === 0 ? 1 : 0 });
   var SP = ['255,206,96','255,228,160','255,244,226'].map(function(c){
     var s = document.createElement('canvas'); s.width = s.height = 48; var g = s.getContext('2d'), gr = g.createRadialGradient(24,24,0,24,24,24);
     gr.addColorStop(0,'rgba(255,252,236,1)'); gr.addColorStop(.2,'rgba(' + c + ',1)'); gr.addColorStop(.42,'rgba(' + c + ',.4)'); gr.addColorStop(1,'rgba(' + c + ',0)');
@@ -2294,12 +2252,13 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   /* 見出しの「20」 */
   var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), PAD = 14, bw = 0, bh = 0, shown = 0; box.appendChild(cv);
   function size(){ var d = dprOf(); bw = box.offsetWidth; bh = box.offsetHeight; cv.width = (bw + PAD * 2) * d; cv.height = (bh + PAD * 2) * d; ctx.setTransform(d,0,0,d,0,0); }
-  function dotR(w){ return w * (N < 1000 ? .0245 : .021); }
-  function head(t){
+  function dotR(w){ return w * (N < 1000 ? .021 : .018); }
+  function head(t){      // 輪郭のきれいな文字に、ところどころ光がまたたく
+    svg.style.opacity = Math.max(0, shown);
     ctx.clearRect(0,0,bw + PAD * 2,bh + PAD * 2); if(shown <= 0) return;
-    ctx.globalCompositeOperation = 'lighter'; var r0 = dotR(bw);
-    for(var i = 0; i < N; i++){ var p = P[i], tw = .72 + .28 * Math.sin(t * .0016 * (1 + p.q) + p.a), r = r0 * (.8 + .5 * p.r);
-      ctx.globalAlpha = Math.min(1, shown * tw); ctx.drawImage(SP[p.c], PAD + p.u * bw - r, PAD + p.v * bh - r, r * 2, r * 2); }
+    ctx.globalCompositeOperation = 'lighter';
+    for(var i = 0; i < 46; i++){ var p = P[i * 7], k = Math.pow(Math.max(0, Math.sin(t * .0011 * (.6 + p.q) + p.a)), 6), r = 2.2 + 3.4 * p.r;
+      if(k < .03) continue; ctx.globalAlpha = shown * k; ctx.drawImage(SP[2], PAD + p.x * bw - r, PAD + p.y * bh - r, r * 2, r * 2); }
     ctx.globalAlpha = 1;
   }
 
@@ -2332,9 +2291,9 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       if(id !== run) return;
       var t = performance.now() - t0, b = box.getBoundingClientRect(), r1 = dotR(b.width), end = hold + SPR + DUR;
       fx.clearRect(0,0,FW,FH); fx.globalCompositeOperation = 'lighter';
-      var out = clamp((t - end + 120) / 260);
+      var out = clamp((t - end + 80) / 420);
       for(var i = 0; i < N; i++){ var p = P[i], e = io((t - hold - p.q * SPR) / DUR), m = Math.sin(Math.PI * e) * amp * (.35 + p.r);
-        var x = S[i][0] + (b.left + p.u * b.width - S[i][0]) * e + Math.cos(p.a) * m, y = S[i][1] + (b.top + p.v * b.height - S[i][1]) * e + Math.sin(p.a) * m;
+        var x = S[i][0] + (b.left + p.x * b.width - S[i][0]) * e + Math.cos(p.a) * m, y = S[i][1] + (b.top + p.y * b.height - S[i][1]) * e + Math.sin(p.a) * m;
         var r = (r0 + (r1 - r0) * e) * (.8 + .5 * p.r);
         fx.globalAlpha = Math.min(1, t / (vr ? 140 : 500)) * (1 - out) * (.8 + .2 * Math.sin(t * .01 + p.a)); fx.drawImage(SP[p.c], x - r, y - r, r * 2, r * 2); }
       shown = out; if(out > 0) head(performance.now());
@@ -2347,19 +2306,22 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   function form(){
     if(still) return 0;
     var id = ++run; shown = 1; size(); head(0); sheet(59);
-    var w = Math.min(560, FW * .8), h = w / 1.78; if(h > FH * .42){ h = FH * .42; w = h * 1.78; }
-    var x0 = (FW - w) / 2, y0 = FH * .43 - h / 2, r1 = dotR(w) * .92, t0 = performance.now(), S = P.map(seat), IN = 900, SPR = 350, OUT = 2700;
+    var w = Math.min(540, FW * .8), h = w / AR; if(h > FH * .42){ h = FH * .42; w = h * AR; }
+    var x0 = (FW - w) / 2, y0 = FH * .43 - h / 2, PH = new Path2D(svg.querySelector('path').getAttribute('d')), GG = fx.createLinearGradient(0, 0, 1000, 700), r1 = dotR(w) * .82, t0 = performance.now(), S = P.map(seat), IN = 900, SPR = 350, OUT = 2700;
+    GG.addColorStop(0, '#FFF0D2'); GG.addColorStop(.5, '#FFCB82'); GG.addColorStop(1, '#F0B25C');
     (function step(){
       if(id !== run) return;
       var t = performance.now() - t0, bk = clamp(t / 400) * (1 - clamp((t - OUT - 100) / 700));
       fx.clearRect(0,0,FW,FH); fx.globalCompositeOperation = 'source-over'; fx.globalAlpha = bk * .84; fx.fillStyle = '#060608'; fx.fillRect(0,0,FW,FH);
       fx.globalCompositeOperation = 'lighter';
+      var ln = clamp((t - IN - 150) / 450) * (1 - clamp((t - OUT + 150) / 350));
+      if(ln > 0){ fx.save(); fx.translate(x0, y0); fx.scale(w / 1000, w / 1000); fx.globalAlpha = .8 * ln; fx.fillStyle = GG; fx.fill(PH, 'evenodd'); fx.restore(); }
       for(var i = 0; i < N; i++){ var p = P[i], e = io((t - p.q * SPR) / IN), o = io((t - OUT - p.r * 250) / 800);
-        var tx = x0 + p.u * w, ty = y0 + p.v * h, m = Math.sin(Math.PI * e) * 40 * p.r;
+        var tx = x0 + p.x * w, ty = y0 + p.y * h, m = Math.sin(Math.PI * e) * 40 * p.r;
         var x = S[i][0] + (tx - S[i][0]) * e + Math.cos(p.a) * m, y = S[i][1] + (ty - S[i][1]) * e + Math.sin(p.a) * m;
         x += (S[i][0] - x) * o; y += (S[i][1] - y) * o;
         var r = (4 + (r1 - 4) * e * (1 - o)) * (.8 + .5 * p.r);
-        fx.globalAlpha = Math.min(1, t / 250) * (1 - o) * (.78 + .22 * Math.sin(t * .006 * (1 + p.q) + p.a)); fx.drawImage(SP[p.c], x - r, y - r, r * 2, r * 2); }
+        fx.globalAlpha = Math.min(1, t / 250) * (1 - o) * (1 - .62 * ln) * (.78 + .22 * Math.sin(t * .006 * (1 + p.q) + p.a)); fx.drawImage(SP[p.c], x - r, y - r, r * 2, r * 2); }
       if(t < OUT + 1100) requestAnimationFrame(step); else drop();
     })();
     return Math.round(y0 + h + 22);
