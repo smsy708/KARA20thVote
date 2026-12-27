@@ -486,6 +486,30 @@ main{padding-block:20px 120px}
 #intro .in-sound .m{display:none}
 #intro .in-sound.muted .m{display:block}#intro .in-sound.muted .u{display:none}
 #intro .in-sound.muted{color:#ff3b3b;border-color:rgba(255,59,59,.6);animation:inPulse 2.2s ease-out infinite}
+/* 再生の操作：画面をタップすると出る。流れている間は3秒で消え、止めている間は出たまま */
+#intro .in-pp{position:absolute;left:68px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.45);color:#fff;cursor:pointer}
+#intro .in-start:not([hidden])~.in-pp,#intro .in-start:not([hidden])~.in-ctl{display:none}
+#intro .in-pp svg{width:18px;height:18px}
+#intro .pa{display:none}#intro.playing .pa{display:block}#intro.playing .pl{display:none}
+#intro .in-ctl{position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s;background:linear-gradient(180deg,rgba(0,0,0,.1) 50%,rgba(0,0,0,.72))}
+#intro.ctl .in-ctl{opacity:1;visibility:visible}
+#intro.ctl .in-ctl button,#intro.ctl .in-ctl input{pointer-events:auto}
+#intro .in-mid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:clamp(22px,7vw,56px)}
+#intro .in-mid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font:700 11px/1 var(--f-body);cursor:pointer}
+#intro .in-mid .in-pp2{width:68px;height:68px}
+#intro .in-mid svg{width:22px;height:22px}#intro .in-mid .in-pp2 svg{width:28px;height:28px}
+#intro .in-seek{position:absolute;left:16px;right:16px;bottom:calc(68px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;color:#fff;font:500 12px/1 var(--f-body);font-variant-numeric:tabular-nums}
+#intro .in-seek input{--p:0%;flex:1;min-width:0;height:36px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
+#intro .in-seek input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p),rgba(255,255,255,.35) var(--p))}
+#intro .in-seek input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p),rgba(255,255,255,.35) var(--p))}
+#intro .in-seek input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border:0;border-radius:50%;background:#fff}
+#intro .in-seek input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}
+#intro .in-full{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:-8px;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+#intro .in-full[hidden]{display:none}
+#intro .in-full svg{width:20px;height:20px}
+#intro .in-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:2;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font:500 13px/1 var(--f-body);white-space:nowrap;pointer-events:none}
+#intro .in-hint[hidden]{display:none}
+#intro.ctl .in-bar{opacity:0}
 #intro .in-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold);z-index:2}
 @keyframes inPulse{0%{box-shadow:0 0 0 0 rgba(248,214,200,.45)}100%{box-shadow:0 0 0 18px rgba(248,214,200,0)}}
 @media (prefers-reduced-motion:reduce){#intro .in-play,#intro .in-sound{animation:none}}
@@ -513,7 +537,7 @@ main{padding-block:20px 120px}
 </head>
 <body>
 <div id="intro" hidden>
-  <video playsinline preload="metadata" src="https://smsy708.github.io/KARA20thVote/opening.mp4?v=18"></video>
+  <video playsinline preload="metadata" src="https://smsy708.github.io/KARA20thVote/opening.mp4?v=19"></video>
   <div class="in-start" style="background-image:url(https://smsy708.github.io/KARA20thVote/opening.jpg?v=18)">
     <div class="in-eye">KARA · 20th ANNIVERSARY</div>
     <button type="button" class="in-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg><span data-in="play"></span></button>
@@ -521,6 +545,12 @@ main{padding-block:20px 120px}
   <div class="in-cap" aria-live="polite"></div>
   <div class="in-title" aria-hidden="true"></div>
   <button type="button" class="in-sound" hidden><svg class="m" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3.5v11L5 10H2z" fill="currentColor"/><path d="M11 5.5l4 5M15 5.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="u" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3.5v11L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  <button type="button" class="in-pp"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5v13l11-6.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z" fill="currentColor"/></svg></button>
+  <div class="in-ctl">
+    <div class="in-mid"><button type="button" class="in-back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 2.5 8 8 13zM14 3 8.5 8l5.5 5z" fill="currentColor"/></svg>5</button><button type="button" class="in-pp2"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5v13l11-6.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z" fill="currentColor"/></svg></button><button type="button" class="in-fwd"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3l5.5 5L8 13zM2 3l5.5 5L2 13z" fill="currentColor"/></svg>5</button></div>
+    <div class="in-seek"><span class="in-now">0:00</span><input type="range" min="0" max="47" step="0.1" value="0"><span class="in-len">0:47</span><button type="button" class="in-full"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>
+  <div class="in-hint" hidden></div>
   <button type="button" class="in-skip" data-in="skip"></button>
   <div class="in-bar"></div>
 </div>
@@ -529,7 +559,7 @@ main{padding-block:20px 120px}
    「オープニング映像をもう一度見る」（#intro-again）からはいつでも流せる */
 (function(){
   var KEY='kara20-intro', box=document.getElementById('intro');
-  var W={ja:{play:'KARAの20年を見る',skip:'スキップ ›',sound:'音を出す',mute:'音を消す',open:'KARA20周年へ',close:'What’s Your\nKARA Top 10?'},en:{play:'Watch 20 years of KARA',skip:'Skip ›',sound:'Sound on',mute:'Mute',open:'Toward KARA\'s 20th Anniversary',close:'What’s Your\nKARA Top 10?'},ko:{play:'KARA의 20년 보기',skip:'건너뛰기 ›',sound:'소리 켜기',mute:'소리 끄기',open:'KARA 20주년을 향해',close:'What’s Your\nKARA Top 10?'}};
+  var W={ja:{play:'KARAの20年を見る',skip:'スキップ ›',sound:'音を出す',mute:'音を消す',pp:'再生',pa:'一時停止',back:'5秒戻る',fwd:'5秒進む',seek:'再生位置',full:'全画面',hint:'タップで全画面',open:'KARA20周年へ',close:'What’s Your\nKARA Top 10?'},en:{play:'Watch 20 years of KARA',skip:'Skip ›',sound:'Sound on',mute:'Mute',pp:'Play',pa:'Pause',back:'Back 5 seconds',fwd:'Forward 5 seconds',seek:'Position',full:'Full screen',hint:'Tap for full screen',open:'Toward KARA\'s 20th Anniversary',close:'What’s Your\nKARA Top 10?'},ko:{play:'KARA의 20년 보기',skip:'건너뛰기 ›',sound:'소리 켜기',mute:'소리 끄기',pp:'재생',pa:'일시정지',back:'5초 뒤로',fwd:'5초 앞으로',seek:'재생 위치',full:'전체 화면',hint:'탭하면 전체 화면',open:'KARA 20주년을 향해',close:'What’s Your\nKARA Top 10?'}};
   var l='ja';
   function lang(){ var x=null; try{ x=localStorage.getItem('kara20-lang'); }catch(e){} var nav=(navigator.language||'').toLowerCase();
     l=W[x]?x:nav.indexOf('ko')===0?'ko':nav.indexOf('ja')===0?'ja':'en';
@@ -546,24 +576,74 @@ main{padding-block:20px 120px}
   function gc(p){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'intro-'+p,title:'オープニング',event:true}); }catch(e){} }
   function play(){ start.hidden=true; snd.hidden=false; v.muted=false; sndUI(); var p=v.play();
     if(p&&p.catch) p.catch(function(){ v.muted=true; v.play().catch(function(){ close('error'); }); }); }
-  function close(how,hand){ if(done) return; done=true; clearTimeout(endT); try{ localStorage.setItem(KEY,'1'); }catch(e){} gc(how); if(!hand){ try{ v.pause(); }catch(e){} }
+  function close(how,hand){ if(done) return; done=true; clearTimeout(endT); ctl(false); hint(false); leaveFull(hand?2600:0); try{ localStorage.setItem(KEY,'1'); }catch(e){} gc(how); if(!hand){ try{ v.pause(); }catch(e){} }
     if(window.hero20) hero20.go(hand?v.getBoundingClientRect():null);   /* 映像の「20」の光が、見出しの「20」に集まる */
     box.classList.add('out'); document.documentElement.style.overflow='';
     setTimeout(function(){ box.hidden=true; box.classList.remove('out'); var b=document.getElementById('intro-again'); b&&b.focus&&how!=='end'&&b.focus({preventScroll:true}); },650); }
-  function open(withStart){ lang(); done=false; if(window.hero20) hero20.hide(); clearTimeout(endT); capNow=''; cap.classList.remove('on'); tIdx=-1; ttl.classList.remove('on'); bar.style.width='0';
+  function open(withStart){ lang(); labels(); done=false; clearTimeout(fsT); ctl(false); seekUI(0); if(window.hero20) hero20.hide(); clearTimeout(endT); capNow=''; cap.classList.remove('on'); tIdx=-1; ttl.classList.remove('on'); bar.style.width='0';
     try{ v.currentTime=0; }catch(e){}
     start.hidden=!withStart; box.classList.remove('out'); box.hidden=false; document.documentElement.style.overflow='hidden';
-    if(!withStart) play(); }
+    if(!withStart) play(); if(TOUCH&&land.matches){ if(reqFS){ byTurn=true; enterFull(); } else hint(true); } }
   box.querySelector('.in-play').addEventListener('click',function(){ play(); gc('play'); });
   /* 自動再生は音なしになることが多い。左下のボタン（消音中は赤、音ありは白）で切り替える */
   snd.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted){ gc('unmute'); if(v.paused) v.play().catch(function(){}); } });
   box.querySelector('.in-skip').addEventListener('click',function(){ close(start.hidden?'skip-mid':'skip'); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(start.hidden?'skip-mid':'skip'); });
+  document.addEventListener('keydown',function(e){ if(box.hidden||done) return;
+    if(e.key==='Escape') return close(start.hidden?'skip-mid':'skip');
+    if(!start.hidden||e.ctrlKey||e.metaKey||e.altKey) return;
+    if(e.key===' '&&!(e.target.closest&&e.target.closest('button'))||e.key==='k'){ e.preventDefault(); toggle(); ctl(true); }
+    else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target!==rng){ e.preventDefault(); jump(e.key==='ArrowLeft'?-5:5); } });
+
+  /* 一時停止・5秒戻る／進む・再生位置のつまみ */
+  function $i(c){ return box.querySelector('.'+c); }
+  var rng=$i('in-seek').querySelector('input'), now=$i('in-now'), hintEl=$i('in-hint'), ctlT=null, drag=false, want=null, resume=false;
+  function mmss(t){ t=Math.floor(t); return Math.floor(t/60)+':'+('0'+t%60).slice(-2); }
+  function seekUI(t){ if(!drag) rng.value=t; rng.style.setProperty('--p',(rng.value/rng.max*100)+'%'); now.textContent=mmss(t); rng.setAttribute('aria-valuetext',mmss(t)); }
+  function ctl(on){ clearTimeout(ctlT); box.classList.toggle('ctl',on); if(on&&!v.paused&&!drag) ctlT=setTimeout(function(){ if(!v.paused&&!drag) ctl(false); },3000); }
+  function labels(){ var w=W[l]; [['in-back','back'],['in-fwd','fwd'],['in-full','full']].forEach(function(a){ $i(a[0]).setAttribute('aria-label',w[a[1]]); }); rng.setAttribute('aria-label',w.seek); hintEl.textContent=w.hint; ppUI(); }
+  function ppUI(){ box.classList.toggle('playing',!v.paused); ['in-pp','in-pp2'].forEach(function(c){ $i(c).setAttribute('aria-label',W[l][v.paused?'pp':'pa']); }); }
+  function toggle(){ if(v.paused) v.play().catch(function(){}); else v.pause(); }
+  function seek(t){ t=Math.max(0,Math.min(+rng.max-.2,t)); seekUI(t); if(v.seeking) want=t; else v.currentTime=t; }   // 前の移動が終わるまでは最後の位置だけ覚えておく
+  function jump(d){ seek((want!=null?want:v.currentTime)+d); ctl(true); }
+  v.addEventListener('seeked',function(){ if(want!=null){ var t=want; want=null; v.currentTime=t; } });
+  v.addEventListener('play',function(){ ppUI(); if(box.classList.contains('ctl')) ctl(true); });
+  v.addEventListener('pause',function(){ ppUI(); if(!done&&start.hidden&&!drag&&!v.ended&&!nativeFull()) ctl(true); });
+  $i('in-pp').addEventListener('click',toggle); $i('in-pp2').addEventListener('click',toggle);
+  $i('in-back').addEventListener('click',function(){ jump(-5); }); $i('in-fwd').addEventListener('click',function(){ jump(5); });
+  rng.addEventListener('input',function(){ if(!drag){ drag=true; resume=!v.paused; v.pause(); ctl(true); } seek(+rng.value); });
+  function endDrag(){ if(!drag) return; drag=false; if(resume) v.play().catch(function(){}); resume=false; ctl(true); }
+  rng.addEventListener('change',endDrag); ['pointerup','pointercancel','touchend'].forEach(function(n){ rng.addEventListener(n,function(){ setTimeout(endDrag,0); }); });
+
+  /* 全画面：スマホを横にすると切り替わる（Androidなど）。自動でできない機種（iPhone）は、横にして1回タップすると端末の再生画面で全画面になる */
+  var root=document.documentElement, reqFS=root.requestFullscreen||root.webkitRequestFullscreen, exitFS=document.exitFullscreen||document.webkitExitFullscreen;
+  var land=window.matchMedia('(orientation:landscape)'), TOUCH=window.matchMedia('(hover:none) and (pointer:coarse)').matches, fsT=null, byTurn=false;
+  function isFull(){ return !!(document.fullscreenElement||document.webkitFullscreenElement); }
+  function nativeFull(){ return !!v.webkitDisplayingFullscreen; }
+  function hint(on){ hintEl.hidden=!on; }
+  function enterFull(tapped){ hint(false); if(done||isFull()||nativeFull()) return;
+    if(reqFS){ try{ var p=reqFS.call(root,{navigationUI:'hide'}); if(p&&p.catch) p.catch(function(){ if(done||isFull()) return; if(tapped) ctl(true); else if(TOUCH&&land.matches) hint(true); }); }catch(e){} }
+    else if(v.webkitEnterFullscreen){ try{ v.webkitEnterFullscreen(); }catch(e){} } }
+  function leaveFull(ms){ clearTimeout(fsT); if(nativeFull()&&v.webkitExitFullscreen){ try{ v.webkitExitFullscreen(); }catch(e){} }
+    if(isFull()&&exitFS) fsT=setTimeout(function(){ if(isFull()){ var p=exitFS.call(document); if(p&&p.catch) p.catch(function(){}); } byTurn=false; },ms); }
+  if(!reqFS&&!v.webkitEnterFullscreen) $i('in-full').hidden=true;
+  $i('in-full').addEventListener('click',function(){ byTurn=false; if(isFull()) leaveFull(0); else enterFull(true); ctl(true); });
+  function turned(){ if(!TOUCH||done||box.hidden) return;
+    if(land.matches){ if(!isFull()&&!nativeFull()){ if(reqFS){ byTurn=true; enterFull(); } else hint(true); } }
+    else { hint(false); if(byTurn&&isFull()) leaveFull(0); } }
+  if(window.screen&&screen.orientation&&screen.orientation.addEventListener) screen.orientation.addEventListener('change',turned);
+  else if(land.addEventListener) land.addEventListener('change',turned); else window.addEventListener('orientationchange',function(){ setTimeout(turned,200); });
+  v.addEventListener('webkitendfullscreen',function(){ if(!done&&!v.ended) setTimeout(function(){ if(!done&&v.paused) v.play().catch(function(){ ctl(true); }); },300); });
+
+  /* 画面のタップ：横向きで案内が出ているときは全画面に、ふだんは操作の表示を出し入れ */
+  box.addEventListener('click',function(e){ if(done||!start.hidden||e.target.closest('button,input')) return;
+    if(!hintEl.hidden){ byTurn=true; return enterFull(true); }
+    ctl(!box.classList.contains('ctl')||v.paused); });
+  box.addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'&&!done&&start.hidden) ctl(true); });
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#intro-again')){ open(false); gc('replay'); } });
   /* 映像は最後の0.35秒で黒く消えるので、その直前に光の「20」をページへ引き継ぐ（音の余韻はそのまま流す） */
   var HAND=47.15, watching=false;
-  function watch(){ if(done||v.currentTime<HAND-2){ watching=false; return; } if(v.currentTime>=HAND){ watching=false; close('end',true); return; } requestAnimationFrame(watch); }
-  v.addEventListener('timeupdate',function(){ if(done||!v.duration) return; var t=v.currentTime; if(BAKED&&!watching&&t>=HAND-1.5){ watching=true; watch(); } bar.style.width=(t/v.duration*100)+'%'; setCap(BAKED?'':t>=0.35&&t<2.75?'open':t>=v.duration-3.6?'close':'');
+  function watch(){ if(done||v.paused||nativeFull()||v.currentTime<HAND-2){ watching=false; return; } if(v.currentTime>=HAND){ watching=false; close('end',true); return; } requestAnimationFrame(watch); }
+  v.addEventListener('timeupdate',function(){ if(done||!v.duration) return; var t=v.currentTime; if(!drag&&want==null) seekUI(t); if(BAKED&&!watching&&t>=HAND-1.5){ watching=true; watch(); } bar.style.width=(t/v.duration*100)+'%'; setCap(BAKED?'':t>=0.35&&t<2.75?'open':t>=v.duration-3.6?'close':'');
     var ti=-1; for(var i=0;i<TT.length;i++){ if(t>=TT[i]&&t<TT[i]+1.9) ti=i; } setTitle(ti); });
   v.addEventListener('ended',function(){ if(!BAKED) setCap('close'); endT=setTimeout(function(){ close('end'); },BAKED?150:2200); });
   v.addEventListener('error',function(){ close('error'); });
