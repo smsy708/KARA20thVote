@@ -29,7 +29,8 @@ var TESTLS = { getItem: function(k){ return window.localStorage.getItem('test-' 
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:#08080A;color:var(--wine);font-family:var(--f-body);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;position:relative}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:linear-gradient(180deg,#060607 0%,#09090B 40%,#0D0C0F 75%,#111014 100%);}

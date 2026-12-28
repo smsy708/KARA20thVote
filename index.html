@@ -32,7 +32,8 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:#08080A;color:var(--wine);font-family:var(--f-body);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;position:relative}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:linear-gradient(180deg,#060607 0%,#09090B 40%,#0D0C0F 75%,#111014 100%);}
@@ -918,7 +919,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   var T = {
     ja: {
       cheer:'投票しました', h1:'20周年コンサートで<br class="sp-br">聴きたい曲・好きな曲', wish:'20周年コンサートが開催されますように…', lead:'KARAの曲から「聴きたい曲」と「好きな曲」を10曲ずつ選んで、順位をつけてください。片方だけでも投票できます。', fanNote:'※実際のコンサートとは関係ありません',
-      tabReq:'リクエスト', reqSub:'20周年コンサートへのリクエスト', reqP:'見たい演出、衣装、ユニット曲、欲しいグッズなど、コンサートへのリクエスト（妄想）を自由に書いてください。内容は確認してから一覧に載せます。', reqPh:'例：ジヨンジのステージがもう一度見たい', reqSend:'リクエストを送る', reqSent:'送信しました。確認してから一覧に載ります。', reqPending:'あなたのリクエストのうち、確認待ち：{n}件', reqLeft:'今日あと{n}件送れます（1日5件まで）', reqNoLeft:'今日送れるのは5件までです。また明日送ってください。', reqByLikes:'いいね順', reqByNew:'新着順', reqEmpty:'まだ公開されたリクエストはありません。', reqLike:'いいね', reqUnlike:'いいねを取り消す', reqFail:'送信できませんでした。通信状態を確かめて、もう一度押してください。',
+      tabReq:'リクエスト', reqSub:'20周年コンサートへのリクエスト', reqP:'見たい演出、衣装、ユニット曲、欲しいグッズなど、コンサートへのリクエスト（妄想）を自由に書いてください。内容は確認してから一覧に載せます。', reqPh:'例：ジヨンジのステージがもう一度見たい', reqSend:'リクエストを送る', reqSent:'送信しました。確認してから一覧に載ります。', reqPending:'あなたのリクエストのうち、確認待ち：{n}件', reqLeft:'あと{n}件送れます。', reqNoLeft:'今日送れるのは5件までです。また明日送ってください。', reqByLikes:'いいね順', reqByNew:'新着順', reqEmpty:'まだ公開されたリクエストはありません。', reqLike:'いいね', reqUnlike:'いいねを取り消す', reqFail:'送信できませんでした。通信状態を確かめて、もう一度押してください。',
       tabAdmin:'秘密のページ', admEntry:'秘密のページ', admEntryP:'後日解禁される合言葉で、秘密のページにご案内します。', admKeyPh:'合言葉', admOpen:'開く', admBad:'合言葉が違います。', aboutH:'あなたについて', aboutP:'傾向を見るためだけに使います。答えたくない項目は「回答しない」を選んでください。', aNat:'国籍', natTop:'ファンの多い国・地域', natRest:'その他の国・地域（五十音順）', aAge:'年齢', aGender:'性別', aEra:'ファン歴', aPick:'選んでください', needAbout:'国籍・年齢・性別・ファン歴を選んでください（答えたくない項目は「回答しない」）。',
       catAria:'ランキングの種類', catHear:'聴きたい曲', catLove:'好きな曲', votedMark:'✓ 投票済み',
       tabVote:'投票する', tabRank:'ランキング', howSub:'ランキングの決まり方', howMore:'続きを読む（同点のとき・選べる曲など）', howLess:'閉じる',
@@ -956,7 +957,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     },
     en: {
       cheer:'Your vote is in', h1:'Songs to Hear at the 20th Concert<br class="sp-br"> &amp; Favorite Songs', wish:"Here's hoping KARA's 20th Anniversary Concert comes true…", lead:"Pick and rank 10 KARA songs for each list: songs to hear and favorite songs. Voting in just one is fine.", fanNote:"*Not affiliated with any actual concert",
-      tabReq:'Requests', reqSub:'Requests for the 20th Anniversary Concert', reqP:'Write any request (or dream!) for the concert — staging, outfits, unit songs, merch you want and more. Requests appear in the list after they are reviewed.', reqPh:'e.g. I want to see the Jiyoung & Youngji stage again', reqSend:'Send request', reqSent:'Sent! It will appear in the list after review.', reqPending:'Your requests waiting for review: {n}', reqLeft:'You can send {n} more today (up to 5 a day).', reqNoLeft:'You can send up to 5 requests a day. Please try again tomorrow.', reqByLikes:'Most liked', reqByNew:'Newest', reqEmpty:'No requests have been published yet.', reqLike:'Like', reqUnlike:'Remove like', reqFail:"Couldn't send. Check your connection and try again.",
+      tabReq:'Requests', reqSub:'Requests for the 20th Anniversary Concert', reqP:'Write any request (or dream!) for the concert — staging, outfits, unit songs, merch you want and more. Requests appear in the list after they are reviewed.', reqPh:'e.g. I want to see the Jiyoung & Youngji stage again', reqSend:'Send request', reqSent:'Sent! It will appear in the list after review.', reqPending:'Your requests waiting for review: {n}', reqLeft:'You can send {n} more.', reqNoLeft:'You can send up to 5 requests a day. Please try again tomorrow.', reqByLikes:'Most liked', reqByNew:'Newest', reqEmpty:'No requests have been published yet.', reqLike:'Like', reqUnlike:'Remove like', reqFail:"Couldn't send. Check your connection and try again.",
       tabAdmin:'Secret page', admEntry:'Secret page', admEntryP:'A passphrase will be revealed later to unlock the secret page.', admKeyPh:'Passphrase', admOpen:'Open', admBad:'Wrong passphrase.', aboutH:'About you', aboutP:'Used only to see overall trends. Choose “Prefer not to say” for anything you would rather not answer.', aNat:'Nationality', natTop:'Most fans', natRest:'Other countries & regions (A–Z)', aAge:'Age', aGender:'Gender', aEra:'Fan since', aPick:'Select', needAbout:'Please choose your nationality, age, gender and fan since (“Prefer not to say” is OK).',
       catAria:'Ranking type', catHear:'Want to hear', catLove:'Favorites', votedMark:'✓ Voted',
       tabVote:'Vote', tabRank:'Ranking', howSub:'How the ranking works', howMore:'Read more (ties, eligible songs, etc.)', howLess:'Close',
@@ -994,7 +995,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     },
     ko: {
       cheer:'투표했어요', h1:'20주년 콘서트에서<br class="sp-br"> 듣고 싶은 곡 · 좋아하는 곡', wish:'20주년 콘서트가 열리기를 바라며…', lead:'KARA의 곡 중에서 "듣고 싶은 곡"과 "좋아하는 곡"을 10곡씩 골라 순위를 매겨 주세요. 한쪽만 투표해도 돼요.', fanNote:'※실제 콘서트와는 관계없습니다',
-      tabReq:'리퀘스트', reqSub:'20주년 콘서트에 바라는 리퀘스트', reqP:'보고 싶은 연출, 의상, 유닛곡, 갖고 싶은 굿즈 등 콘서트에 바라는 리퀘스트(망상)를 자유롭게 적어 주세요. 내용은 확인한 뒤 목록에 올려요.', reqPh:'예: 지영·영지의 무대를 다시 보고 싶어요', reqSend:'리퀘스트 보내기', reqSent:'보냈어요. 확인한 뒤 목록에 올라가요.', reqPending:'확인을 기다리는 내 리퀘스트: {n}건', reqLeft:'오늘 {n}건 더 보낼 수 있어요 (하루 5건까지)', reqNoLeft:'하루에 5건까지 보낼 수 있어요. 내일 다시 보내 주세요.', reqByLikes:'좋아요순', reqByNew:'최신순', reqEmpty:'아직 공개된 리퀘스트가 없어요.', reqLike:'좋아요', reqUnlike:'좋아요 취소', reqFail:'보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',
+      tabReq:'리퀘스트', reqSub:'20주년 콘서트에 바라는 리퀘스트', reqP:'보고 싶은 연출, 의상, 유닛곡, 갖고 싶은 굿즈 등 콘서트에 바라는 리퀘스트(망상)를 자유롭게 적어 주세요. 내용은 확인한 뒤 목록에 올려요.', reqPh:'예: 지영·영지의 무대를 다시 보고 싶어요', reqSend:'리퀘스트 보내기', reqSent:'보냈어요. 확인한 뒤 목록에 올라가요.', reqPending:'확인을 기다리는 내 리퀘스트: {n}건', reqLeft:'{n}건 더 보낼 수 있어요.', reqNoLeft:'하루에 5건까지 보낼 수 있어요. 내일 다시 보내 주세요.', reqByLikes:'좋아요순', reqByNew:'최신순', reqEmpty:'아직 공개된 리퀘스트가 없어요.', reqLike:'좋아요', reqUnlike:'좋아요 취소', reqFail:'보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',
       tabAdmin:'비밀 페이지', admEntry:'비밀 페이지', admEntryP:'나중에 공개되는 암호로 비밀 페이지에 안내해 드려요.', admKeyPh:'암호', admOpen:'열기', admBad:'암호가 틀렸어요.', aboutH:'당신에 대해', aboutP:'전체 경향을 보는 데만 사용해요. 답하고 싶지 않은 항목은 "응답 안 함"을 골라 주세요.', aNat:'국적', natTop:'팬이 많은 나라·지역', natRest:'기타 나라·지역 (가나다순)', aAge:'나이', aGender:'성별', aEra:'팬 경력', aPick:'선택해 주세요', needAbout:'국적·나이·성별·팬 경력을 골라 주세요 (답하고 싶지 않으면 "응답 안 함").',
       catAria:'랭킹 종류', catHear:'듣고 싶은 곡', catLove:'좋아하는 곡', votedMark:'✓ 투표 완료',
       tabVote:'투표하기', tabRank:'랭킹', howSub:'랭킹 결정 방법', howMore:'더 보기 (동점일 때·선택 가능한 곡 등)', howLess:'닫기',
@@ -1464,30 +1465,40 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   function drawShareImage(kind){
     var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
     var g = c.getContext('2d');
+    // 聴きたい曲は金、好きな曲はローズ。ぱっと見で2種類を見分けられるように、光と差し色を変える
+    var LOVE = CAT === 'love', P = LOVE ? { acc:'#F49AB4', dotA:'255,236,242', dotB:'244,140,172', sky:'255,200,220', g20:['#FFE4EE', '#F7B3C8', '#E9829F'] }
+                                        : { acc:'#E6BC74', dotA:'255,240,226', dotB:'240,196,130', sky:'255,236,214', g20:['#FFF0D8', '#F3D19A', '#E6BC74'] };
     var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#060607'); bg.addColorStop(1, '#121015'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    var sg = g.createRadialGradient(W / 2, -80, 0, W / 2, -80, 900); sg.addColorStop(0, 'rgba(255,236,226,.18)'); sg.addColorStop(1, 'rgba(255,236,226,0)'); g.fillStyle = sg; g.fillRect(0, 0, W, H);
+    var sg = g.createRadialGradient(W / 2, -80, 0, W / 2, -80, 900); sg.addColorStop(0, 'rgba(' + P.sky + ',.22)'); sg.addColorStop(1, 'rgba(' + P.sky + ',0)'); g.fillStyle = sg; g.fillRect(0, 0, W, H);
     // ペンライトの光
     var seed = 11, rnd = function(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
     g.globalCompositeOperation = 'lighter';
     for(var i = 0; i < 900; i++){
       var t = Math.pow(rnd(), .7), y = H * (.45 + .6 * t) + (rnd() - .5) * 40, x = rnd() * W, r = 2 + 12 * t * t;
       var gr = g.createRadialGradient(x, y, 0, x, y, r * 2.4);
-      gr.addColorStop(0, 'rgba(255,240,232,' + (.25 + .5 * t) + ')'); gr.addColorStop(.35, 'rgba(246,190,170,' + (.12 + .25 * t) + ')'); gr.addColorStop(1, 'rgba(246,190,170,0)');
+      gr.addColorStop(0, 'rgba(' + P.dotA + ',' + (.25 + .5 * t) + ')'); gr.addColorStop(.35, 'rgba(' + P.dotB + ',' + (.12 + .25 * t) + ')'); gr.addColorStop(1, 'rgba(' + P.dotB + ',0)');
       g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 2.4, 0, 6.29); g.fill();
     }
     g.globalCompositeOperation = 'source-over';
     var veil = g.createLinearGradient(0, 300, 0, H); veil.addColorStop(0, 'rgba(6,6,8,.0)'); veil.addColorStop(.3, 'rgba(6,6,8,.55)'); veil.addColorStop(1, 'rgba(6,6,8,.72)');
     g.fillStyle = veil; g.fillRect(0, 300, W, H - 300);
-    var pearl = '#F8D6C8', soft = '#C7A3A6', gold = '#E6BC74', L = 96;
+    var pearl = '#F8D6C8', soft = '#C7A3A6', gold = P.acc, L = 96;
     var serif = '"Bodoni Moda", Didot, "Times New Roman", serif', sans = '"Zen Kaku Gothic New", "Noto Sans KR", "Hiragino Sans", "Apple SD Gothic Neo", "Yu Gothic", sans-serif';
     function fit(text, font, size, maxW){ var s = size; g.font = font.replace('{s}', s); while(g.measureText(text).width > maxW && s > 20){ s -= 2; g.font = font.replace('{s}', s); } }
     g.textBaseline = 'alphabetic';
     g.fillStyle = pearl; g.font = '500 26px ' + sans; if('letterSpacing' in g) g.letterSpacing = '8px';
     g.fillText('KARA · 20th ANNIVERSARY CONCERT', L, 120); if('letterSpacing' in g) g.letterSpacing = '0px';
-    var tg = g.createLinearGradient(L, 150, L + 260, 360); tg.addColorStop(0, '#FFE6DB'); tg.addColorStop(.5, '#F6C9B8'); tg.addColorStop(1, gold);
+    var tg = g.createLinearGradient(L, 150, L + 260, 360); tg.addColorStop(0, P.g20[0]); tg.addColorStop(.5, P.g20[1]); tg.addColorStop(1, P.g20[2]);
     g.fillStyle = tg; g.font = 'italic 400 230px ' + serif; g.fillText('20', L - 10, 340);
-    g.fillStyle = pearl; g.font = 'italic 400 54px ' + serif; g.fillText(kind === 'no1' ? 'My No.1' : 'My Top 10', L + 300, 250);
-    fit(trc('imgTitle'), '700 {s}px ' + sans, 38, W - L - 300 - 40); g.fillText(trc('imgTitle'), L + 300, 315);
+    var bx = L + 300, by = 158, bh = 56, lab = tr(LOVE ? 'catLove' : 'catHear');
+    g.font = '700 30px ' + sans; var bw = 56 + g.measureText(lab).width + 28;
+    g.fillStyle = gold; g.beginPath(); if(g.roundRect) g.roundRect(bx, by, bw, bh, bh / 2); else g.rect(bx, by, bw, bh); g.fill();
+    g.fillStyle = '#141014'; g.save(); g.translate(bx + 32, by + bh / 2);
+    if(LOVE){ g.beginPath(); g.moveTo(0, 9); g.bezierCurveTo(-15, -1, -12, -13, -5, -13); g.bezierCurveTo(-2, -13, 0, -10, 0, -8); g.bezierCurveTo(0, -10, 2, -13, 5, -13); g.bezierCurveTo(12, -13, 15, -1, 0, 9); g.fill(); }
+    else { g.beginPath(); g.ellipse(-4, 7, 7, 5.2, -.4, 0, 6.29); g.fill(); g.fillRect(1.5, -13, 3, 20); g.beginPath(); g.moveTo(4.5, -13); g.quadraticCurveTo(13, -8, 10, 0); g.quadraticCurveTo(10, -6, 4.5, -7); g.fill(); }
+    g.restore(); g.font = '700 30px ' + sans; g.fillText(lab, bx + 56, by + 38);
+    g.fillStyle = pearl; g.font = 'italic 400 54px ' + serif; g.fillText(kind === 'no1' ? 'My No.1' : 'My Top 10', L + 300, 268);
+    g.fillStyle = gold; fit(trc('imgTitle'), '700 {s}px ' + sans, 38, W - L - 300 - 40); g.fillText(trc('imgTitle'), L + 300, 325);
     if(kind === 'no1'){
       var mrn = rankNums(cur().votedTie || ''), tops = myTitles().filter(function(x, i){ return mrn[i] === 1; });
       var glow = g.createRadialGradient(W / 2, 760, 0, W / 2, 760, 520);
