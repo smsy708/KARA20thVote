@@ -20,7 +20,7 @@ var TESTLS = { getItem: function(k){ return window.localStorage.getItem('test-' 
   --pearl:#F6C9B8;        /* ペンライトの色 */
   --wine-soft:#C7A3A6;    /* 補足の文字 */
   --line:rgba(248,214,200,.16);
-  --glass:rgba(12,12,15,.78);
+  --glass:rgba(12,12,15,.86);   /* 大きな枠はぼかしを使わない（動く背景の上で毎回ぼかすと重い）ので、地を濃くしてある */
   --glass-strong:rgba(28,27,31,.82);
   --gold:#E6BC74;         /* 1位・タイトル曲 */
   --err:#FF8E8E; --ok:#86D9A8;
@@ -87,8 +87,8 @@ main{padding-block:20px 120px}
 /* 曲リスト */
 .tools{display:flex;flex-direction:column;gap:10px;position:sticky;top:0;z-index:2;padding-block:10px;
   background:rgba(10,10,12,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 0 18px 18px}
-#song-list{background:rgba(11,11,14,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:2px 18px 14px;margin-top:6px}
-.rank-list{background:rgba(11,11,14,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:4px 18px}
+#song-list{background:rgba(11,11,14,.88);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:2px 18px 14px;margin-top:6px}
+.rank-list{background:rgba(11,11,14,.88);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:4px 18px}
 .ri:last-child{border-bottom:0}
 #crowd{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 /* 聴きたい曲＝金、好きな曲＝ローズ。選んでいる種類の色だけを背景にうっすら重ねる（客席の光の上、中身の下） */
@@ -135,7 +135,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 
 /* あなたのTOP10：パールの面 */
 .mine{position:sticky;top:16px;background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:22px;padding:22px 20px;
-  box-shadow:0 24px 60px -24px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,230,220,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  box-shadow:0 24px 60px -24px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,230,220,.12);}
 .mine h2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:30px;line-height:1;margin:0}
 .mine h2 small{font-family:var(--f-body);font-style:normal;font-size:12px;letter-spacing:.12em;margin-left:8px;color:var(--wine-soft)}
 .mine .hint{font-size:12px;color:var(--wine-soft);margin:8px 0 12px}
@@ -180,7 +180,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 
 /* リクエスト */
 .req{max-width:780px;display:flex;flex-direction:column;gap:16px}
-.req-form{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:22px;padding:22px 20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.req-form{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:22px;padding:22px 20px}
 .req-form h2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:30px;line-height:1;margin:0}
 .req-form h2 small{display:block;font-family:var(--f-body);font-style:normal;font-size:12px;letter-spacing:.12em;margin-top:8px;color:var(--wine-soft)}
 .req-p{margin:12px 0;font-size:13.5px;color:var(--wine-soft)}
@@ -190,7 +190,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 .req-pending{margin:6px 0 0;font-size:12.5px;color:var(--wine-soft)}
 .req-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .req-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.req-item{display:flex;gap:14px;align-items:flex-start;background:rgba(13,13,16,.7);border:1px solid rgba(255,220,205,.14);border-radius:18px;padding:14px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.req-item{display:flex;gap:14px;align-items:flex-start;background:rgba(13,13,16,.84);border:1px solid rgba(255,220,205,.14);border-radius:18px;padding:14px 16px}
 .req-item .tx{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.7}
 .req-item .dt{display:block;margin-top:4px;font-size:11.5px;color:var(--wine-soft)}
 .like{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;padding:8px 6px;border-radius:14px;border:1px solid rgba(248,214,200,.3);background:transparent;color:var(--wine-soft);font-weight:700}
@@ -215,7 +215,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 .adm-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .adm-head h2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:30px;line-height:1;margin:0}
 .adm-head h2 small{display:block;font-family:var(--f-body);font-style:normal;font-size:12px;letter-spacing:.08em;margin-top:8px;color:var(--wine-soft)}
-.adm-card{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:20px;padding:18px 18px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-width:0}
+.adm-card{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:20px;padding:18px 18px 16px;min-width:0}
 .adm-card h3{margin:0 0 4px;font-size:15px;letter-spacing:.04em}
 .adm-note{margin:0 0 12px;font-size:12px;color:var(--wine-soft)}
 .adm-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -295,7 +295,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 }
 
 /* 投票済み */
-.done{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:22px;padding:26px 24px;max-width:560px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.done{background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:22px;padding:26px 24px;max-width:560px}
 .done h2{margin:0 0 6px;font-size:19px;letter-spacing:.04em}
 .done-actions{display:flex;flex-wrap:wrap;gap:10px}
 .done-actions .btn{flex:1 1 200px}
@@ -316,7 +316,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 .total span{font-size:14px;font-weight:700;letter-spacing:.08em}
 .rank-meta{display:flex;align-items:center;gap:12px;padding-bottom:6px}
 .btn.small{padding:6px 14px;font-size:12.5px}
-.lock{max-width:560px;background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:22px;padding:24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lock{max-width:560px;background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:22px;padding:24px}
 .lock h2{margin:0 0 6px;font-size:18px;letter-spacing:.04em}
 .lock p{margin:0 0 16px;color:var(--wine-soft);font-size:13.5px}
 .ri .bd{font-size:11.5px;color:var(--wine-soft);margin-top:3px;letter-spacing:.02em}
@@ -346,7 +346,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 @media (max-width:500px){.ri .pt{gap:10px}.ri .pt b{font-size:19px}.ri.top1 .pt b{font-size:23px}.ri{grid-template-columns:44px minmax(0,1fr) auto}.ri.top1 .no{font-size:52px}.ri.top2 .no,.ri.top3 .no{font-size:40px}}
 .anon{font-size:12px;color:var(--wine-soft);margin:0}
 .link{background:none;border:0;padding:0;color:var(--wine);text-decoration:underline;text-underline-offset:3px;font-size:inherit}
-.how{margin:0 0 26px;background:var(--glass);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:22px 20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);scroll-margin-top:16px}
+.how{margin:0 0 26px;background:var(--glass);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:22px 20px;scroll-margin-top:16px}
 .how h2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:28px;line-height:1;margin:0 0 16px}
 .how h2 small{font-family:var(--f-body);font-style:normal;font-size:12px;letter-spacing:.12em;margin-left:8px;color:var(--wine-soft)}
 .how-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
@@ -362,7 +362,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 .scale i{display:block;width:100%;max-width:22px;height:calc(var(--p) * 5.4px);border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--pearl),rgba(246,201,184,.35))}
 .scale span:first-child i{background:linear-gradient(180deg,var(--gold),rgba(230,188,116,.35))}
 .scale em{font-style:normal;font-size:10px;color:var(--wine-soft);margin-top:4px;white-space:nowrap}
-.share{max-width:780px;margin:0 0 20px;background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:20px;padding:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);scroll-margin-top:16px}
+.share{max-width:780px;margin:0 0 20px;background:var(--glass);border:1px solid rgba(255,220,205,.16);border-radius:20px;padding:20px;scroll-margin-top:16px}
 .share-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .share h2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:28px;line-height:1;margin:0}
 .share h2 small{font-family:var(--f-body);font-style:normal;font-size:12px;letter-spacing:.12em;margin-left:8px;color:var(--wine-soft)}
@@ -938,8 +938,8 @@ var ADMIN = "";
       asOf:'{t} 時点', loadFail:'読み込めませんでした。「最新にする」を押してください。',
       pts:'点', votes:'票', bd:'{r} {n}人', rank:'{n}位',
       listen:'「{t}」をYouTubeで聴く', kTitle:'タイトル曲', kJp:'日本', kKr:'韓国', kBoth:'韓国・日本',
-      shareH:'KARA 20周年コンサートで聴きたい曲に投票しました🎤\nあなたがライブで聴きたい曲は？\n\nあなたも投票してね\n{url}\n{tags}',
-      shareL:'KARAの好きな曲に投票しました💗\nあなたが好きなKARAの曲は？\n\nあなたも投票してね\n{url}\n{tags}',
+      shareH:'KARA 20周年コンサートで聴きたい曲に投票しました🎤\nあなたがライブで聴きたい曲は？\n\nあなたも投票してね\n{url}\n\n{tags}',
+      shareL:'KARAの好きな曲に投票しました💗\nあなたが好きなKARAの曲は？\n\nあなたも投票してね\n{url}\n\n{tags}',
       imgTitleH:'20周年コンサートで聴きたい曲', imgTitleL:'KARAの好きな曲', imgNo1H:'私がいちばん聴きたい曲', imgNo1L:'私がいちばん好きな曲', imgFoot:'投票はリンクから', imgMaking:'画像を作っています…',
       altTop10H:'あなたの聴きたい曲TOP10のシェア用画像', altTop10L:'あなたの好きな曲TOP10のシェア用画像', altNo1H:'あなたが一番聴きたい曲のシェア用画像', altNo1L:'あなたが一番好きな曲のシェア用画像', locale:'ja-JP'
     },
@@ -976,8 +976,8 @@ var ADMIN = "";
       asOf:'as of {t}', loadFail:"Couldn't load. Press Refresh.",
       pts:'pts', votes:'votes', bd:'{r}: {n}', rank:'{o}',
       listen:'Listen to "{t}" on YouTube', kTitle:'Title track', kJp:'Japan', kKr:'Korea', kBoth:'Korea · Japan',
-      shareH:"I voted for the songs I want to hear at KARA's 20th Anniversary Concert 🎤\nWhich songs do you want to hear live?\n\nCast your vote too\n{url}\n{tags}",
-      shareL:"I voted for my favorite KARA songs 💗\nWhat are your favorite KARA songs?\n\nCast your vote too\n{url}\n{tags}",
+      shareH:"I voted for the songs I want to hear at KARA's 20th Anniversary Concert 🎤\nWhich songs do you want to hear live?\n\nCast your vote too\n{url}\n\n{tags}",
+      shareL:"I voted for my favorite KARA songs 💗\nWhat are your favorite KARA songs?\n\nCast your vote too\n{url}\n\n{tags}",
       imgTitleH:'Songs I want to hear at the 20th concert', imgTitleL:'My favorite KARA songs', imgNo1H:'The song I want to hear most', imgNo1L:'My favorite song', imgFoot:'Vote via the link', imgMaking:'Creating image…',
       altTop10H:'Share image of your Top 10 songs to hear', altTop10L:'Share image of your Top 10 favorite songs', altNo1H:'Share image of the song you most want to hear', altNo1L:'Share image of your favorite song', locale:'en-US'
     },
@@ -1014,8 +1014,8 @@ var ADMIN = "";
       asOf:'{t} 기준', loadFail:"불러오지 못했어요. '새로고침'을 눌러 주세요.",
       pts:'점', votes:'표', bd:'{r} {n}명', rank:'{n}위',
       listen:'"{t}" YouTube에서 듣기', kTitle:'타이틀곡', kJp:'일본', kKr:'한국', kBoth:'한국·일본',
-      shareH:'KARA 20주년 콘서트에서 듣고 싶은 곡에 투표했어요🎤\n당신이 라이브로 듣고 싶은 곡은?\n\n당신도 투표해 주세요\n{url}\n{tags}',
-      shareL:'KARA의 좋아하는 곡에 투표했어요💗\n당신이 좋아하는 KARA의 곡은?\n\n당신도 투표해 주세요\n{url}\n{tags}',
+      shareH:'KARA 20주년 콘서트에서 듣고 싶은 곡에 투표했어요🎤\n당신이 라이브로 듣고 싶은 곡은?\n\n당신도 투표해 주세요\n{url}\n\n{tags}',
+      shareL:'KARA의 좋아하는 곡에 투표했어요💗\n당신이 좋아하는 KARA의 곡은?\n\n당신도 투표해 주세요\n{url}\n\n{tags}',
       imgTitleH:'20주년 콘서트에서 듣고 싶은 곡', imgTitleL:'내가 좋아하는 KARA의 곡', imgNo1H:'내가 가장 듣고 싶은 곡', imgNo1L:'내가 가장 좋아하는 곡', imgFoot:'투표는 링크에서', imgMaking:'이미지를 만드는 중…',
       altTop10H:'나의 듣고 싶은 곡 TOP10 공유 이미지', altTop10L:'나의 좋아하는 곡 TOP10 공유 이미지', altNo1H:'가장 듣고 싶은 곡 공유 이미지', altNo1L:'가장 좋아하는 곡 공유 이미지', locale:'ko-KR'
     },
@@ -1052,8 +1052,8 @@ var ADMIN = "";
       asOf:'{t} 更新', loadFail:'無法讀取。請按「更新」。',
       pts:'分', votes:'票', bd:'{r} {n}人', rank:'第{n}名',
       listen:'在YouTube聽「{t}」', kTitle:'主打歌', kJp:'日本', kKr:'韓國', kBoth:'韓國・日本',
-      shareH:'我投票選了在KARA 20週年演唱會想聽的歌🎤\n你最想在現場聽到哪首歌？\n\n你也來投票吧\n{url}\n{tags}',
-      shareL:'我投票選了最喜歡的KARA歌曲💗\n你最喜歡KARA的哪首歌？\n\n你也來投票吧\n{url}\n{tags}',
+      shareH:'我投票選了在KARA 20週年演唱會想聽的歌🎤\n你最想在現場聽到哪首歌？\n\n你也來投票吧\n{url}\n\n{tags}',
+      shareL:'我投票選了最喜歡的KARA歌曲💗\n你最喜歡KARA的哪首歌？\n\n你也來投票吧\n{url}\n\n{tags}',
       imgTitleH:'20週年演唱會想聽的歌', imgTitleL:'我最喜歡的KARA歌曲', imgNo1H:'我最想聽的歌', imgNo1L:'我最喜歡的歌', imgFoot:'點連結投票', imgMaking:'正在製作圖片…',
       altTop10H:'你想聽的歌TOP10分享圖片', altTop10L:'你最喜歡的歌TOP10分享圖片', altNo1H:'你最想聽的歌分享圖片', altNo1L:'你最喜歡的歌分享圖片', locale:'zh-TW'
     }
@@ -2359,7 +2359,11 @@ var ADMIN = "";
     if(!document.hidden && ts - last > 33){ draw(ts); last = ts; }
     requestAnimationFrame(loop);
   }
-  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(build, 150); });
+  // スマホはスクロールでアドレスバーが出入りするたびに高さが変わる。そのたびに客席とステージを作り直すと重いので、
+  // 幅が同じで高さの変化が小さいときは作り直さない（キャンバスは画面いっぱいに伸びるので見た目はほぼ変わらない）
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){
+    if(window.innerWidth === W && Math.abs(window.innerHeight - H) < 160) return;
+    build(); }, 150); });
   build();
   if(!still) requestAnimationFrame(loop);
 })();
