@@ -782,8 +782,8 @@ main{padding-block:20px 120px}
   <section id="view-rank" role="tabpanel" aria-labelledby="tab-rank" hidden>
     <div id="preview-note" class="preview-note" hidden><span data-i18n="previewNote">これはプレビューです。表示しているのは見た目確認用の仮の投票データです。</span><button class="link" id="preview-reset" data-i18n="previewReset">プレビューの投票をリセット</button></div>
     <div class="rank-head">
-      <div class="total" id="total-box"><b id="total">0</b><span data-i18n="totalUnit">人が投票</span></div>
-      <div class="rank-meta"><span class="stat" id="updated"></span><button class="btn ghost small" id="refresh" data-i18n="refresh">最新にする</button></div>
+      <div class="total" id="total-box" hidden><b id="total"></b><span data-i18n="totalUnit">人が投票</span></div>
+      <div class="rank-meta"><span class="stat" id="updated"></span><button class="btn ghost small" id="refresh" data-i18n="refresh" hidden>最新にする</button></div>
     </div>
     <section class="share" id="share" hidden aria-labelledby="share-title">
       <div class="share-top">
@@ -1661,6 +1661,8 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     if(name === 'req') loadRequests();
     $('bar').hidden = name !== 'vote' || (!!cur().voted && !editing);
     clearInterval(timer);
+    // 返事が来るまでの間に人数が見えないよう、投票前は先に鍵の表示にする（人数は受付の返事が来てから出す）
+    if(name === 'rank' && !lastRanking[CAT]){ if(!cur().voted) renderRanking({ locked: true }); else $('total-box').hidden = true; }
     if(name === 'rank'){ loadRanking(); if(cur().voted) timer = setInterval(function(){ if(!document.hidden) loadRanking(); }, 30000); }
     if(!keepScroll) window.scrollTo(0, 0);
   }
