@@ -93,8 +93,8 @@ main{padding-block:20px 120px}
 #crowd{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 /* 聴きたい曲＝金、好きな曲＝ローズ。選んでいる種類の色だけを背景にうっすら重ねる（客席の光の上、中身の下） */
 #cat-tint i{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .9s ease}
-#cat-tint .h{background:radial-gradient(130% 75% at 50% -10%,rgba(230,188,116,.16),rgba(230,188,116,0) 62%),radial-gradient(110% 55% at 50% 110%,rgba(230,188,116,.08),rgba(230,188,116,0) 70%)}
-#cat-tint .l{background:radial-gradient(130% 75% at 50% -10%,rgba(240,120,156,.17),rgba(240,120,156,0) 62%),radial-gradient(110% 55% at 50% 110%,rgba(240,120,156,.09),rgba(240,120,156,0) 70%)}
+#cat-tint .h{background:radial-gradient(140% 85% at 50% -10%,rgba(236,190,110,.32),rgba(236,190,110,0) 68%),radial-gradient(120% 65% at 50% 110%,rgba(236,190,110,.18),rgba(236,190,110,0) 72%),rgba(236,190,110,.05)}
+#cat-tint .l{background:radial-gradient(140% 85% at 50% -10%,rgba(244,110,160,.32),rgba(244,110,160,0) 68%),radial-gradient(120% 65% at 50% 110%,rgba(244,110,160,.18),rgba(244,110,160,0) 72%),rgba(244,110,160,.05)}
 html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 @media (prefers-reduced-motion:reduce){#cat-tint i{transition:none}}
 @media (max-width:1259px){header{padding-top:calc(clamp(470px,120vw,640px)*.259 + 5px)}}   /* LED画面の「KARA／20th ANNIVERSARY」のすぐ下から。見出しはマイクに重なる */
