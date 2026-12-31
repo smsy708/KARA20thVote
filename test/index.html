@@ -1509,15 +1509,23 @@ var ADMIN = "";
       var f = shareFile();
       if(FILE_SHARE && f){
         e.preventDefault();
-        copyText(function(){});   // 文章を受け取らないアプリ（Instagramなど）では貼り付けて使う
-        navigator.share({ files:[f], text: shareText() }).then(function(){ shMsg(''); }, function(err){
-          if(err && err.name === 'AbortError') return;
+        // 共有の画面は、ボタンを押した直後に開く（先に別の処理をすると、iPhoneなどで開かせてもらえない）
+        var p; try{ p = navigator.share({ files:[f], text: shareText() }); }catch(err){ p = Promise.reject(err); }
+        if(id === 'sh-insta') copyText(function(){});   // Instagramは文章を受け取らないので、貼り付けて使う
+        p.then(function(){ shMsg(''); }, function(err){
+          if(err && err.name === 'AbortError') return;   // 自分で閉じたとき
           // 画像つきで共有できなかったときは、これまでどおり文章だけで
-          if(id !== 'sh-insta') location.href = $(id).href; else shMsg(tr('textCopied'));
+          if(id !== 'sh-insta') location.href = $(id).href; else copyText(function(ok){ shMsg(ok ? tr('textCopied') : tr('copyFail'), !ok); });
         });
         return;
       }
-      if(f){ saveByLink(pngBlob($('img-top10').src), f.name); if(id !== 'sh-insta') shMsg(tr('imgSavedPost')); }
+      if(f && id !== 'sh-insta'){
+        // PC：投稿画面を先に開き（ポップアップとして止められないように）、そのあと画像を保存する
+        e.preventDefault();
+        var w = window.open($(id).href, '_blank');   // 'noopener' を付けると戻り値が null になり、開けたか分からないので後から切る
+        if(w){ try{ w.opener = null; }catch(err){} } else location.href = $(id).href;
+        var name = f.name; setTimeout(function(){ saveByLink(pngBlob($('img-top10').src), name); shMsg(tr('imgSavedPost')); }, 300);
+      } else if(f){ saveByLink(pngBlob($('img-top10').src), f.name); }
     });
   });
   /* シェアのボタンが押された回数を数える（GitHub版のアクセス解析） */
