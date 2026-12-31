@@ -383,6 +383,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 .share .msg{margin-top:8px}
 .imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 16px}
 .imgcard{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.save-hint{margin:-4px 0 14px;font-size:12.5px;line-height:1.6;color:var(--wine-soft)}
 .imgcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid rgba(255,220,205,.16);background:rgba(255,230,220,.04)}
 .imgcard .btn{width:100%;flex:1 0 auto;padding:9px 10px;font-size:12.5px}
 @media (max-width:420px){.imgs{gap:10px}.imgcard .btn{font-size:11.5px;padding:8px 6px}}
@@ -809,6 +810,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
           <button class="btn small" data-save="no1" data-i18n-c="saveNo1">一番聴きたい曲の画像を保存</button>
         </figure>
       </div>
+      <p class="save-hint" id="save-hint" hidden data-i18n="saveHint">保存できないときは、画像を長押しして「写真に保存」などを選んでください。</p>
       <div class="share-btns">
         <a class="sbtn" id="sh-x" href="#" target="_blank" rel="noopener" data-i18n="shX">Xでシェア</a>
         <a class="sbtn" id="sh-threads" href="#" target="_blank" rel="noopener" data-i18n="shThreads">Threadsでシェア</a>
@@ -950,7 +952,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       previewNote:'これはプレビューです。表示しているのは見た目確認用の仮の投票データです。', previewReset:'プレビューの投票をリセット',
       totalUnit:'人が投票', refresh:'最新にする', shareSub:'投票をシェア',
       segTop10:'画像：My TOP10', segNo1:'画像：一番聴きたい曲', segNone:'画像なし',
-      shX:'Xでシェア', shThreads:'Threadsでシェア', shInsta:'Instagramでシェア', shCopy:'文章をコピー', shSave:'画像を保存する', saveTop10:'TOP10の画像を保存', saveNo1H:'一番聴きたい曲の画像を保存', saveNo1L:'一番好きな曲の画像を保存',
+      shX:'Xでシェア', shThreads:'Threadsでシェア', shInsta:'Instagramでシェア', shCopy:'文章をコピー', shSave:'画像を保存する', saveTop10:'TOP10の画像を保存', saveNo1H:'一番聴きたい曲の画像を保存', saveNo1L:'一番好きな曲の画像を保存', saveHint:'保存できないときは、画像を長押しして「写真に保存」などを選んでください。',
       lockH:'投票後に結果を見られます',
       rankEmpty:'まだ投票がありません。', barUnit:'/ 10曲', barCheck:'TOP10を確認', barGo:'投票へ進む',
       noPicks:'まだ曲を選んでいません。', notFound:'見つかりませんでした。',
@@ -988,7 +990,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       previewNote:'This is a preview. The votes shown are sample data for checking the design.', previewReset:'Reset preview vote',
       totalUnit:'people voted', refresh:'Refresh', shareSub:'Share your vote',
       segTop10:'Image: My Top 10', segNo1:'Image: My No.1', segNone:'No image',
-      shX:'Share on X', shThreads:'Share on Threads', shInsta:'Share on Instagram', shCopy:'Copy text', shSave:'Save image', saveTop10:'Save Top 10 image', saveNo1H:'Save No.1 image', saveNo1L:'Save No.1 image',
+      shX:'Share on X', shThreads:'Share on Threads', shInsta:'Share on Instagram', shCopy:'Copy text', shSave:'Save image', saveTop10:'Save Top 10 image', saveNo1H:'Save No.1 image', saveNo1L:'Save No.1 image', saveHint:'If the image doesn\'t save, press and hold it and choose "Save to Photos" (or similar).',
       lockH:'You can see the results after voting',
       rankEmpty:'No votes yet.', barUnit:'/ 10 songs', barCheck:'Check Top 10', barGo:'Go to vote',
       noPicks:"You haven't picked any songs yet.", notFound:'No matches.',
@@ -1026,7 +1028,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       previewNote:'미리보기입니다. 표시된 투표는 디자인 확인용 샘플 데이터예요.', previewReset:'미리보기 투표 초기화',
       totalUnit:'명이 투표', refresh:'새로고침', shareSub:'투표 공유하기',
       segTop10:'이미지: My TOP10', segNo1:'이미지: 가장 듣고 싶은 곡', segNone:'이미지 없음',
-      shX:'X에 공유', shThreads:'Threads에 공유', shInsta:'Instagram에 공유', shCopy:'텍스트 복사', shSave:'이미지 저장', saveTop10:'TOP10 이미지 저장', saveNo1H:'No.1 이미지 저장', saveNo1L:'No.1 이미지 저장',
+      shX:'X에 공유', shThreads:'Threads에 공유', shInsta:'Instagram에 공유', shCopy:'텍스트 복사', shSave:'이미지 저장', saveTop10:'TOP10 이미지 저장', saveNo1H:'No.1 이미지 저장', saveNo1L:'No.1 이미지 저장', saveHint:'저장되지 않으면 이미지를 길게 눌러 "사진에 저장" 등을 선택해 주세요.',
       lockH:'투표 후에 결과를 볼 수 있어요',
       rankEmpty:'아직 투표가 없어요.', barUnit:'/ 10곡', barCheck:'TOP10 확인', barGo:'투표하러 가기',
       noPicks:'아직 곡을 고르지 않았어요.', notFound:'찾을 수 없어요.',
@@ -1064,7 +1066,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       previewNote:'這是預覽。顯示的是確認畫面用的假投票資料。', previewReset:'重設預覽的投票',
       totalUnit:'人已投票', refresh:'更新', shareSub:'分享你的投票',
       segTop10:'圖片：My TOP10', segNo1:'圖片：最想聽的歌', segNone:'不附圖片',
-      shX:'分享到X', shThreads:'分享到Threads', shInsta:'分享到Instagram', shCopy:'複製文字', shSave:'儲存圖片', saveTop10:'儲存TOP10圖片', saveNo1H:'儲存最想聽的歌圖片', saveNo1L:'儲存最喜歡的歌圖片',
+      shX:'分享到X', shThreads:'分享到Threads', shInsta:'分享到Instagram', shCopy:'複製文字', shSave:'儲存圖片', saveTop10:'儲存TOP10圖片', saveNo1H:'儲存最想聽的歌圖片', saveNo1L:'儲存最喜歡的歌圖片', saveHint:'無法儲存時，請長按圖片，選擇「儲存到照片」等選項。',
       lockH:'投票後即可查看結果',
       rankEmpty:'還沒有人投票。', barUnit:'/ 10首', barCheck:'查看TOP10', barGo:'前往投票',
       noPicks:'還沒有選歌。', notFound:'找不到相符的歌曲。',
@@ -1625,11 +1627,30 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     var r0 = dispRelease(s), rel = r0 && r0.toLowerCase() !== dispTitle(s).toLowerCase() ? r0 : '';
     return [dispSub(s), rel, s.year].filter(Boolean).join(' · ');
   }
+  /* 画像の保存。iPhone・iPadは a.download のデータURLでは保存されないことが多いので、共有の画面（「画像を保存」がある）を開く。
+     ほかはBlobのURLでダウンロード。アプリ内のブラウザ（X・Instagram・LINEなど）はどちらも効かないことがあるので、スマホでは長押しの案内も出す */
+  function pngBlob(u){ var bin = atob(u.split(',')[1]), arr = new Uint8Array(bin.length); for(var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); return new Blob([arr], { type:'image/png' }); }
+  var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var TOUCH_DEV = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+  function saveByLink(blob, name){
+    var url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+  }
   $('imgs').addEventListener('click', function(e){
     var b = e.target.closest('[data-save]'); if(!b) return;
-    var src = $('img-' + b.dataset.save).src; if(!src) return;
-    var a = document.createElement('a'); a.href = src; a.download = 'KARA20th_' + (CAT === 'love' ? 'Favorite_' : 'WantToHear_') + (b.dataset.save === 'no1' ? 'MyNo1' : 'MyTop10') + '_' + LANG + '.png';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    var src = $('img-' + b.dataset.save).src; if(!src || src.indexOf('data:') !== 0) return;
+    var name = 'KARA20th_' + (CAT === 'love' ? 'Favorite_' : 'WantToHear_') + (b.dataset.save === 'no1' ? 'MyNo1' : 'MyTop10') + '_' + LANG + '.png';
+    var blob, file = null;
+    try{ blob = pngBlob(src); }catch(err){ return; }
+    try{ file = new File([blob], name, { type:'image/png' }); }catch(err){}
+    if(TOUCH_DEV) $('save-hint').hidden = false;
+    try{ if(window.goatcounter && goatcounter.count) goatcounter.count({ path: 'save-' + b.dataset.save + (IOS ? '-ios' : ''), title: '画像を保存', event: true }); }catch(err){}
+    if(IOS && file && navigator.canShare && navigator.share && navigator.canShare({ files:[file] })){
+      navigator.share({ files:[file] }).catch(function(err){ if(!err || err.name !== 'AbortError') saveByLink(blob, name); });
+      return;
+    }
+    saveByLink(blob, name);
   });
 
   // 投票タブの表示：今の種類に投票済みなら選んだTOP10、まだなら曲リスト
