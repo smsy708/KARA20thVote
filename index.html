@@ -817,6 +817,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
         <button class="sbtn" id="sh-insta" data-i18n="shInsta">Instagramでシェア</button>
         <button class="sbtn ghost" id="sh-copy" data-i18n="shCopy">文章をコピー</button>
       </div>
+      <p class="save-hint" id="sh-note" hidden data-i18n="shSheet">画像つきで共有の画面が開きます。X・Threads・Instagramなどのアプリを選んでください（文章もコピーされるので、入らないときは貼り付けてください）。</p>
       <p class="msg" id="share-msg" role="status"></p>
     </section>
     <div id="rank-lock" class="lock" hidden>
@@ -952,7 +953,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       previewNote:'これはプレビューです。表示しているのは見た目確認用の仮の投票データです。', previewReset:'プレビューの投票をリセット',
       totalUnit:'人が投票', refresh:'最新にする', shareSub:'投票をシェア',
       segTop10:'画像：My TOP10', segNo1:'画像：一番聴きたい曲', segNone:'画像なし',
-      shX:'Xでシェア', shThreads:'Threadsでシェア', shInsta:'Instagramでシェア', shCopy:'文章をコピー', shSave:'画像を保存する', saveTop10:'TOP10の画像を保存', saveNo1H:'一番聴きたい曲の画像を保存', saveNo1L:'一番好きな曲の画像を保存', saveHint:'保存できないときは、画像を長押しして「写真に保存」などを選んでください。',
+      shX:'Xでシェア', shThreads:'Threadsでシェア', shInsta:'Instagramでシェア', shCopy:'文章をコピー', shSave:'画像を保存する', saveTop10:'TOP10の画像を保存', saveNo1H:'一番聴きたい曲の画像を保存', saveNo1L:'一番好きな曲の画像を保存', saveHint:'保存できないときは、画像を長押しして「写真に保存」などを選んでください。', shSheet:'画像つきで共有の画面が開きます。X・Threads・Instagramなどのアプリを選んでください（文章もコピーされるので、入らないときは貼り付けてください）。', imgSavedPost:'TOP10の画像を保存しました。投稿の画面で画像を添付してください。',
       lockH:'投票後に結果を見られます',
       rankEmpty:'まだ投票がありません。', barUnit:'/ 10曲', barCheck:'TOP10を確認', barGo:'投票へ進む',
       noPicks:'まだ曲を選んでいません。', notFound:'見つかりませんでした。',
@@ -990,7 +991,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       previewNote:'This is a preview. The votes shown are sample data for checking the design.', previewReset:'Reset preview vote',
       totalUnit:'people voted', refresh:'Refresh', shareSub:'Share your vote',
       segTop10:'Image: My Top 10', segNo1:'Image: My No.1', segNone:'No image',
-      shX:'Share on X', shThreads:'Share on Threads', shInsta:'Share on Instagram', shCopy:'Copy text', shSave:'Save image', saveTop10:'Save Top 10 image', saveNo1H:'Save No.1 image', saveNo1L:'Save No.1 image', saveHint:'If the image doesn\'t save, press and hold it and choose "Save to Photos" (or similar).',
+      shX:'Share on X', shThreads:'Share on Threads', shInsta:'Share on Instagram', shCopy:'Copy text', shSave:'Save image', saveTop10:'Save Top 10 image', saveNo1H:'Save No.1 image', saveNo1L:'Save No.1 image', saveHint:'If the image doesn\'t save, press and hold it and choose "Save to Photos" (or similar).', shSheet:'A share screen with your image opens. Choose X, Threads, Instagram or another app (the text is copied too, so paste it if it doesn\'t appear).', imgSavedPost:'Your Top 10 image was saved. Attach it on the post screen.',
       lockH:'You can see the results after voting',
       rankEmpty:'No votes yet.', barUnit:'/ 10 songs', barCheck:'Check Top 10', barGo:'Go to vote',
       noPicks:"You haven't picked any songs yet.", notFound:'No matches.',
@@ -1028,7 +1029,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       previewNote:'미리보기입니다. 표시된 투표는 디자인 확인용 샘플 데이터예요.', previewReset:'미리보기 투표 초기화',
       totalUnit:'명이 투표', refresh:'새로고침', shareSub:'투표 공유하기',
       segTop10:'이미지: My TOP10', segNo1:'이미지: 가장 듣고 싶은 곡', segNone:'이미지 없음',
-      shX:'X에 공유', shThreads:'Threads에 공유', shInsta:'Instagram에 공유', shCopy:'텍스트 복사', shSave:'이미지 저장', saveTop10:'TOP10 이미지 저장', saveNo1H:'No.1 이미지 저장', saveNo1L:'No.1 이미지 저장', saveHint:'저장되지 않으면 이미지를 길게 눌러 "사진에 저장" 등을 선택해 주세요.',
+      shX:'X에 공유', shThreads:'Threads에 공유', shInsta:'Instagram에 공유', shCopy:'텍스트 복사', shSave:'이미지 저장', saveTop10:'TOP10 이미지 저장', saveNo1H:'No.1 이미지 저장', saveNo1L:'No.1 이미지 저장', saveHint:'저장되지 않으면 이미지를 길게 눌러 "사진에 저장" 등을 선택해 주세요.', shSheet:'이미지가 첨부된 공유 화면이 열려요. X·Threads·Instagram 등 앱을 선택해 주세요(문구도 복사되니 들어가지 않으면 붙여넣어 주세요).', imgSavedPost:'TOP10 이미지를 저장했어요. 게시 화면에서 이미지를 첨부해 주세요.',
       lockH:'투표 후에 결과를 볼 수 있어요',
       rankEmpty:'아직 투표가 없어요.', barUnit:'/ 10곡', barCheck:'TOP10 확인', barGo:'투표하러 가기',
       noPicks:'아직 곡을 고르지 않았어요.', notFound:'찾을 수 없어요.',
@@ -1066,7 +1067,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       previewNote:'這是預覽。顯示的是確認畫面用的假投票資料。', previewReset:'重設預覽的投票',
       totalUnit:'人已投票', refresh:'更新', shareSub:'分享你的投票',
       segTop10:'圖片：My TOP10', segNo1:'圖片：最想聽的歌', segNone:'不附圖片',
-      shX:'分享到X', shThreads:'分享到Threads', shInsta:'分享到Instagram', shCopy:'複製文字', shSave:'儲存圖片', saveTop10:'儲存TOP10圖片', saveNo1H:'儲存最想聽的歌圖片', saveNo1L:'儲存最喜歡的歌圖片', saveHint:'無法儲存時，請長按圖片，選擇「儲存到照片」等選項。',
+      shX:'分享到X', shThreads:'分享到Threads', shInsta:'分享到Instagram', shCopy:'複製文字', shSave:'儲存圖片', saveTop10:'儲存TOP10圖片', saveNo1H:'儲存最想聽的歌圖片', saveNo1L:'儲存最喜歡的歌圖片', saveHint:'無法儲存時，請長按圖片，選擇「儲存到照片」等選項。', shSheet:'會開啟附有圖片的分享畫面。請選擇X、Threads、Instagram等App（文字也已複製，若沒有出現請貼上）。', imgSavedPost:'已儲存TOP10圖片。請在發文畫面附加圖片。',
       lockH:'投票後即可查看結果',
       rankEmpty:'還沒有人投票。', barUnit:'/ 10首', barCheck:'查看TOP10', barGo:'前往投票',
       noPicks:'還沒有選歌。', notFound:'找不到相符的歌曲。',
@@ -1518,6 +1519,34 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     }
     try{ navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); }catch(e){ fallback(); }
   }
+  /* SNSへのシェアには、TOP10の画像を最初から付ける。
+     スマホ（画像を共有できる端末）：画像と文章を付けた共有の画面を開く（X・Threads・Instagramなどを選ぶと画像つきで投稿画面になる）。
+     PC：投稿画面のURLには画像を付けられないので、投稿画面を開くのと同時にTOP10の画像を保存し、添付を案内する */
+  function shareFile(){
+    var src = $('img-top10').src; if(!src || src.indexOf('data:') !== 0) return null;
+    try{ return new File([pngBlob(src)], 'KARA20th_' + (CAT === 'love' ? 'Favorite_' : 'WantToHear_') + 'MyTop10_' + LANG + '.png', { type:'image/png' }); }catch(e){ return null; }
+  }
+  var FILE_SHARE = (function(){
+    try{ if(!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || !navigator.share || !navigator.canShare) return false;
+      return navigator.canShare({ files:[new File([new Blob(['x'], { type:'image/png' })], 'x.png', { type:'image/png' })] }); }catch(e){ return false; }
+  })();
+  $('sh-note').hidden = !FILE_SHARE;
+  ['sh-x', 'sh-threads', 'sh-insta'].forEach(function(id){
+    $(id).addEventListener('click', function(e){
+      var f = shareFile();
+      if(FILE_SHARE && f){
+        e.preventDefault();
+        copyText(function(){});   // 文章を受け取らないアプリ（Instagramなど）では貼り付けて使う
+        navigator.share({ files:[f], text: shareText() }).then(function(){ shMsg(''); }, function(err){
+          if(err && err.name === 'AbortError') return;
+          // 画像つきで共有できなかったときは、これまでどおり文章だけで
+          if(id !== 'sh-insta') location.href = $(id).href; else shMsg(tr('textCopied'));
+        });
+        return;
+      }
+      if(f){ saveByLink(pngBlob($('img-top10').src), f.name); if(id !== 'sh-insta') shMsg(tr('imgSavedPost')); }
+    });
+  });
   /* シェアのボタンが押された回数を数える（GitHub版のアクセス解析） */
   $('share').addEventListener('click', function(e){ var a = e.target.closest('#sh-x,#sh-insta,#sh-threads,#sh-copy'); if(!a) return;
     try{ if(window.goatcounter && goatcounter.count) goatcounter.count({ path: 'share-' + a.id.slice(3), title: 'シェア', event: true }); }catch(err){} });
@@ -1526,8 +1555,9 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   });
   // Instagram は外からの投稿画面がないため、文章をコピーして画像の案内を見せる
   $('sh-insta').addEventListener('click', function(){
+    if(FILE_SHARE && shareFile()) return;   // スマホは上の共有の画面で
     copyText(function(ok){
-      shMsg(ok ? tr('textCopied') : tr('copyFail'), !ok);
+      shMsg(ok ? (shareFile() ? tr('textCopied') + ' ' + tr('imgSavedPost') : tr('textCopied')) : tr('copyFail'), !ok);
     });
   });
 
