@@ -11,7 +11,7 @@ var TESTLS = { getItem: function(k){ return window.localStorage.getItem('test-' 
 </script>
 <title>【テスト】KARA 20th 聴きたい曲TOP10</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 /* レイアウト：パールピーチの地に、白いパールの面（TOP10）が浮く2カラム。数字と英字はボドニのイタリックで雑誌風に。スマホは1カラム＋下部固定バー */
 :root{
@@ -31,6 +31,8 @@ var TESTLS = { getItem: function(k){ return window.localStorage.getItem('test-' 
 *{box-sizing:border-box}
 html,body{margin:0;overflow-x:clip}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* 繁体字：漢字を繁体字の字形で出す（日本の書体だと日本式の字形になる） */
+html:lang(zh-Hant){--f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans KR",sans-serif}
 body{background:#08080A;color:var(--wine);font-family:var(--f-body);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;position:relative}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:linear-gradient(180deg,#060607 0%,#09090B 40%,#0D0C0F 75%,#111014 100%);}
@@ -537,17 +539,17 @@ main{padding-block:20px 120px}
    「オープニング映像をもう一度見る」（#intro-again）からはいつでも流せる */
 (function(){
   var KEY='kara20-intro', box=document.getElementById('intro');
-  var W={ja:{play:'KARAの20年を見る',skip:'スキップ ›',sound:'音を出す',mute:'音を消す',pp:'再生',pa:'一時停止',back:'5秒戻る',fwd:'5秒進む',seek:'再生位置',full:'全画面',hint:'タップで全画面',open:'KARA20周年へ',close:'What’s Your\nKARA Top 10?'},en:{play:'Watch 20 years of KARA',skip:'Skip ›',sound:'Sound on',mute:'Mute',pp:'Play',pa:'Pause',back:'Back 5 seconds',fwd:'Forward 5 seconds',seek:'Position',full:'Full screen',hint:'Tap for full screen',open:'Toward KARA\'s 20th Anniversary',close:'What’s Your\nKARA Top 10?'},ko:{play:'KARA의 20년 보기',skip:'건너뛰기 ›',sound:'소리 켜기',mute:'소리 끄기',pp:'재생',pa:'일시정지',back:'5초 뒤로',fwd:'5초 앞으로',seek:'재생 위치',full:'전체 화면',hint:'탭하면 전체 화면',open:'KARA 20주년을 향해',close:'What’s Your\nKARA Top 10?'}};
+  var W={ja:{play:'KARAの20年を見る',skip:'スキップ ›',sound:'音を出す',mute:'音を消す',pp:'再生',pa:'一時停止',back:'5秒戻る',fwd:'5秒進む',seek:'再生位置',full:'全画面',hint:'タップで全画面',open:'KARA20周年へ',close:'What’s Your\nKARA Top 10?'},zh:{play:'觀看KARA的20年',skip:'略過 ›',sound:'開啟聲音',mute:'靜音',pp:'播放',pa:'暫停',back:'倒退5秒',fwd:'快轉5秒',seek:'播放位置',full:'全螢幕',hint:'點一下切換全螢幕',open:'邁向KARA 20週年',close:'What’s Your\nKARA Top 10?'},en:{play:'Watch 20 years of KARA',skip:'Skip ›',sound:'Sound on',mute:'Mute',pp:'Play',pa:'Pause',back:'Back 5 seconds',fwd:'Forward 5 seconds',seek:'Position',full:'Full screen',hint:'Tap for full screen',open:'Toward KARA\'s 20th Anniversary',close:'What’s Your\nKARA Top 10?'},ko:{play:'KARA의 20년 보기',skip:'건너뛰기 ›',sound:'소리 켜기',mute:'소리 끄기',pp:'재생',pa:'일시정지',back:'5초 뒤로',fwd:'5초 앞으로',seek:'재생 위치',full:'전체 화면',hint:'탭하면 전체 화면',open:'KARA 20주년을 향해',close:'What’s Your\nKARA Top 10?'}};
   var l='ja';
   function lang(){ var x=null; try{ x=TESTLS.getItem('kara20-lang'); }catch(e){} var nav=(navigator.language||'').toLowerCase();
-    l=W[x]?x:nav.indexOf('ko')===0?'ko':nav.indexOf('ja')===0?'ja':'en';
+    l=W[x]?x:nav.indexOf('ko')===0?'ko':nav.indexOf('ja')===0?'ja':nav.indexOf('zh')===0?'zh':'en';
     [].forEach.call(box.querySelectorAll('[data-in]'),function(el){ el.textContent=W[l][el.dataset.in]; }); }
   var v=box.querySelector('video'), start=box.querySelector('.in-start'), bar=box.querySelector('.in-bar'), cap=box.querySelector('.in-cap'), capNow='', done=true, endT=null, ttl=box.querySelector('.in-title'), tIdx=-1, snd=box.querySelector('.in-sound');
   function sndUI(){ snd.classList.toggle('muted',v.muted); snd.setAttribute('aria-label',W[l][v.muted?'sound':'mute']); }
   v.addEventListener('volumechange',sndUI);
   /* 新案C（2026-12-24）は曲名・最初と最後の文字を映像に入れてあるので、重ねる文字は出さない。前の版に戻すときは TT に時刻を入れ、BAKED を false に */
   var TT=[], BAKED=true;
-  var TN={ja:['Lupin','ジャンピン','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO サマー!','ミスター'],en:['Lupin','Jumpin\'','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister'],ko:['Lupin','Jumping','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister']};
+  var TN={ja:['Lupin','ジャンピン','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO サマー!','ミスター'],en:['Lupin','Jumpin\'','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister'],ko:['Lupin','Jumping','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister'],zh:['Lupin','Jumping','Pandora','WHEN I MOVE','Pretty Girl','Honey','GO GO Summer!','Mister']};
   function setTitle(i){ if(i===tIdx) return; tIdx=i; if(i<0) return; ttl.textContent=TN[l][i]; ttl.classList.remove('on'); void ttl.offsetWidth; ttl.classList.add('on'); }
     function setCap(k){ if(k===capNow) return; capNow=k; if(!k){ cap.classList.remove('on'); return; } var n=0; cap.innerHTML=W[l][k].split('\n').map(function(line,li){ return '<span class="ln'+li+'">'+Array.from(line).map(function(c){ return '<span class="ch" style="--i:'+(n++)+'">'+(c===' '?'&nbsp;':c.replace(/&/g,'&amp;').replace(/</g,'&lt;'))+'</span>'; }).join('')+'</span>'; }).join('<br>');
     cap.classList.remove('on'); cap.classList.toggle('q',k==='close'); void cap.offsetWidth; cap.classList.add('on'); }
@@ -633,7 +635,7 @@ main{padding-block:20px 120px}
 <div id="cheer" aria-hidden="true"><b>Thank you!</b><span data-i18n="cheer">投票しました</span></div>
 <div class="wrap">
   <header>
-    <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="ja" aria-pressed="false">日本語</button><button data-l="en" aria-pressed="false">EN</button><button data-l="ko" aria-pressed="false">한국어</button></div>
+    <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="ja" aria-pressed="false">日本語</button><button data-l="en" aria-pressed="false">EN</button><button data-l="ko" aria-pressed="false">한국어</button><button data-l="zh" aria-pressed="false" lang="zh-Hant">繁中</button></div>
     <div class="eyebrow">KARA · 20th ANNIVERSARY CONCERT</div>
     <div class="hero-box">
     <div class="hero">
@@ -1006,56 +1008,93 @@ var ADMIN = "";
       shareL:'KARA의 좋아하는 곡에 투표했어요💗\n당신이 좋아하는 KARA의 곡은?\n\n당신도 투표해 주세요\n{url}\n{tags}',
       imgTitleH:'20주년 콘서트에서 듣고 싶은 곡', imgTitleL:'내가 좋아하는 KARA의 곡', imgNo1H:'내가 가장 듣고 싶은 곡', imgNo1L:'내가 가장 좋아하는 곡', imgFoot:'투표는 링크에서', imgMaking:'이미지를 만드는 중…',
       altTop10H:'나의 듣고 싶은 곡 TOP10 공유 이미지', altTop10L:'나의 좋아하는 곡 TOP10 공유 이미지', altNo1H:'가장 듣고 싶은 곡 공유 이미지', altNo1L:'가장 좋아하는 곡 공유 이미지', locale:'ko-KR'
+    },
+    zh: {
+      cheer:'已完成投票', h1:'20週年演唱會<br class="sp-br">想聽的歌・最喜歡的歌', wish:'祈願KARA 20週年演唱會能夠舉行…', lead:'請從KARA的歌曲中，「想聽的歌」與「最喜歡的歌」各選10首並排出名次。只投其中一項也可以。', fanNote:'※與實際的演唱會無關',
+      tabReq:'許願', reqSub:'給20週年演唱會的許願', reqP:'想看的舞台演出、服裝、小分隊曲、想要的周邊等，歡迎自由寫下對演唱會的許願（妄想也OK）。內容確認後才會刊登在列表上。', reqPh:'例：想再看一次知英和英知的舞台', reqSend:'送出許願', reqSent:'已送出！確認後會刊登在列表上。', reqPending:'你的許願中，等待確認：{n}則', reqLeft:'還可以送出{n}則。', reqNoLeft:'每天最多可送出5則。請明天再送。', reqByLikes:'依按讚數', reqByNew:'依最新', reqEmpty:'目前還沒有公開的許願。', reqLike:'按讚', reqUnlike:'收回讚', reqFail:'無法送出。請確認網路連線後再按一次。',
+      tabAdmin:'秘密頁面', admEntry:'秘密頁面', admEntryP:'之後會公布通關密語，帶你進入秘密頁面。', admKeyPh:'通關密語', admOpen:'開啟', admBad:'通關密語不正確。', aboutH:'關於你', aboutP:'僅用於了解整體傾向。不想回答的項目請選「不回答」。', aNat:'國籍', natTop:'粉絲較多的國家・地區', natRest:'其他國家・地區', aAge:'年齡', aGender:'性別', aEra:'成為粉絲的時期', aPick:'請選擇', needAbout:'請選擇國籍、年齡、性別和成為粉絲的時期（不想回答的項目可選「不回答」）。',
+      catAria:'排行榜種類', catHear:'想聽的歌', catLove:'最喜歡的歌', votedMark:'✓ 已投票',
+      tabVote:'投票', tabRank:'排行榜', howSub:'排行榜的計算方式', howMore:'繼續閱讀（同分時・可選的歌曲等）', howLess:'收起',
+      how1h:'依名次給分', how1p:'你選的10首歌，會依名次得到分數：第1名10分，到第10名1分。排得越前面的歌，代表「更想聽」「更喜歡」，在排行榜中的影響也越大。難以抉擇時可以設為同名次（並列），並列的歌會平分那幾個名次的分數（例：2首並列第1名，就把10分和9分加起來，每首各9.5分）。每人的總分（55分）不變。',
+      how2h:'把所有人的分數加總', how2p:'每首歌的得分，是所有人給的分數總和。依得分由高到低排列。',
+      how2ex:'例：某首歌被A選為第1名（10分）、B選為第3名（8分）、C選為第10名（1分），就是10＋8＋1＝<b>19分</b>。',
+      how3h:'同分時', how3p:'選為第1名的人較多的歌排在前面。若也相同，則選的人（票數）較多的歌排在前面。全部相同時為同名次。',
+      how5h:'可選的歌曲', how5p:'可從以KARA團體名義發表的歌曲中選擇（包含小分隊曲、Intro、Outro）。有日文版和韓文版的歌曲，為了避免票數分散影響名次，合併為1首。歌名不同的歌曲會註明，例如「收錄日文版〈Sweet Days〉」。個人單曲、客串或與其他歌手合作的歌曲不在範圍內。',
+      how4h:'投票後即可查看最新排行榜', how4p:'每次投票都會重新計算。「想聽的歌」和「最喜歡的歌」的排行榜，各自在投票後即可查看，每30秒更新一次。投票為匿名。投票之後可以修改1次。',
+      votedH:'感謝你的投票！', votedPH:'這是你選的想聽的歌TOP10。', votedPL:'這是你選的最喜歡的歌TOP10。', otherH:'也投最喜歡的歌', otherL:'也投想聽的歌', goRank:'排行榜與分享',
+      editVote:'修改投票（限1次）', editCancel:'取消修改', readyEdit:'改成這10首（僅限1次）', editWarn:'投票只能修改1次。送出後就不能再修改了。', editDone:'你已經修改過投票了（修改限1次）。',
+      searchPh:'以歌名・專輯名搜尋（例：Mister、Step、2013）',
+      chipAll:'全部', chipKr:'韓國歌曲', chipJp:'日本原創歌曲', chipLead:'主打歌', chipPicked:'已選的歌',
+      dragTip:'按住即可上下移動', introAgain:'再看一次開場影片', mineSubH:'你想聽的歌TOP10', mineSubL:'你最喜歡的歌TOP10', hint:'點一下歌曲，就會從上往下依序放入。按住左邊的「⠿」拖曳，或用↑↓調換名次。難以抉擇時按「＝」，就能和上一首設為同名次。', tieA:'將「{t}」設為與上一首同名次', tiePt:'{p}分',
+      anon:'不需要姓名或電子郵件。投票之後可以修改1次。',
+      previewNote:'這是預覽。顯示的是確認畫面用的假投票資料。', previewReset:'重設預覽的投票',
+      totalUnit:'人已投票', refresh:'更新', shareSub:'分享你的投票',
+      segTop10:'圖片：My TOP10', segNo1:'圖片：最想聽的歌', segNone:'不附圖片',
+      shX:'分享到X', shThreads:'分享到Threads', shInsta:'分享到Instagram', shCopy:'複製文字', shSave:'儲存圖片', saveTop10:'儲存TOP10圖片', saveNo1H:'儲存最想聽的歌圖片', saveNo1L:'儲存最喜歡的歌圖片',
+      lockH:'投票後即可查看結果',
+      rankEmpty:'還沒有人投票。', barUnit:'/ 10首', barCheck:'查看TOP10', barGo:'前往投票',
+      noPicks:'還沒有選歌。', notFound:'找不到相符的歌曲。',
+      empty:'未選擇', up:'將{t}往上移', down:'將{t}往下移', remove:'移除{t}',
+      left:'還要選{n}首', ready:'用這10首投票', sending:'送出中…',
+      full:'已經選滿10首了。要替換時，請在TOP10按×移除。',
+      sendFail:'無法送出投票。請確認網路連線後再按一次。',
+      copied:'已複製。', copyFail:'無法複製。請選取上方文字後複製。', textCopied:'已複製文字。',
+      asOf:'{t} 更新', loadFail:'無法讀取。請按「更新」。',
+      pts:'分', votes:'票', bd:'{r} {n}人', rank:'第{n}名',
+      listen:'在YouTube聽「{t}」', kTitle:'主打歌', kJp:'日本', kKr:'韓國', kBoth:'韓國・日本',
+      shareH:'我投票選了在KARA 20週年演唱會想聽的歌🎤\n你最想在現場聽到哪首歌？\n\n你也來投票吧\n{url}\n{tags}',
+      shareL:'我投票選了最喜歡的KARA歌曲💗\n你最喜歡KARA的哪首歌？\n\n你也來投票吧\n{url}\n{tags}',
+      imgTitleH:'20週年演唱會想聽的歌', imgTitleL:'我最喜歡的KARA歌曲', imgNo1H:'我最想聽的歌', imgNo1L:'我最喜歡的歌', imgFoot:'點連結投票', imgMaking:'正在製作圖片…',
+      altTop10H:'你想聽的歌TOP10分享圖片', altTop10L:'你最喜歡的歌TOP10分享圖片', altNo1H:'你最想聽的歌分享圖片', altNo1L:'你最喜歡的歌分享圖片', locale:'zh-TW'
     }
   };
   // サーバーからのエラー（日本語）を各言語に置き換える
   var ERR = {
-    '10曲選んでから投票してください。': { en:'Pick 10 songs before voting.', ko:'10곡을 고른 뒤 투표해 주세요.' },
-    '同率の指定が正しくありません。ページを再読み込みしてください。': { en:'The tie setting is invalid. Please reload the page.', ko:'공동 순위 설정이 올바르지 않아요. 페이지를 새로고침해 주세요.' },
-    '同じ曲が2回選ばれています。': { en:'The same song is selected twice.', ko:'같은 곡이 두 번 선택되어 있어요.' },
-    '曲リストにない曲が含まれています。ページを再読み込みしてください。': { en:'A song not in the list is included. Please reload the page.', ko:'목록에 없는 곡이 포함되어 있어요. 페이지를 새로고침해 주세요.' },
-    '管理用の合言葉が違います。': { en:'Wrong admin key.', ko:'관리용 키가 틀렸어요.' },
-    'リクエストを入力してください。': { en:'Please write a request.', ko:'리퀘스트를 입력해 주세요.' },
-    'リクエストは1日5件までです。また明日送ってください。': { en:'You can send up to 5 requests a day. Please try again tomorrow.', ko:'하루에 5건까지 보낼 수 있어요. 내일 다시 보내 주세요.' },
-    'リクエストは200文字までです。': { en:'Requests can be up to 200 characters.', ko:'리퀘스트는 200자까지예요.' },
-    '続けて送るときは少し時間をあけてください。': { en:'Please wait a moment before sending another request.', ko:'이어서 보낼 때는 잠시 기다려 주세요.' },
-    'このリクエストにはいいねできません。': { en:"You can't like this request.", ko:'이 리퀘스트에는 좋아요를 할 수 없어요.' },
-    'いいねできませんでした。ページを再読み込みしてください。': { en:"Couldn't like. Please reload the page.", ko:'좋아요를 하지 못했어요. 페이지를 새로고침해 주세요.' },
-    '投票の変更は1回までです。': { en:'You can change your vote only once.', ko:'투표 변경은 한 번만 할 수 있어요.' },
-    'この端末からは、同じ内容の投票がすでに届いています。': { en:'A vote with the same songs has already been sent from this device.', ko:'이 기기에서 같은 내용의 투표가 이미 들어와 있어요.' },
+    '10曲選んでから投票してください。': { en:'Pick 10 songs before voting.', ko:'10곡을 고른 뒤 투표해 주세요.', zh:'請選好10首歌再投票。' },
+    '同率の指定が正しくありません。ページを再読み込みしてください。': { en:'The tie setting is invalid. Please reload the page.', ko:'공동 순위 설정이 올바르지 않아요. 페이지를 새로고침해 주세요.', zh:'同名次的設定不正確。請重新整理頁面。' },
+    '同じ曲が2回選ばれています。': { en:'The same song is selected twice.', ko:'같은 곡이 두 번 선택되어 있어요.', zh:'同一首歌被選了2次。' },
+    '曲リストにない曲が含まれています。ページを再読み込みしてください。': { en:'A song not in the list is included. Please reload the page.', ko:'목록에 없는 곡이 포함되어 있어요. 페이지를 새로고침해 주세요.', zh:'包含了不在歌曲列表中的歌。請重新整理頁面。' },
+    '管理用の合言葉が違います。': { en:'Wrong admin key.', ko:'관리용 키가 틀렸어요.', zh:'通關密語不正確。' },
+    'リクエストを入力してください。': { en:'Please write a request.', ko:'리퀘스트를 입력해 주세요.', zh:'請輸入許願內容。' },
+    'リクエストは1日5件までです。また明日送ってください。': { en:'You can send up to 5 requests a day. Please try again tomorrow.', ko:'하루에 5건까지 보낼 수 있어요. 내일 다시 보내 주세요.', zh:'每天最多可送出5則許願。請明天再送。' },
+    'リクエストは200文字までです。': { en:'Requests can be up to 200 characters.', ko:'리퀘스트는 200자까지예요.', zh:'許願內容最多200字。' },
+    '続けて送るときは少し時間をあけてください。': { en:'Please wait a moment before sending another request.', ko:'이어서 보낼 때는 잠시 기다려 주세요.', zh:'連續送出時，請稍等一下再送。' },
+    'このリクエストにはいいねできません。': { en:"You can't like this request.", ko:'이 리퀘스트에는 좋아요를 할 수 없어요.', zh:'無法對這則許願按讚。' },
+    'いいねできませんでした。ページを再読み込みしてください。': { en:"Couldn't like. Please reload the page.", ko:'좋아요를 하지 못했어요. 페이지를 새로고침해 주세요.', zh:'無法按讚。請重新整理頁面。' },
+    '投票の変更は1回までです。': { en:'You can change your vote only once.', ko:'투표 변경은 한 번만 할 수 있어요.', zh:'投票只能修改1次。' },
+    'この端末からは、同じ内容の投票がすでに届いています。': { en:'A vote with the same songs has already been sent from this device.', ko:'이 기기에서 같은 내용의 투표가 이미 들어와 있어요.', zh:'這台裝置已經送出過相同內容的投票。' },
   };
-  // 収録作品・メモの英語・韓国語（ないものは日本語のまま、メモは出さない）
+  // 収録作品・メモの英語・韓国語・繁体字（繁体字がないものは英語、どれもないものは日本語のまま、メモは出さない）
   var REL = {
-    '花より男子 OST':['Boys Over Flowers OST','꽃보다 남자 OST'], 'デジタルシングル':['Digital single','디지털 싱글'], '星をとって OST':['Stars Falling from the Sky OST','별을 따다줘 OST'],
+    '花より男子 OST':['Boys Over Flowers OST','꽃보다 남자 OST','花樣男子 OST'], 'デジタルシングル':['Digital single','디지털 싱글','數位單曲'], '星をとって OST':['Stars Falling from the Sky OST','별을 따다줘 OST'],
     'ジェットコースターラブ':['Jet Coaster Love','Jet Coaster Love'], 'GO GO サマー！':['GO GO Summer!','GO GO Summer!'], 'ウィンターマジック':['Winter Magic','Winter Magic'],
     'スーパーガール':['Super Girl','Super Girl'], 'スピードアップ / ガールズパワー':['Speed Up / Girls Power','Speed Up / Girls Power'], 'エレクトリックボーイ':['Electric Boy','Electric Boy'],
     'ガールズフォーエバー':['Girls Forever','Girls Forever'], 'バイバイハッピーデイズ！':['Bye Bye Happy Days!','Bye Bye Happy Days!'], 'サンキューサマーラブ':['Thank You Summer Love','Thank You Summer Love'],
-    'ファンタスティックガールズ':['Fantastic Girls','Fantastic Girls'], 'フレンチキス':['French Kiss','French Kiss'], 'マンマミーア！':['Mamma Mia! (Japanese single)','Mamma Mia! (일본 싱글)'],
+    'ファンタスティックガールズ':['Fantastic Girls','Fantastic Girls'], 'フレンチキス':['French Kiss','French Kiss'], 'マンマミーア！':['Mamma Mia! (Japanese single)','Mamma Mia! (일본 싱글)','Mamma Mia!（日本單曲）'],
     'サマー☆ジック / Sunshine Miracle / SUNNY DAYS':['Summer☆gic / Sunshine Miracle / SUNNY DAYS','Summer☆gic / Sunshine Miracle / SUNNY DAYS'], 'ガールズストーリー':["Girl's Story","Girl's Story"],
-    '江南ママに追いつけ OST':['Keeping Up with Gangnam Mom OST','강남엄마 따라잡기 OST'], 'NARUTO疾風伝（韓国版）':['Naruto Shippuden (Korean ver.)','나루토 질풍전'],
-    'White Letter（DSPスペシャルアルバム）':['White Letter (DSP special album)','White Letter (DSP 스페셜 앨범)'],
-    '大物 OST':['The Great Politician OST','대물 OST'], 'アイアンマン OST':['Iron Man OST','아이언맨 OST']
+    '江南ママに追いつけ OST':['Keeping Up with Gangnam Mom OST','강남엄마 따라잡기 OST'], 'NARUTO疾風伝（韓国版）':['Naruto Shippuden (Korean ver.)','나루토 질풍전','火影忍者疾風傳（韓國版）'],
+    'White Letter（DSPスペシャルアルバム）':['White Letter (DSP special album)','White Letter (DSP 스페셜 앨범)','White Letter（DSP特別專輯）'],
+    '大物 OST':['The Great Politician OST','대물 OST','大物 OST'], 'アイアンマン OST':['Iron Man OST','아이언맨 OST']
   };
   var NOTE = {
-    'Season 2 のアレンジ版あり':['Also has a Season 2 arrangement','Season 2 편곡 버전 있음'], 'リパッケージ「Honey」のタイトル曲':['Title track of the "Honey" repackage','리패키지 "Honey" 타이틀곡'],
-    '日本デビュー曲':['Japan debut song','일본 데뷔곡'], '「URAKARA」主題歌':['Theme song of "URAKARA"','"URAKARA" 주제가'], '韓国語版あり':['Also has a Korean version','한국어 버전 있음'],
-    '初回限定盤C':['Limited edition C','초회 한정판 C'], 'アニメ主題歌':['Anime theme song','애니메이션 주제가'], '日本シングル初回盤':['Japanese single (first press)','일본 싱글 초회판'],
-    'ユニット曲（ギュリ・ヨンジ）':['Unit song (Gyuri & Youngji)','유닛곡 (규리·영지)'], 'ユニット曲（ギュリ・スンヨン）':['Unit song (Gyuri & Seungyeon)','유닛곡 (규리·승연)'],
-    'Fin.K.L のカバー':['Fin.K.L cover','핑클 리메이크'], '15周年':['15th anniversary','15주년'], 'ハラの声も収録':["Includes Hara's vocals",'하라의 목소리도 수록'], 'アニメのエンディング曲':['Anime ending theme','애니메이션 엔딩곡'],
-    '韓国語版「With」と同じ曲':['Includes the Japanese version "Sweet Days"','일본어 버전 "Sweet Days(スウィートデイズ)" 포함'],
-    '韓国語版「내 마음을 담아서（Dear Kamilia）」と同じ曲':['Japanese original "Ima, Okuritai Arigatou"; includes the Korean version','일본어 원곡 "今、贈りたい「ありがとう」" 포함'],
-    '韓国語版「Date (My Boy)」と同じ曲':['Includes the Japanese version "My Boy"','일본어 버전 "My Boy(マイボーイ)" 포함'],
-    'ユニット曲（ギュリ・ジヨン）':['Unit song (Gyuri & Jiyoung)','유닛곡 (규리·지영)'],
-    'ユニット曲（ギュリ・スンヨン）・2024年の「Hello」とは別の曲':['Unit song (Gyuri & Seungyeon); not the 2024 "Hello"','유닛곡 (규리·승연) · 2024년 "Hello"와는 다른 곡'],
-    'ハラの声も収録・2014年の「Hello」とは別の曲':["Includes Hara's vocals; not the 2014 \"Hello\" (Iron Man OST)",'하라의 목소리도 수록 · 2014년 "Hello"(아이언맨 OST)와는 다른 곡']
+    'Season 2 のアレンジ版あり':['Also has a Season 2 arrangement','Season 2 편곡 버전 있음','另有 Season 2 編曲版'], 'リパッケージ「Honey」のタイトル曲':['Title track of the "Honey" repackage','리패키지 "Honey" 타이틀곡','改版專輯《Honey》的主打歌'],
+    '日本デビュー曲':['Japan debut song','일본 데뷔곡','日本出道曲'], '「URAKARA」主題歌':['Theme song of "URAKARA"','"URAKARA" 주제가','《URAKARA》主題曲'], '韓国語版あり':['Also has a Korean version','한국어 버전 있음','另有韓文版'],
+    '初回限定盤C':['Limited edition C','초회 한정판 C','初回限定盤C'], 'アニメ主題歌':['Anime theme song','애니메이션 주제가','動畫主題曲'], '日本シングル初回盤':['Japanese single (first press)','일본 싱글 초회판','日本單曲初回盤'],
+    'ユニット曲（ギュリ・ヨンジ）':['Unit song (Gyuri & Youngji)','유닛곡 (규리·영지)','小分隊曲（奎利・英知）'], 'ユニット曲（ギュリ・スンヨン）':['Unit song (Gyuri & Seungyeon)','유닛곡 (규리·승연)','小分隊曲（奎利・勝妍）'],
+    'Fin.K.L のカバー':['Fin.K.L cover','핑클 리메이크','翻唱 Fin.K.L'], '15周年':['15th anniversary','15주년','15週年'], 'ハラの声も収録':["Includes Hara's vocals",'하라의 목소리도 수록','收錄荷拉的歌聲'], 'アニメのエンディング曲':['Anime ending theme','애니메이션 엔딩곡','動畫片尾曲'],
+    '韓国語版「With」と同じ曲':['Includes the Japanese version "Sweet Days"','일본어 버전 "Sweet Days(スウィートデイズ)" 포함','收錄日文版〈Sweet Days（スウィートデイズ）〉'],
+    '韓国語版「내 마음을 담아서（Dear Kamilia）」と同じ曲':['Japanese original "Ima, Okuritai Arigatou"; includes the Korean version','일본어 원곡 "今、贈りたい「ありがとう」" 포함','日文原曲〈今、贈りたい「ありがとう」〉，收錄韓文版'],
+    '韓国語版「Date (My Boy)」と同じ曲':['Includes the Japanese version "My Boy"','일본어 버전 "My Boy(マイボーイ)" 포함','收錄日文版〈My Boy（マイボーイ）〉'],
+    'ユニット曲（ギュリ・ジヨン）':['Unit song (Gyuri & Jiyoung)','유닛곡 (규리·지영)','小分隊曲（奎利・知英）'],
+    'ユニット曲（ギュリ・スンヨン）・2024年の「Hello」とは別の曲':['Unit song (Gyuri & Seungyeon); not the 2024 "Hello"','유닛곡 (규리·승연) · 2024년 "Hello"와는 다른 곡','小分隊曲（奎利・勝妍）・與2024年的〈Hello〉是不同的歌'],
+    'ハラの声も収録・2014年の「Hello」とは別の曲':["Includes Hara's vocals; not the 2014 \"Hello\" (Iron Man OST)",'하라의 목소리도 수록 · 2014년 "Hello"(아이언맨 OST)와는 다른 곡','收錄荷拉的歌聲・與2014年的〈Hello〉（Iron Man OST）是不同的歌']
   };
-  // 投票時に選んでもらう項目：[日本語（シートに保存する値）, 英語, 韓国語]。コード.gs の ATTRS と同じ並び
+  // 投票時に選んでもらう項目：[日本語（シートに保存する値）, 英語, 韓国語, 繁体字]。コード.gs の ATTRS と同じ並び
   var ATTR_OPT = {
-    nat: [['日本', 'Japan', '일본'], ['韓国', 'South Korea', '한국'], ['台湾', 'Taiwan', '대만'], ['香港', 'Hong Kong', '홍콩'], ['中国', 'China', '중국'], ['タイ', 'Thailand', '태국'], ['フィリピン', 'Philippines', '필리핀'], ['インドネシア', 'Indonesia', '인도네시아'], ['ベトナム', 'Vietnam', '베트남'], ['マレーシア', 'Malaysia', '말레이시아'], ['シンガポール', 'Singapore', '싱가포르'], ['アメリカ合衆国', 'United States', '미국'], ['アイスランド', 'Iceland', '아이슬란드'], ['アイルランド', 'Ireland', '아일랜드'], ['アゼルバイジャン', 'Azerbaijan', '아제르바이잔'], ['アフガニスタン', 'Afghanistan', '아프가니스탄'], ['アラブ首長国連邦', 'United Arab Emirates', '아랍에미리트'], ['アルジェリア', 'Algeria', '알제리'], ['アルゼンチン', 'Argentina', '아르헨티나'], ['アルバ', 'Aruba', '아루바'], ['アルバニア', 'Albania', '알바니아'], ['アルメニア', 'Armenia', '아르메니아'], ['アンギラ', 'Anguilla', '앵귈라'], ['アンゴラ', 'Angola', '앙골라'], ['アンティグア・バーブーダ', 'Antigua & Barbuda', '앤티가 바부다'], ['アンドラ', 'Andorra', '안도라'], ['イエメン', 'Yemen', '예멘'], ['イギリス', 'United Kingdom', '영국'], ['イスラエル', 'Israel', '이스라엘'], ['イタリア', 'Italy', '이탈리아'], ['イラク', 'Iraq', '이라크'], ['イラン', 'Iran', '이란'], ['インド', 'India', '인도'], ['ウォリス・フツナ', 'Wallis & Futuna', '왈리스-푸투나 제도'], ['ウガンダ', 'Uganda', '우간다'], ['ウクライナ', 'Ukraine', '우크라이나'], ['ウズベキスタン', 'Uzbekistan', '우즈베키스탄'], ['ウルグアイ', 'Uruguay', '우루과이'], ['エクアドル', 'Ecuador', '에콰도르'], ['エジプト', 'Egypt', '이집트'], ['エストニア', 'Estonia', '에스토니아'], ['エスワティニ', 'Eswatini', '에스와티니'], ['エチオピア', 'Ethiopia', '에티오피아'], ['エリトリア', 'Eritrea', '에리트리아'], ['エルサルバドル', 'El Salvador', '엘살바도르'], ['オマーン', 'Oman', '오만'], ['オランダ', 'Netherlands', '네덜란드'], ['オランダ領カリブ', 'Caribbean Netherlands', '네덜란드령 카리브'], ['オーストラリア', 'Australia', '오스트레일리아'], ['オーストリア', 'Austria', '오스트리아'], ['オーランド諸島', 'Åland Islands', '올란드 제도'], ['カザフスタン', 'Kazakhstan', '카자흐스탄'], ['カタール', 'Qatar', '카타르'], ['カナダ', 'Canada', '캐나다'], ['カメルーン', 'Cameroon', '카메룬'], ['カンボジア', 'Cambodia', '캄보디아'], ['カーボベルデ', 'Cape Verde', '카보베르데'], ['ガイアナ', 'Guyana', '가이아나'], ['ガボン', 'Gabon', '가봉'], ['ガンビア', 'Gambia', '감비아'], ['ガーナ', 'Ghana', '가나'], ['ガーンジー', 'Guernsey', '건지'], ['キプロス', 'Cyprus', '키프로스'], ['キュラソー', 'Curaçao', '퀴라소'], ['キューバ', 'Cuba', '쿠바'], ['キリバス', 'Kiribati', '키리바시'], ['キルギス', 'Kyrgyzstan', '키르기스스탄'], ['ギニア', 'Guinea', '기니'], ['ギニアビサウ', 'Guinea-Bissau', '기니비사우'], ['ギリシャ', 'Greece', '그리스'], ['クウェート', 'Kuwait', '쿠웨이트'], ['クック諸島', 'Cook Islands', '쿡 제도'], ['クリスマス島', 'Christmas Island', '크리스마스섬'], ['クロアチア', 'Croatia', '크로아티아'], ['グアテマラ', 'Guatemala', '과테말라'], ['グアドループ', 'Guadeloupe', '과들루프'], ['グアム', 'Guam', '괌'], ['グリーンランド', 'Greenland', '그린란드'], ['グレナダ', 'Grenada', '그레나다'], ['ケイマン諸島', 'Cayman Islands', '케이맨 제도'], ['ケニア', 'Kenya', '케냐'], ['ココス(キーリング)諸島', 'Cocos (Keeling) Islands', '코코스 제도'], ['コスタリカ', 'Costa Rica', '코스타리카'], ['コソボ', 'Kosovo', '코소보'], ['コモロ', 'Comoros', '코모로'], ['コロンビア', 'Colombia', '콜롬비아'], ['コンゴ共和国(ブラザビル)', 'Congo - Brazzaville', '콩고-브라자빌'], ['コンゴ民主共和国(キンシャサ)', 'Congo - Kinshasa', '콩고-킨샤사'], ['コートジボワール', 'Côte d’Ivoire', '코트디부아르'], ['サウジアラビア', 'Saudi Arabia', '사우디아라비아'], ['サモア', 'Samoa', '사모아'], ['サントメ・プリンシペ', 'São Tomé & Príncipe', '상투메 프린시페'], ['サンピエール島・ミクロン島', 'St. Pierre & Miquelon', '생피에르 미클롱'], ['サンマリノ', 'San Marino', '산마리노'], ['サン・バルテルミー', 'St. Barthélemy', '생바르텔레미'], ['サン・マルタン', 'St. Martin', '생마르탱'], ['ザンビア', 'Zambia', '잠비아'], ['シエラレオネ', 'Sierra Leone', '시에라리온'], ['シリア', 'Syria', '시리아'], ['シント・マールテン', 'Sint Maarten', '신트마르턴'], ['ジブチ', 'Djibouti', '지부티'], ['ジブラルタル', 'Gibraltar', '지브롤터'], ['ジャマイカ', 'Jamaica', '자메이카'], ['ジャージー', 'Jersey', '저지'], ['ジョージア', 'Georgia', '조지아'], ['ジンバブエ', 'Zimbabwe', '짐바브웨'], ['スイス', 'Switzerland', '스위스'], ['スウェーデン', 'Sweden', '스웨덴'], ['スバールバル諸島・ヤンマイエン島', 'Svalbard & Jan Mayen', '스발바르제도-얀마웬섬'], ['スペイン', 'Spain', '스페인'], ['スリナム', 'Suriname', '수리남'], ['スリランカ', 'Sri Lanka', '스리랑카'], ['スロバキア', 'Slovakia', '슬로바키아'], ['スロベニア', 'Slovenia', '슬로베니아'], ['スーダン', 'Sudan', '수단'], ['セネガル', 'Senegal', '세네갈'], ['セルビア', 'Serbia', '세르비아'], ['セントクリストファー・ネーヴィス', 'St. Kitts & Nevis', '세인트키츠 네비스'], ['セントビンセント及びグレナディーン諸島', 'St. Vincent & Grenadines', '세인트빈센트그레나딘'], ['セントヘレナ', 'St. Helena', '세인트헬레나'], ['セントルシア', 'St. Lucia', '세인트루시아'], ['セーシェル', 'Seychelles', '세이셸'], ['ソマリア', 'Somalia', '소말리아'], ['ソロモン諸島', 'Solomon Islands', '솔로몬 제도'], ['タジキスタン', 'Tajikistan', '타지키스탄'], ['タンザニア', 'Tanzania', '탄자니아'], ['タークス・カイコス諸島', 'Turks & Caicos Islands', '터크스 케이커스 제도'], ['チェコ', 'Czechia', '체코'], ['チャド', 'Chad', '차드'], ['チュニジア', 'Tunisia', '튀니지'], ['チリ', 'Chile', '칠레'], ['ツバル', 'Tuvalu', '투발루'], ['デンマーク', 'Denmark', '덴마크'], ['トケラウ', 'Tokelau', '토켈라우'], ['トリニダード・トバゴ', 'Trinidad & Tobago', '트리니다드 토바고'], ['トルクメニスタン', 'Turkmenistan', '투르크메니스탄'], ['トルコ', 'Türkiye', '튀르키예'], ['トンガ', 'Tonga', '통가'], ['トーゴ', 'Togo', '토고'], ['ドイツ', 'Germany', '독일'], ['ドミニカ共和国', 'Dominican Republic', '도미니카 공화국'], ['ドミニカ国', 'Dominica', '도미니카'], ['ナイジェリア', 'Nigeria', '나이지리아'], ['ナウル', 'Nauru', '나우루'], ['ナミビア', 'Namibia', '나미비아'], ['ニウエ', 'Niue', '니우에'], ['ニカラグア', 'Nicaragua', '니카라과'], ['ニジェール', 'Niger', '니제르'], ['ニューカレドニア', 'New Caledonia', '뉴칼레도니아'], ['ニュージーランド', 'New Zealand', '뉴질랜드'], ['ネパール', 'Nepal', '네팔'], ['ノルウェー', 'Norway', '노르웨이'], ['ノーフォーク島', 'Norfolk Island', '노퍽섬'], ['ハイチ', 'Haiti', '아이티'], ['ハンガリー', 'Hungary', '헝가리'], ['バチカン市国', 'Vatican City', '바티칸 시국'], ['バヌアツ', 'Vanuatu', '바누아투'], ['バハマ', 'Bahamas', '바하마'], ['バミューダ', 'Bermuda', '버뮤다'], ['バルバドス', 'Barbados', '바베이도스'], ['バングラデシュ', 'Bangladesh', '방글라데시'], ['バーレーン', 'Bahrain', '바레인'], ['パキスタン', 'Pakistan', '파키스탄'], ['パナマ', 'Panama', '파나마'], ['パプアニューギニア', 'Papua New Guinea', '파푸아뉴기니'], ['パラオ', 'Palau', '팔라우'], ['パラグアイ', 'Paraguay', '파라과이'], ['パレスチナ', 'Palestine', '팔레스타인'], ['ピトケアン諸島', 'Pitcairn Islands', '핏케언 제도'], ['フィジー', 'Fiji', '피지'], ['フィンランド', 'Finland', '핀란드'], ['フェロー諸島', 'Faroe Islands', '페로 제도'], ['フォークランド諸島 (マルビーナス諸島)', 'Falkland Islands (Islas Malvinas)', '포클랜드 제도(말비나스 군도)'], ['フランス', 'France', '프랑스'], ['ブラジル', 'Brazil', '브라질'], ['ブルガリア', 'Bulgaria', '불가리아'], ['ブルキナファソ', 'Burkina Faso', '부르키나파소'], ['ブルネイ', 'Brunei', '브루나이'], ['ブルンジ', 'Burundi', '부룬디'], ['ブータン', 'Bhutan', '부탄'], ['プエルトリコ', 'Puerto Rico', '푸에르토리코'], ['ベナン', 'Benin', '베냉'], ['ベネズエラ', 'Venezuela', '베네수엘라'], ['ベラルーシ', 'Belarus', '벨라루스'], ['ベリーズ', 'Belize', '벨리즈'], ['ベルギー', 'Belgium', '벨기에'], ['ペルー', 'Peru', '페루'], ['ホンジュラス', 'Honduras', '온두라스'], ['ボスニア・ヘルツェゴビナ', 'Bosnia & Herzegovina', '보스니아 헤르체고비나'], ['ボツワナ', 'Botswana', '보츠와나'], ['ボリビア', 'Bolivia', '볼리비아'], ['ポルトガル', 'Portugal', '포르투갈'], ['ポーランド', 'Poland', '폴란드'], ['マカオ', 'Macao', '마카오'], ['マダガスカル', 'Madagascar', '마다가스카르'], ['マヨット', 'Mayotte', '마요트'], ['マラウイ', 'Malawi', '말라위'], ['マリ', 'Mali', '말리'], ['マルタ', 'Malta', '몰타'], ['マルティニーク', 'Martinique', '마르티니크'], ['マン島', 'Isle of Man', '맨섬'], ['マーシャル諸島', 'Marshall Islands', '마셜 제도'], ['ミクロネシア連邦', 'Micronesia', '미크로네시아'], ['ミャンマー (ビルマ)', 'Myanmar (Burma)', '미얀마'], ['メキシコ', 'Mexico', '멕시코'], ['モザンビーク', 'Mozambique', '모잠비크'], ['モナコ', 'Monaco', '모나코'], ['モルディブ', 'Maldives', '몰디브'], ['モルドバ', 'Moldova', '몰도바'], ['モロッコ', 'Morocco', '모로코'], ['モンゴル', 'Mongolia', '몽골'], ['モンテネグロ', 'Montenegro', '몬테네그로'], ['モントセラト', 'Montserrat', '몬트세라트'], ['モーリシャス', 'Mauritius', '모리셔스'], ['モーリタニア', 'Mauritania', '모리타니'], ['ヨルダン', 'Jordan', '요르단'], ['ラオス', 'Laos', '라오스'], ['ラトビア', 'Latvia', '라트비아'], ['リトアニア', 'Lithuania', '리투아니아'], ['リヒテンシュタイン', 'Liechtenstein', '리히텐슈타인'], ['リビア', 'Libya', '리비아'], ['リベリア', 'Liberia', '라이베리아'], ['ルクセンブルク', 'Luxembourg', '룩셈부르크'], ['ルワンダ', 'Rwanda', '르완다'], ['ルーマニア', 'Romania', '루마니아'], ['レソト', 'Lesotho', '레소토'], ['レバノン', 'Lebanon', '레바논'], ['レユニオン', 'Réunion', '레위니옹'], ['ロシア', 'Russia', '러시아'], ['中央アフリカ共和国', 'Central African Republic', '중앙 아프리카 공화국'], ['仏領ギアナ', 'French Guiana', '프랑스령 기아나'], ['仏領ポリネシア', 'French Polynesia', '프랑스령 폴리네시아'], ['北マケドニア', 'North Macedonia', '북마케도니아'], ['北マリアナ諸島', 'Northern Mariana Islands', '북마리아나제도'], ['北朝鮮', 'North Korea', '북한'], ['南アフリカ', 'South Africa', '남아프리카'], ['南スーダン', 'South Sudan', '남수단'], ['東ティモール', 'Timor-Leste', '동티모르'], ['米領サモア', 'American Samoa', '아메리칸 사모아'], ['米領ヴァージン諸島', 'U.S. Virgin Islands', '미국령 버진아일랜드'], ['英領ヴァージン諸島', 'British Virgin Islands', '영국령 버진아일랜드'], ['西サハラ', 'Western Sahara', '서사하라'], ['赤道ギニア', 'Equatorial Guinea', '적도 기니'], ['回答しない', 'Prefer not to say', '응답 안 함']],
-    age: [['10代以下','Under 20','10대 이하'],['20代','20s','20대'],['30代','30s','30대'],['40代','40s','40대'],['50代以上','50+','50대 이상'],['回答しない','Prefer not to say','응답 안 함']],
-    gender: [['女性','Female','여성'],['男性','Male','남성'],['その他','Other','기타'],['回答しない','Prefer not to say','응답 안 함']],
-    era: [['2007〜2008年（韓国デビュー期）','2007–2008 (Korean debut era)','2007~2008년 (한국 데뷔 시기)'],['2009年〜2010年7月（韓国ブレイク期）','2009–Jul 2010 (Korean breakthrough)','2009년~2010년 7월 (한국 브레이크 시기)'],['2010年8月〜2013年（日本デビュー、ブレイク期）','Aug 2010–2013 (Japan debut & breakthrough)','2010년 8월~2013년 (일본 데뷔·브레이크 시기)'],
-          ['2014〜2015年（ヨンジ加入新体制期）','2014–2015 (new lineup with Youngji)','2014~2015년 (영지 합류 새 체제)'],['2016〜2021年（活動休止中）','2016–2021 (hiatus)','2016~2021년 (활동 휴식기)'],['2022年以降（再始動後）','2022 or later (after the comeback)','2022년 이후 (재결합 후)'],['回答しない','Prefer not to say','응답 안 함']]
+    nat: [['日本', 'Japan', '일본', '日本'], ['韓国', 'South Korea', '한국', '韓國'], ['台湾', 'Taiwan', '대만', '台灣'], ['香港', 'Hong Kong', '홍콩', '香港'], ['中国', 'China', '중국', '中國'], ['タイ', 'Thailand', '태국', '泰國'], ['フィリピン', 'Philippines', '필리핀', '菲律賓'], ['インドネシア', 'Indonesia', '인도네시아', '印尼'], ['ベトナム', 'Vietnam', '베트남', '越南'], ['マレーシア', 'Malaysia', '말레이시아', '馬來西亞'], ['シンガポール', 'Singapore', '싱가포르', '新加坡'], ['アメリカ合衆国', 'United States', '미국', '美國'], ['アイスランド', 'Iceland', '아이슬란드', '冰島'], ['アイルランド', 'Ireland', '아일랜드', '愛爾蘭'], ['アゼルバイジャン', 'Azerbaijan', '아제르바이잔', '亞塞拜然'], ['アフガニスタン', 'Afghanistan', '아프가니스탄', '阿富汗'], ['アラブ首長国連邦', 'United Arab Emirates', '아랍에미리트', '阿拉伯聯合大公國'], ['アルジェリア', 'Algeria', '알제리', '阿爾及利亞'], ['アルゼンチン', 'Argentina', '아르헨티나', '阿根廷'], ['アルバ', 'Aruba', '아루바', '荷屬阿魯巴'], ['アルバニア', 'Albania', '알바니아', '阿爾巴尼亞'], ['アルメニア', 'Armenia', '아르메니아', '亞美尼亞'], ['アンギラ', 'Anguilla', '앵귈라', '安奎拉'], ['アンゴラ', 'Angola', '앙골라', '安哥拉'], ['アンティグア・バーブーダ', 'Antigua & Barbuda', '앤티가 바부다', '安地卡及巴布達'], ['アンドラ', 'Andorra', '안도라', '安道爾'], ['イエメン', 'Yemen', '예멘', '葉門'], ['イギリス', 'United Kingdom', '영국', '英國'], ['イスラエル', 'Israel', '이스라엘', '以色列'], ['イタリア', 'Italy', '이탈리아', '義大利'], ['イラク', 'Iraq', '이라크', '伊拉克'], ['イラン', 'Iran', '이란', '伊朗'], ['インド', 'India', '인도', '印度'], ['ウォリス・フツナ', 'Wallis & Futuna', '왈리스-푸투나 제도', '瓦利斯群島和富圖那群島'], ['ウガンダ', 'Uganda', '우간다', '烏干達'], ['ウクライナ', 'Ukraine', '우크라이나', '烏克蘭'], ['ウズベキスタン', 'Uzbekistan', '우즈베키스탄', '烏茲別克'], ['ウルグアイ', 'Uruguay', '우루과이', '烏拉圭'], ['エクアドル', 'Ecuador', '에콰도르', '厄瓜多'], ['エジプト', 'Egypt', '이집트', '埃及'], ['エストニア', 'Estonia', '에스토니아', '愛沙尼亞'], ['エスワティニ', 'Eswatini', '에스와티니', '史瓦帝尼'], ['エチオピア', 'Ethiopia', '에티오피아', '衣索比亞'], ['エリトリア', 'Eritrea', '에리트리아', '厄利垂亞'], ['エルサルバドル', 'El Salvador', '엘살바도르', '薩爾瓦多'], ['オマーン', 'Oman', '오만', '阿曼'], ['オランダ', 'Netherlands', '네덜란드', '荷蘭'], ['オランダ領カリブ', 'Caribbean Netherlands', '네덜란드령 카리브', '荷蘭加勒比區'], ['オーストラリア', 'Australia', '오스트레일리아', '澳洲'], ['オーストリア', 'Austria', '오스트리아', '奧地利'], ['オーランド諸島', 'Åland Islands', '올란드 제도', '奧蘭群島'], ['カザフスタン', 'Kazakhstan', '카자흐스탄', '哈薩克'], ['カタール', 'Qatar', '카타르', '卡達'], ['カナダ', 'Canada', '캐나다', '加拿大'], ['カメルーン', 'Cameroon', '카메룬', '喀麥隆'], ['カンボジア', 'Cambodia', '캄보디아', '柬埔寨'], ['カーボベルデ', 'Cape Verde', '카보베르데', '維德角'], ['ガイアナ', 'Guyana', '가이아나', '蓋亞那'], ['ガボン', 'Gabon', '가봉', '加彭'], ['ガンビア', 'Gambia', '감비아', '甘比亞'], ['ガーナ', 'Ghana', '가나', '迦納'], ['ガーンジー', 'Guernsey', '건지', '根息'], ['キプロス', 'Cyprus', '키프로스', '賽普勒斯'], ['キュラソー', 'Curaçao', '퀴라소', '庫拉索'], ['キューバ', 'Cuba', '쿠바', '古巴'], ['キリバス', 'Kiribati', '키리바시', '吉里巴斯'], ['キルギス', 'Kyrgyzstan', '키르기스스탄', '吉爾吉斯'], ['ギニア', 'Guinea', '기니', '幾內亞'], ['ギニアビサウ', 'Guinea-Bissau', '기니비사우', '幾內亞比索'], ['ギリシャ', 'Greece', '그리스', '希臘'], ['クウェート', 'Kuwait', '쿠웨이트', '科威特'], ['クック諸島', 'Cook Islands', '쿡 제도', '庫克群島'], ['クリスマス島', 'Christmas Island', '크리스마스섬', '聖誕島'], ['クロアチア', 'Croatia', '크로아티아', '克羅埃西亞'], ['グアテマラ', 'Guatemala', '과테말라', '瓜地馬拉'], ['グアドループ', 'Guadeloupe', '과들루프', '瓜地洛普'], ['グアム', 'Guam', '괌', '關島'], ['グリーンランド', 'Greenland', '그린란드', '格陵蘭'], ['グレナダ', 'Grenada', '그레나다', '格瑞那達'], ['ケイマン諸島', 'Cayman Islands', '케이맨 제도', '開曼群島'], ['ケニア', 'Kenya', '케냐', '肯亞'], ['ココス(キーリング)諸島', 'Cocos (Keeling) Islands', '코코스 제도', '科克斯（基靈）群島'], ['コスタリカ', 'Costa Rica', '코스타리카', '哥斯大黎加'], ['コソボ', 'Kosovo', '코소보', '科索沃'], ['コモロ', 'Comoros', '코모로', '葛摩'], ['コロンビア', 'Colombia', '콜롬비아', '哥倫比亞'], ['コンゴ共和国(ブラザビル)', 'Congo - Brazzaville', '콩고-브라자빌', '剛果（布拉薩）'], ['コンゴ民主共和国(キンシャサ)', 'Congo - Kinshasa', '콩고-킨샤사', '剛果（金夏沙）'], ['コートジボワール', 'Côte d’Ivoire', '코트디부아르', '象牙海岸'], ['サウジアラビア', 'Saudi Arabia', '사우디아라비아', '沙烏地阿拉伯'], ['サモア', 'Samoa', '사모아', '薩摩亞'], ['サントメ・プリンシペ', 'São Tomé & Príncipe', '상투메 프린시페', '聖多美普林西比'], ['サンピエール島・ミクロン島', 'St. Pierre & Miquelon', '생피에르 미클롱', '聖皮埃與密克隆群島'], ['サンマリノ', 'San Marino', '산마리노', '聖馬利諾'], ['サン・バルテルミー', 'St. Barthélemy', '생바르텔레미', '聖巴瑟米'], ['サン・マルタン', 'St. Martin', '생마르탱', '法屬聖馬丁'], ['ザンビア', 'Zambia', '잠비아', '尚比亞'], ['シエラレオネ', 'Sierra Leone', '시에라리온', '獅子山'], ['シリア', 'Syria', '시리아', '敘利亞'], ['シント・マールテン', 'Sint Maarten', '신트마르턴', '荷屬聖馬丁'], ['ジブチ', 'Djibouti', '지부티', '吉布地'], ['ジブラルタル', 'Gibraltar', '지브롤터', '直布羅陀'], ['ジャマイカ', 'Jamaica', '자메이카', '牙買加'], ['ジャージー', 'Jersey', '저지', '澤西島'], ['ジョージア', 'Georgia', '조지아', '喬治亞'], ['ジンバブエ', 'Zimbabwe', '짐바브웨', '辛巴威'], ['スイス', 'Switzerland', '스위스', '瑞士'], ['スウェーデン', 'Sweden', '스웨덴', '瑞典'], ['スバールバル諸島・ヤンマイエン島', 'Svalbard & Jan Mayen', '스발바르제도-얀마웬섬', '挪威屬斯瓦巴及尖棉'], ['スペイン', 'Spain', '스페인', '西班牙'], ['スリナム', 'Suriname', '수리남', '蘇利南'], ['スリランカ', 'Sri Lanka', '스리랑카', '斯里蘭卡'], ['スロバキア', 'Slovakia', '슬로바키아', '斯洛伐克'], ['スロベニア', 'Slovenia', '슬로베니아', '斯洛維尼亞'], ['スーダン', 'Sudan', '수단', '蘇丹'], ['セネガル', 'Senegal', '세네갈', '塞內加爾'], ['セルビア', 'Serbia', '세르비아', '塞爾維亞'], ['セントクリストファー・ネーヴィス', 'St. Kitts & Nevis', '세인트키츠 네비스', '聖克里斯多福及尼維斯'], ['セントビンセント及びグレナディーン諸島', 'St. Vincent & Grenadines', '세인트빈센트그레나딘', '聖文森及格瑞那丁'], ['セントヘレナ', 'St. Helena', '세인트헬레나', '聖赫勒拿島'], ['セントルシア', 'St. Lucia', '세인트루시아', '聖露西亞'], ['セーシェル', 'Seychelles', '세이셸', '塞席爾'], ['ソマリア', 'Somalia', '소말리아', '索馬利亞'], ['ソロモン諸島', 'Solomon Islands', '솔로몬 제도', '索羅門群島'], ['タジキスタン', 'Tajikistan', '타지키스탄', '塔吉克'], ['タンザニア', 'Tanzania', '탄자니아', '坦尚尼亞'], ['タークス・カイコス諸島', 'Turks & Caicos Islands', '터크스 케이커스 제도', '土克斯及開科斯群島'], ['チェコ', 'Czechia', '체코', '捷克'], ['チャド', 'Chad', '차드', '查德'], ['チュニジア', 'Tunisia', '튀니지', '突尼西亞'], ['チリ', 'Chile', '칠레', '智利'], ['ツバル', 'Tuvalu', '투발루', '吐瓦魯'], ['デンマーク', 'Denmark', '덴마크', '丹麥'], ['トケラウ', 'Tokelau', '토켈라우', '托克勞群島'], ['トリニダード・トバゴ', 'Trinidad & Tobago', '트리니다드 토바고', '千里達及托巴哥'], ['トルクメニスタン', 'Turkmenistan', '투르크메니스탄', '土庫曼'], ['トルコ', 'Türkiye', '튀르키예', '土耳其'], ['トンガ', 'Tonga', '통가', '東加'], ['トーゴ', 'Togo', '토고', '多哥'], ['ドイツ', 'Germany', '독일', '德國'], ['ドミニカ共和国', 'Dominican Republic', '도미니카 공화국', '多明尼加共和國'], ['ドミニカ国', 'Dominica', '도미니카', '多米尼克'], ['ナイジェリア', 'Nigeria', '나이지리아', '奈及利亞'], ['ナウル', 'Nauru', '나우루', '諾魯'], ['ナミビア', 'Namibia', '나미비아', '納米比亞'], ['ニウエ', 'Niue', '니우에', '紐埃島'], ['ニカラグア', 'Nicaragua', '니카라과', '尼加拉瓜'], ['ニジェール', 'Niger', '니제르', '尼日'], ['ニューカレドニア', 'New Caledonia', '뉴칼레도니아', '新喀里多尼亞'], ['ニュージーランド', 'New Zealand', '뉴질랜드', '紐西蘭'], ['ネパール', 'Nepal', '네팔', '尼泊爾'], ['ノルウェー', 'Norway', '노르웨이', '挪威'], ['ノーフォーク島', 'Norfolk Island', '노퍽섬', '諾福克島'], ['ハイチ', 'Haiti', '아이티', '海地'], ['ハンガリー', 'Hungary', '헝가리', '匈牙利'], ['バチカン市国', 'Vatican City', '바티칸 시국', '梵蒂岡'], ['バヌアツ', 'Vanuatu', '바누아투', '萬那杜'], ['バハマ', 'Bahamas', '바하마', '巴哈馬'], ['バミューダ', 'Bermuda', '버뮤다', '百慕達'], ['バルバドス', 'Barbados', '바베이도스', '巴貝多'], ['バングラデシュ', 'Bangladesh', '방글라데시', '孟加拉'], ['バーレーン', 'Bahrain', '바레인', '巴林'], ['パキスタン', 'Pakistan', '파키스탄', '巴基斯坦'], ['パナマ', 'Panama', '파나마', '巴拿馬'], ['パプアニューギニア', 'Papua New Guinea', '파푸아뉴기니', '巴布亞紐幾內亞'], ['パラオ', 'Palau', '팔라우', '帛琉'], ['パラグアイ', 'Paraguay', '파라과이', '巴拉圭'], ['パレスチナ', 'Palestine', '팔레스타인', '巴勒斯坦'], ['ピトケアン諸島', 'Pitcairn Islands', '핏케언 제도', '皮特肯群島'], ['フィジー', 'Fiji', '피지', '斐濟'], ['フィンランド', 'Finland', '핀란드', '芬蘭'], ['フェロー諸島', 'Faroe Islands', '페로 제도', '法羅群島'], ['フォークランド諸島 (マルビーナス諸島)', 'Falkland Islands (Islas Malvinas)', '포클랜드 제도(말비나스 군도)', '福克蘭群島（馬爾維納斯群島）'], ['フランス', 'France', '프랑스', '法國'], ['ブラジル', 'Brazil', '브라질', '巴西'], ['ブルガリア', 'Bulgaria', '불가리아', '保加利亞'], ['ブルキナファソ', 'Burkina Faso', '부르키나파소', '布吉納法索'], ['ブルネイ', 'Brunei', '브루나이', '汶萊'], ['ブルンジ', 'Burundi', '부룬디', '蒲隆地'], ['ブータン', 'Bhutan', '부탄', '不丹'], ['プエルトリコ', 'Puerto Rico', '푸에르토리코', '波多黎各'], ['ベナン', 'Benin', '베냉', '貝南'], ['ベネズエラ', 'Venezuela', '베네수엘라', '委內瑞拉'], ['ベラルーシ', 'Belarus', '벨라루스', '白俄羅斯'], ['ベリーズ', 'Belize', '벨리즈', '貝里斯'], ['ベルギー', 'Belgium', '벨기에', '比利時'], ['ペルー', 'Peru', '페루', '秘魯'], ['ホンジュラス', 'Honduras', '온두라스', '宏都拉斯'], ['ボスニア・ヘルツェゴビナ', 'Bosnia & Herzegovina', '보스니아 헤르체고비나', '波士尼亞與赫塞哥維納'], ['ボツワナ', 'Botswana', '보츠와나', '波札那'], ['ボリビア', 'Bolivia', '볼리비아', '玻利維亞'], ['ポルトガル', 'Portugal', '포르투갈', '葡萄牙'], ['ポーランド', 'Poland', '폴란드', '波蘭'], ['マカオ', 'Macao', '마카오', '澳門'], ['マダガスカル', 'Madagascar', '마다가스카르', '馬達加斯加'], ['マヨット', 'Mayotte', '마요트', '馬約特島'], ['マラウイ', 'Malawi', '말라위', '馬拉威'], ['マリ', 'Mali', '말리', '馬利'], ['マルタ', 'Malta', '몰타', '馬爾他'], ['マルティニーク', 'Martinique', '마르티니크', '馬丁尼克'], ['マン島', 'Isle of Man', '맨섬', '曼島'], ['マーシャル諸島', 'Marshall Islands', '마셜 제도', '馬紹爾群島'], ['ミクロネシア連邦', 'Micronesia', '미크로네시아', '密克羅尼西亞'], ['ミャンマー (ビルマ)', 'Myanmar (Burma)', '미얀마', '緬甸'], ['メキシコ', 'Mexico', '멕시코', '墨西哥'], ['モザンビーク', 'Mozambique', '모잠비크', '莫三比克'], ['モナコ', 'Monaco', '모나코', '摩納哥'], ['モルディブ', 'Maldives', '몰디브', '馬爾地夫'], ['モルドバ', 'Moldova', '몰도바', '摩爾多瓦'], ['モロッコ', 'Morocco', '모로코', '摩洛哥'], ['モンゴル', 'Mongolia', '몽골', '蒙古'], ['モンテネグロ', 'Montenegro', '몬테네그로', '蒙特內哥羅'], ['モントセラト', 'Montserrat', '몬트세라트', '蒙哲臘'], ['モーリシャス', 'Mauritius', '모리셔스', '模里西斯'], ['モーリタニア', 'Mauritania', '모리타니', '茅利塔尼亞'], ['ヨルダン', 'Jordan', '요르단', '約旦'], ['ラオス', 'Laos', '라오스', '寮國'], ['ラトビア', 'Latvia', '라트비아', '拉脫維亞'], ['リトアニア', 'Lithuania', '리투아니아', '立陶宛'], ['リヒテンシュタイン', 'Liechtenstein', '리히텐슈타인', '列支敦斯登'], ['リビア', 'Libya', '리비아', '利比亞'], ['リベリア', 'Liberia', '라이베리아', '賴比瑞亞'], ['ルクセンブルク', 'Luxembourg', '룩셈부르크', '盧森堡'], ['ルワンダ', 'Rwanda', '르완다', '盧安達'], ['ルーマニア', 'Romania', '루마니아', '羅馬尼亞'], ['レソト', 'Lesotho', '레소토', '賴索托'], ['レバノン', 'Lebanon', '레바논', '黎巴嫩'], ['レユニオン', 'Réunion', '레위니옹', '留尼旺'], ['ロシア', 'Russia', '러시아', '俄羅斯'], ['中央アフリカ共和国', 'Central African Republic', '중앙 아프리카 공화국', '中非共和國'], ['仏領ギアナ', 'French Guiana', '프랑스령 기아나', '法屬圭亞那'], ['仏領ポリネシア', 'French Polynesia', '프랑스령 폴리네시아', '法屬玻里尼西亞'], ['北マケドニア', 'North Macedonia', '북마케도니아', '北馬其頓'], ['北マリアナ諸島', 'Northern Mariana Islands', '북마리아나제도', '北馬利安納群島'], ['北朝鮮', 'North Korea', '북한', '北韓'], ['南アフリカ', 'South Africa', '남아프리카', '南非'], ['南スーダン', 'South Sudan', '남수단', '南蘇丹'], ['東ティモール', 'Timor-Leste', '동티모르', '東帝汶'], ['米領サモア', 'American Samoa', '아메리칸 사모아', '美屬薩摩亞'], ['米領ヴァージン諸島', 'U.S. Virgin Islands', '미국령 버진아일랜드', '美屬維京群島'], ['英領ヴァージン諸島', 'British Virgin Islands', '영국령 버진아일랜드', '英屬維京群島'], ['西サハラ', 'Western Sahara', '서사하라', '西撒哈拉'], ['赤道ギニア', 'Equatorial Guinea', '적도 기니', '赤道幾內亞'], ['回答しない', 'Prefer not to say', '응답 안 함', '不回答']],
+    age: [['10代以下','Under 20','10대 이하','10歲以下'],['20代','20s','20대','20多歲'],['30代','30s','30대','30多歲'],['40代','40s','40대','40多歲'],['50代以上','50+','50대 이상','50歲以上'],['回答しない','Prefer not to say','응답 안 함','不回答']],
+    gender: [['女性','Female','여성','女性'],['男性','Male','남성','男性'],['その他','Other','기타','其他'],['回答しない','Prefer not to say','응답 안 함','不回答']],
+    era: [['2007〜2008年（韓国デビュー期）','2007–2008 (Korean debut era)','2007~2008년 (한국 데뷔 시기)','2007〜2008年（韓國出道期）'],['2009年〜2010年7月（韓国ブレイク期）','2009–Jul 2010 (Korean breakthrough)','2009년~2010년 7월 (한국 브레이크 시기)','2009年〜2010年7月（韓國爆紅期）'],['2010年8月〜2013年（日本デビュー、ブレイク期）','Aug 2010–2013 (Japan debut & breakthrough)','2010년 8월~2013년 (일본 데뷔·브레이크 시기)','2010年8月〜2013年（日本出道・爆紅期）'],['2014〜2015年（ヨンジ加入新体制期）','2014–2015 (new lineup with Youngji)','2014~2015년 (영지 합류 새 체제)','2014〜2015年（英知加入的新陣容時期）'],['2016〜2021年（活動休止中）','2016–2021 (hiatus)','2016~2021년 (활동 휴식기)','2016〜2021年（暫停活動期間）'],['2022年以降（再始動後）','2022 or later (after the comeback)','2022년 이후 (재결합 후)','2022年以後（重新出發後）'],['回答しない','Prefer not to say','응답 안 함','不回答']]
   };
   var NAT_TOP = 12;   // 国籍の先頭の何件を「ファンの多い国・地域」として上に出すか
   var ATTR_KEYS = ['nat', 'age', 'gender', 'era'];
@@ -1064,7 +1103,7 @@ var ADMIN = "";
   (function(){
     var s = null; try{ s = TESTLS.getItem('kara20-lang'); }catch(e){}
     var nav = (navigator.language || '').toLowerCase();
-    LANG = (s && T[s]) ? s : nav.indexOf('ko') === 0 ? 'ko' : nav.indexOf('ja') === 0 ? 'ja' : 'en';
+    LANG = (s && T[s]) ? s : nav.indexOf('ko') === 0 ? 'ko' : nav.indexOf('ja') === 0 ? 'ja' : nav.indexOf('zh') === 0 ? 'zh' : 'en';
   })();
   function tr(k, v){
     var s = (T[LANG] && T[LANG][k] != null) ? T[LANG][k] : T.ja[k];
@@ -1076,7 +1115,7 @@ var ADMIN = "";
   function trc(k, v){ return tr(k + suf(), v); }
   function ordinal(n){ var s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   function rankLabel(n){ return tr('rank', { n: n, o: ordinal(n) }); }
-  function li2(map, key){ var m = map[key]; return LANG === 'ja' ? key : (m ? m[LANG === 'en' ? 0 : 1] : null); }
+  function li2(map, key){ var m = map[key], i = LANG === 'en' ? 0 : LANG === 'ko' ? 1 : 2; return LANG === 'ja' ? key : (m ? (m[i] != null ? m[i] : m[0]) : null); }
   var reKana = /[぀-ヿ㐀-鿿]/, reHangul = /[가-힣]/;
   function names(s){ var a = [s.title].concat(String(s.sub || '').split(' / ')); var out = []; a.forEach(function(x){ x = x.trim(); if(x && out.indexOf(x) < 0) out.push(x); }); return out; }
   function isLatin(x){ return !reKana.test(x) && !reHangul.test(x); }
@@ -1330,7 +1369,7 @@ var ADMIN = "";
   /* あなたについて（国籍・年齢・性別・ファンになった時期） */
   saved.attrs = saved.attrs || {};
   function renderAbout(){
-    var li = LANG === 'en' ? 1 : LANG === 'ko' ? 2 : 0;
+    var li = LANG === 'en' ? 1 : LANG === 'ko' ? 2 : LANG === 'zh' ? 3 : 0;
     ATTR_KEYS.forEach(function(k){
       var sel = $('a-' + k), v = saved.attrs[k] || '';
       sel.innerHTML = '';
@@ -1343,7 +1382,7 @@ var ADMIN = "";
         var g1 = document.createElement('optgroup'); g1.label = tr('natTop');
         list.slice(0, NAT_TOP).forEach(function(o){ opt(o, g1); }); sel.appendChild(g1);
         var g2 = document.createElement('optgroup'); g2.label = tr('natRest');
-        list.slice(NAT_TOP, -1).slice().sort(function(a, b){ return a[li].localeCompare(b[li], LANG); }).forEach(function(o){ opt(o, g2); }); sel.appendChild(g2);
+        list.slice(NAT_TOP, -1).slice().sort(function(a, b){ return a[li].localeCompare(b[li], tr('locale')); }).forEach(function(o){ opt(o, g2); }); sel.appendChild(g2);
         opt(last, sel);
       } else ATTR_OPT[k].forEach(function(o){ opt(o, sel); });
       if(v && !ATTR_OPT[k].some(function(o){ return o[0] === v; })){ v = ''; delete saved.attrs[k]; store(false, saved); }
@@ -1479,6 +1518,7 @@ var ADMIN = "";
     g.fillStyle = veil; g.fillRect(0, 300, W, H - 300);
     var pearl = '#F8D6C8', soft = '#C7A3A6', gold = P.acc, L = 96;
     var serif = '"Bodoni Moda", Didot, "Times New Roman", serif', sans = '"Zen Kaku Gothic New", "Noto Sans KR", "Hiragino Sans", "Apple SD Gothic Neo", "Yu Gothic", sans-serif';
+    if(LANG === 'zh') sans = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", ' + sans;
     function fit(text, font, size, maxW){ var s = size; g.font = font.replace('{s}', s); while(g.measureText(text).width > maxW && s > 20){ s -= 2; g.font = font.replace('{s}', s); } }
     g.textBaseline = 'alphabetic';
     g.fillStyle = pearl; g.font = '500 26px ' + sans; if('letterSpacing' in g) g.letterSpacing = '8px';
@@ -1536,6 +1576,8 @@ var ADMIN = "";
                document.fonts.load('700 42px "Noto Sans KR"', myTitles().join('') + trc('imgTitle') + trc('imgNo1') + tr('imgFoot')),
                document.fonts.load('500 28px "Zen Kaku Gothic New"', 'KARA·20thANNIVERSARYCONCERT' + tr('imgFoot') + trc('imgNo1') + tags() + releaseLine()),
                document.fonts.load('500 28px "Noto Sans KR"', tr('imgFoot') + trc('imgNo1') + tags() + releaseLine())];
+    if(LANG === 'zh') loads.push(document.fonts.load('700 42px "Noto Sans TC"', myTitles().join('') + trc('imgTitle') + trc('imgNo1') + tr('imgFoot')),
+                                 document.fonts.load('500 28px "Noto Sans TC"', tr('imgFoot') + trc('imgNo1') + tags() + releaseLine()));
     }catch(e){}
     Promise.all(loads).catch(function(){}).then(function(){
       if(gen !== imgGen) return;
@@ -2110,7 +2152,7 @@ var ADMIN = "";
   }
 
   function applyLang(){
-    document.documentElement.lang = LANG;
+    document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : LANG;
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){ el.textContent = tr(el.dataset.i18n); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function(el){ el.innerHTML = tr(el.dataset.i18nHtml); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'), function(el){ el.placeholder = tr(el.dataset.i18nPh); });
