@@ -1464,7 +1464,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     call('submitVote', payload, function(r){
       if(wasEdit) saved[c].edits = (saved[c].edits || 0) + 1;
       saved[c].voted = sent; saved[c].votedTie = sentTie; saved[c].draft = []; saved[c].draftTies = []; store(false, saved);
-      lastRanking[c] = r;
+      keepRanking(c, r);
       try{ if(window.goatcounter && goatcounter.count) goatcounter.count({ path: (wasEdit ? 'vote-edit-' : 'vote-done-') + c, title: wasEdit ? '投票を変更' : '投票した', event: true }); }catch(err){}
       if(MOTION && window.crowdFx) crowdFx.wave();
       if(c !== CAT){ showCheer(); return; }
@@ -1687,6 +1687,13 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
 
   /* ランキング */
   var lastRanking = {};      // 種類ごとの最後に受け取ったランキング
+  /* 前回受け取ったランキングを端末に覚えておき、タブを開いたらすぐ出す（そのあと裏で最新を読み込んで差し替える）。投票済みの種類だけ */
+  var RANK_KEY = 'kara20-rank-';
+  ['hear', 'love'].forEach(function(c){
+    if(!saved[c] || !saved[c].voted) return;
+    try{ var r = JSON.parse(localStorage.getItem(RANK_KEY + c) || 'null'); if(r && !r.locked && r.items) lastRanking[c] = r; }catch(e){}
+  });
+  function keepRanking(c, r){ lastRanking[c] = r; if(r && !r.locked){ try{ localStorage.setItem(RANK_KEY + c, JSON.stringify(r)); }catch(e){} } }
   var revealBusy = 0, revealNext = null;
   function renderRanking(r){
     if(!r) return;
@@ -1737,7 +1744,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
   function loadRanking(){
     $('refresh').disabled = true;
     var c = CAT;
-    call('getRanking', { token: saved.token || '', cat: c }, function(r){ lastRanking[c] = r; if(c === CAT) renderRanking(r); $('refresh').disabled = false; },
+    call('getRanking', { token: saved.token || '', cat: c }, function(r){ keepRanking(c, r); if(c === CAT && curTab === 'rank') renderRanking(r); $('refresh').disabled = false; },
       function(){ if(c === CAT) $('updated').textContent = tr('loadFail'); $('refresh').disabled = false; });
   }
   $('refresh').addEventListener('click', loadRanking);
@@ -1752,7 +1759,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     $('bar').hidden = name !== 'vote' || (!!cur().voted && !editing);
     clearInterval(timer);
     // 返事が来るまでの間に人数が見えないよう、投票前は先に鍵の表示にする（人数は受付の返事が来てから出す）
-    if(name === 'rank' && !lastRanking[CAT]){ if(!cur().voted) renderRanking({ locked: true }); else $('total-box').hidden = true; }
+    if(name === 'rank'){ if(lastRanking[CAT]) renderRanking(lastRanking[CAT]); else if(!cur().voted) renderRanking({ locked: true }); else $('total-box').hidden = true; }
     if(name === 'rank'){ loadRanking(); if(cur().voted) timer = setInterval(function(){ if(!document.hidden) loadRanking(); }, 30000); }
     if(!keepScroll) window.scrollTo(0, 0);
   }
@@ -2139,11 +2146,14 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
 
   /* ───────── コンサートへのリクエスト ───────── */
   var reqData = null, reqSort = 'likes', reqBusy = {};
+  var REQ_KEY = 'kara20-req';
+  try{ reqData = JSON.parse(localStorage.getItem(REQ_KEY) || 'null'); }catch(e){}   // 前回の一覧（タブを開いたらすぐ出し、裏で最新に差し替える）
   function errText(err, fallback){ var em = (err && err.message) ? err.message.replace(/^Error:\s*/, '') : ''; return em ? ((LANG !== 'ja' && ERR[em]) ? ERR[em][LANG] : em) : tr(fallback); }
   function reqMsg(t, err){ var m = $('req-msg'); m.textContent = t; m.className = 'msg' + (t ? (err ? ' err' : ' ok') : ''); }
   function loadRequests(){
     $('req-refresh').disabled = true;
-    call('getRequests', saved.token || '', function(d){ reqData = d; renderRequests(); $('req-refresh').disabled = false; },
+    if(reqData) renderRequests();
+    call('getRequests', saved.token || '', function(d){ reqData = d; try{ localStorage.setItem(REQ_KEY, JSON.stringify(d)); }catch(e){} renderRequests(); $('req-refresh').disabled = false; },
       function(){ $('req-refresh').disabled = false; reqMsg(tr('loadFail'), true); });
   }
   function renderRequests(){
@@ -2240,6 +2250,15 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
 
   applyLang();
   showVoteView();
+  // ランキング（投票済みの種類）とリクエストを先に読み込んでおき、タブを開いたときにはもう届いているようにする
+  setTimeout(function(){
+    ['hear', 'love'].forEach(function(c){
+      if(!saved[c] || !saved[c].voted) return;
+      call('getRanking', { token: saved.token || '', cat: c }, function(r){ keepRanking(c, r); if(c === CAT && curTab === 'rank' && !revealBusy) renderRanking(r); }, function(){});
+    });
+    if(curTab !== 'req') call('getRequests', saved.token || '', function(d){ if(!reqData || !reqBusyAny()){ reqData = d; try{ localStorage.setItem(REQ_KEY, JSON.stringify(d)); }catch(e){} if(curTab === 'req') renderRequests(); } }, function(){});
+  }, 1200);
+  function reqBusyAny(){ for(var k in reqBusy) if(reqBusy[k]) return true; return false; }
   if(ADMIN_KEY_IN){ $('tab-admin').hidden = false; showTab('admin'); }
   else if(location.hash === '#ranking') showTab('rank');
 })();
