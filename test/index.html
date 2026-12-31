@@ -91,6 +91,12 @@ main{padding-block:20px 120px}
 .rank-list{background:rgba(11,11,14,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,220,205,.14);border-radius:20px;padding:4px 18px}
 .ri:last-child{border-bottom:0}
 #crowd{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* 聴きたい曲＝金、好きな曲＝ローズ。選んでいる種類の色だけを背景にうっすら重ねる（客席の光の上、中身の下） */
+#cat-tint i{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .9s ease}
+#cat-tint .h{background:radial-gradient(130% 75% at 50% -10%,rgba(230,188,116,.16),rgba(230,188,116,0) 62%),radial-gradient(110% 55% at 50% 110%,rgba(230,188,116,.08),rgba(230,188,116,0) 70%)}
+#cat-tint .l{background:radial-gradient(130% 75% at 50% -10%,rgba(240,120,156,.17),rgba(240,120,156,0) 62%),radial-gradient(110% 55% at 50% 110%,rgba(240,120,156,.09),rgba(240,120,156,0) 70%)}
+html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
+@media (prefers-reduced-motion:reduce){#cat-tint i{transition:none}}
 @media (max-width:1259px){header{padding-top:calc(clamp(470px,120vw,640px)*.259 + 5px)}}   /* LED画面の「KARA／20th ANNIVERSARY」のすぐ下から。見出しはマイクに重なる */
 .eyebrow::after{background:var(--pearl)}
 .lead,.hero,.eyebrow{text-shadow:0 1px 3px rgba(6,6,8,.9),0 0 16px rgba(6,6,8,.9)}
@@ -632,6 +638,7 @@ main{padding-block:20px 120px}
 })();
 </script>
 <canvas id="crowd" aria-hidden="true"></canvas>
+<div id="cat-tint" aria-hidden="true"><i class="h"></i><i class="l"></i></div>
 <div id="cheer" aria-hidden="true"><b>Thank you!</b><span data-i18n="cheer">投票しました</span></div>
 <div class="wrap">
   <header>
@@ -1715,6 +1722,7 @@ var ADMIN = "";
   function applyCatTexts(){
     Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-c]'), function(el){ el.textContent = trc(el.dataset.i18nC); });
     Array.prototype.forEach.call(document.querySelectorAll('#cats button'), function(b){ b.setAttribute('aria-pressed', b.dataset.c === CAT ? 'true' : 'false'); });
+    document.documentElement.setAttribute('data-cat', CAT);   // 背景の色（#cat-tint）
   }
   $('tab-vote').addEventListener('click', function(){ showTab('vote'); });
   $('tab-rank').addEventListener('click', function(){ showTab('rank'); });
