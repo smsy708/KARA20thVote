@@ -1049,6 +1049,7 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     'このリクエストにはいいねできません。': { en:"You can't like this request.", ko:'이 리퀘스트에는 좋아요를 할 수 없어요.' },
     'いいねできませんでした。ページを再読み込みしてください。': { en:"Couldn't like. Please reload the page.", ko:'좋아요를 하지 못했어요. 페이지를 새로고침해 주세요.' },
     '投票の変更は1回までです。': { en:'You can change your vote only once.', ko:'투표 변경은 한 번만 할 수 있어요.' },
+    'この端末からは、同じ内容の投票がすでに届いています。': { en:'A vote with the same songs has already been sent from this device.', ko:'이 기기에서 같은 내용의 투표가 이미 들어와 있어요.' },
   };
   // 収録作品・メモの英語・韓国語（ないものは日本語のまま、メモは出さない）
   var REL = {
@@ -1386,13 +1387,31 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
     return !miss.length;
   }
 
+  /* 端末の目印（二重投票の対策）。シークレットモードでも変わらないものだけで作る短い文字。個人は分からない。
+     Safari・Firefoxのプライベートモードは描画（canvas）にノイズを足すので、描画は使わない */
+  var DEV = (function(){
+    try{
+      var gl = '', c = document.createElement('canvas'), g = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if(g){ var e = g.getExtension('WEBGL_debug_renderer_info'); gl = e ? g.getParameter(e.UNMASKED_VENDOR_WEBGL) + '/' + g.getParameter(e.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); }
+      var sw = Math.max(screen.width, screen.height), sh = Math.min(screen.width, screen.height);   // 縦横の向きで変わらないように
+      var tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(err){}
+      var str = [sw + 'x' + sh, screen.colorDepth, window.devicePixelRatio || 1, tz, (navigator.languages || [navigator.language]).join(','),
+        navigator.hardwareConcurrency || '', navigator.deviceMemory || '', navigator.platform || '', navigator.maxTouchPoints || 0, gl].join('|');
+      var h1 = 0xdeadbeef, h2 = 0x41c6ce57;   // 文字を短い目印にする（元には戻せない）
+      for(var i = 0; i < str.length; i++){ var ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36);
+    }catch(err){ return ''; }
+  })();
+
   /* 投票 */
   $('submit').addEventListener('click', function(){
     if(picks.length !== 10) return;
     if(!aboutOk()){ flash(tr('needAbout'), true); $('about').scrollIntoView({behavior:'smooth', block:'center'}); return; }
     var b = $('submit'); b.disabled = true; b.textContent = tr('sending'); flash('');
     var c = CAT, sent = picks.slice(), sentTie = tieStr(ties), wasEdit = !!saved[c].voted;
-    var payload = { token: saved.token, cat: c, picks: sent, ties: sentTie, attrs: saved.attrs };
+    var payload = { token: saved.token, cat: c, picks: sent, ties: sentTie, attrs: saved.attrs, dev: DEV };
     call('submitVote', payload, function(r){
       if(wasEdit) saved[c].edits = (saved[c].edits || 0) + 1;
       saved[c].voted = sent; saved[c].votedTie = sentTie; saved[c].draft = []; saved[c].draftTies = []; store(false, saved);
