@@ -1729,12 +1729,9 @@ var ADMIN = (_q.get('admin') || '').slice(0, 64);
       var m = document.createElement('div');
       var song = byTitle[it.title]; var t = document.createElement('div'); t.className = 't'; t.textContent = song ? dispTitle(song) : it.title;
       var s = document.createElement('div'); s.className = 's'; s.textContent = [song ? dispRelease(song) : it.release, it.year].filter(Boolean).join(' · ');
-      var bd = document.createElement('div'); bd.className = 'bd';
-      var rk = it.ranks || [it.firsts || 0, 0, 0];
-      [1, 2, 3].forEach(function(r, i){ var sp = document.createElement('span'); sp.textContent = tr('bd', { r: rankLabel(r), n: rk[i] || 0 }); bd.appendChild(sp); });
-      m.appendChild(t); m.appendChild(s); m.appendChild(bd);
+      m.appendChild(t); m.appendChild(s);   // 票数と各順位の内訳は出さない（2027-01-02）
       var pt = document.createElement('div'); pt.className = 'pt';
-      [[fmtP(it.points), tr('pts')], [it.votes, tr('votes')]].forEach(function(x){
+      [[fmtP(it.points), tr('pts')]].forEach(function(x){
         var sp = document.createElement('span'); var b = document.createElement('b'); b.textContent = x[0];
         sp.appendChild(b); sp.appendChild(document.createTextNode(x[1])); pt.appendChild(sp);
       });
