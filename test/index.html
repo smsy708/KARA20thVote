@@ -1677,7 +1677,7 @@ var ADMIN = "";
     revealBusy = 0;
     $('total').textContent = r.total == null ? '' : r.total;
     var locked = !!r.locked;
-    $('total-box').hidden = locked;   // 投票前は人数も見せない
+    $('total-box').hidden = true;   // 投票した人数は見せない（2027-01-02）
     $('rank-lock').hidden = !locked; $('rank-body').hidden = locked;
     $('refresh').hidden = locked;
     $('share').hidden = locked || !cur().voted;
