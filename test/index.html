@@ -103,6 +103,9 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 .lead{color:#F1DED8;text-wrap:pretty}
 .search{width:100%;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:var(--glass-strong)}
 .search::placeholder{color:var(--wine-soft);opacity:.75}
+/* iPhoneは16pxより小さい入力欄を押すと画面を拡大する（そのあと＋ボタンが押しづらい）。指で操作する端末では入力欄を16pxに。
+   拡大そのものを止める設定（maximum-scale）は、指で広げて読みたい人が困るので使わない */
+@media (pointer:coarse){input[type=search],input[type=text],textarea,select{font-size:16px!important}}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid rgba(248,214,200,.35);background:transparent;border-radius:999px;padding:4px 13px;font-size:12.5px;letter-spacing:.04em}
 .chip[aria-pressed="true"]{background:var(--wine);color:var(--pearl-hi);border-color:var(--wine)}
