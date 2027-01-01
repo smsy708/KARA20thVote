@@ -372,6 +372,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 .seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid rgba(255,220,205,.18)}
 .seg button{border:0;background:none;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--wine-soft)}
 .seg button[aria-pressed="true"]{background:var(--wine);color:var(--pearl-hi)}
+.share-prev{margin:0 0 14px}.share-prev summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--wine-soft);padding:4px 0}.share-prev summary::-webkit-details-marker{display:none}.share-prev summary::before{content:'';width:0;height:0;border-left:6px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .2s}.share-prev[open] summary::before{transform:rotate(90deg)}.share-prev .share-text{margin:8px 0 0}
 .share-text{white-space:pre-wrap;word-break:break-word;font-family:var(--f-body);font-size:13px;line-height:1.7;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(255,230,220,.05);border:1px solid rgba(255,220,205,.1);max-height:220px;overflow:auto}
 .share-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (max-width:640px){.share-btns{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -776,7 +777,7 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
       <div class="share-top">
         <h2 id="share-title">Share<small data-i18n="shareSub">投票をシェア</small></h2>
       </div>
-      <pre class="share-text" id="share-text"></pre>
+      <details class="share-prev" id="share-prev"><summary data-i18n="shPreview">投稿する文章を見る</summary><pre class="share-text" id="share-text"></pre></details>
       <div class="imgs" id="imgs">
         <figure class="imgcard">
           <img id="img-top10" alt="">
@@ -929,7 +930,7 @@ var ADMIN = "";
       previewNote:'これはプレビューです。表示しているのは見た目確認用の仮の投票データです。', previewReset:'プレビューの投票をリセット',
       totalUnit:'人が投票', refresh:'最新にする', shareSub:'投票をシェア',
       segTop10:'画像：My TOP10', segNo1:'画像：一番聴きたい曲', segNone:'画像なし',
-      shX:'Xでシェア', shThreads:'Threadsでシェア', shInsta:'Instagramでシェア', shCopy:'文章をコピー', shSave:'画像を保存する', saveTop10:'TOP10の画像を保存', saveNo1H:'一番聴きたい曲の画像を保存', saveNo1L:'一番好きな曲の画像を保存', saveHint:'保存できないときは、画像を長押しして「写真に保存」などを選んでください。', shSheet:'画像を付けるときは、上の「画像を保存」で保存してから、投稿の画面で添付してください。',
+      shX:'Xでシェア', shThreads:'Threadsでシェア', shInsta:'Instagramでシェア', shCopy:'文章をコピー', shPreview:'投稿する文章を見る', shSave:'画像を保存する', saveTop10:'TOP10の画像を保存', saveNo1H:'一番聴きたい曲の画像を保存', saveNo1L:'一番好きな曲の画像を保存', saveHint:'保存できないときは、画像を長押しして「写真に保存」などを選んでください。', shSheet:'画像を付けるときは、上の「画像を保存」で保存してから、投稿の画面で添付してください。',
       lockH:'投票後に結果を見られます',
       rankEmpty:'まだ投票がありません。', barUnit:'/ 10曲', barCheck:'TOP10を確認', barGo:'投票へ進む',
       noPicks:'まだ曲を選んでいません。', notFound:'見つかりませんでした。',
@@ -967,7 +968,7 @@ var ADMIN = "";
       previewNote:'This is a preview. The votes shown are sample data for checking the design.', previewReset:'Reset preview vote',
       totalUnit:'people voted', refresh:'Refresh', shareSub:'Share your vote',
       segTop10:'Image: My Top 10', segNo1:'Image: My No.1', segNone:'No image',
-      shX:'Share on X', shThreads:'Share on Threads', shInsta:'Share on Instagram', shCopy:'Copy text', shSave:'Save image', saveTop10:'Save Top 10 image', saveNo1H:'Save No.1 image', saveNo1L:'Save No.1 image', saveHint:'If the image doesn\'t save, press and hold it and choose "Save to Photos" (or similar).', shSheet:'To add an image, save it with the button above, then attach it on the post screen.',
+      shX:'Share on X', shThreads:'Share on Threads', shInsta:'Share on Instagram', shCopy:'Copy text', shPreview:'Show post text', shSave:'Save image', saveTop10:'Save Top 10 image', saveNo1H:'Save No.1 image', saveNo1L:'Save No.1 image', saveHint:'If the image doesn\'t save, press and hold it and choose "Save to Photos" (or similar).', shSheet:'To add an image, save it with the button above, then attach it on the post screen.',
       lockH:'You can see the results after voting',
       rankEmpty:'No votes yet.', barUnit:'/ 10 songs', barCheck:'Check Top 10', barGo:'Go to vote',
       noPicks:"You haven't picked any songs yet.", notFound:'No matches.',
@@ -1005,7 +1006,7 @@ var ADMIN = "";
       previewNote:'미리보기입니다. 표시된 투표는 디자인 확인용 샘플 데이터예요.', previewReset:'미리보기 투표 초기화',
       totalUnit:'명이 투표', refresh:'새로고침', shareSub:'투표 공유하기',
       segTop10:'이미지: My TOP10', segNo1:'이미지: 가장 듣고 싶은 곡', segNone:'이미지 없음',
-      shX:'X에 공유', shThreads:'Threads에 공유', shInsta:'Instagram에 공유', shCopy:'텍스트 복사', shSave:'이미지 저장', saveTop10:'TOP10 이미지 저장', saveNo1H:'No.1 이미지 저장', saveNo1L:'No.1 이미지 저장', saveHint:'저장되지 않으면 이미지를 길게 눌러 "사진에 저장" 등을 선택해 주세요.', shSheet:'이미지를 첨부하려면 위의 버튼으로 저장한 뒤 게시 화면에서 첨부해 주세요.',
+      shX:'X에 공유', shThreads:'Threads에 공유', shInsta:'Instagram에 공유', shCopy:'텍스트 복사', shPreview:'게시할 문장 보기', shSave:'이미지 저장', saveTop10:'TOP10 이미지 저장', saveNo1H:'No.1 이미지 저장', saveNo1L:'No.1 이미지 저장', saveHint:'저장되지 않으면 이미지를 길게 눌러 "사진에 저장" 등을 선택해 주세요.', shSheet:'이미지를 첨부하려면 위의 버튼으로 저장한 뒤 게시 화면에서 첨부해 주세요.',
       lockH:'투표 후에 결과를 볼 수 있어요',
       rankEmpty:'아직 투표가 없어요.', barUnit:'/ 10곡', barCheck:'TOP10 확인', barGo:'투표하러 가기',
       noPicks:'아직 곡을 고르지 않았어요.', notFound:'찾을 수 없어요.',
@@ -1043,7 +1044,7 @@ var ADMIN = "";
       previewNote:'這是預覽。顯示的是確認畫面用的假投票資料。', previewReset:'重設預覽的投票',
       totalUnit:'人已投票', refresh:'更新', shareSub:'分享你的投票',
       segTop10:'圖片：My TOP10', segNo1:'圖片：最想聽的歌', segNone:'不附圖片',
-      shX:'分享到X', shThreads:'分享到Threads', shInsta:'分享到Instagram', shCopy:'複製文字', shSave:'儲存圖片', saveTop10:'儲存TOP10圖片', saveNo1H:'儲存最想聽的歌圖片', saveNo1L:'儲存最喜歡的歌圖片', saveHint:'無法儲存時，請長按圖片，選擇「儲存到照片」等選項。', shSheet:'要附加圖片時，請先用上方的按鈕儲存，再於發文畫面附加。',
+      shX:'分享到X', shThreads:'分享到Threads', shInsta:'分享到Instagram', shCopy:'複製文字', shPreview:'查看貼文內容', shSave:'儲存圖片', saveTop10:'儲存TOP10圖片', saveNo1H:'儲存最想聽的歌圖片', saveNo1L:'儲存最喜歡的歌圖片', saveHint:'無法儲存時，請長按圖片，選擇「儲存到照片」等選項。', shSheet:'要附加圖片時，請先用上方的按鈕儲存，再於發文畫面附加。',
       lockH:'投票後即可查看結果',
       rankEmpty:'還沒有人投票。', barUnit:'/ 10首', barCheck:'查看TOP10', barGo:'前往投票',
       noPicks:'還沒有選歌。', notFound:'找不到相符的歌曲。',
@@ -1490,7 +1491,7 @@ var ADMIN = "";
       var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select(); var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
       document.body.removeChild(ta);
-      if(!ok){ var r = document.createRange(); r.selectNodeContents($('share-text')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      if(!ok){ $('share-prev').open = true; var r = document.createRange(); r.selectNodeContents($('share-text')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
       done(ok);
     }
     try{ navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); }catch(e){ fallback(); }
