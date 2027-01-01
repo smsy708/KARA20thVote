@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>端末の目印の確認</title>
+<style>body{font:16px/1.6 -apple-system,sans-serif;margin:20px;background:#111;color:#eee}#id{font-size:34px;font-weight:700;color:#f5c66b;letter-spacing:.05em;margin:8px 0 16px}table{border-collapse:collapse;width:100%;font-size:13px}td{border-top:1px solid #333;padding:6px 4px;vertical-align:top;word-break:break-all}td:first-child{color:#999;width:34%}p{color:#aaa;font-size:13px}</style></head>
+<body>
+<div>端末の目印</div><div id="id">…</div>
+<p>Safari と X の中のブラウザの両方で開いて、上の文字が同じか比べてください（投票はしません）。違ったときは、下の表で違う行を教えてください。</p>
+<table id="t"></table>
+<script>
+(function(){
+  var gl = '', c = document.createElement('canvas'), g = c.getContext('webgl') || c.getContext('experimental-webgl');
+  if(g){ var e = g.getExtension('WEBGL_debug_renderer_info'); gl = e ? g.getParameter(e.UNMASKED_VENDOR_WEBGL) + '/' + g.getParameter(e.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); }
+  var sw = Math.max(screen.width, screen.height), sh = Math.min(screen.width, screen.height);
+  var tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(err){}
+  var parts = [['画面', sw + 'x' + sh], ['色数', screen.colorDepth], ['画素の倍率', window.devicePixelRatio || 1], ['時間帯', tz],
+    ['言語', (navigator.languages || [navigator.language]).join(',')], ['CPU', navigator.hardwareConcurrency || ''], ['メモリ', navigator.deviceMemory || ''],
+    ['機種の種類', navigator.platform || ''], ['タッチ', navigator.maxTouchPoints || 0], ['GPU', gl]];
+  var str = parts.map(function(p){ return p[1]; }).join('|');
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for(var i = 0; i < str.length; i++){ var ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  document.getElementById('id').textContent = (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36);
+  var saved = false; try{ saved = !!localStorage.getItem('kara20-vote-v1'); }catch(err){}
+  parts.push(['このブラウザに投票の記録', saved ? 'あり' : 'なし']);
+  document.getElementById('t').innerHTML = parts.map(function(p){ return '<tr><td>' + p[0] + '</td><td>' + String(p[1]).replace(/</g,'&lt;') + '</td></tr>'; }).join('');
+})();
+</script></body></html>
