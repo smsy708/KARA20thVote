@@ -1702,7 +1702,9 @@ var ADMIN = "";
       var m = document.createElement('div');
       var song = byTitle[it.title]; var t = document.createElement('div'); t.className = 't'; t.textContent = song ? dispTitle(song) : it.title;
       var s = document.createElement('div'); s.className = 's'; s.textContent = [song ? dispRelease(song) : it.release, it.year].filter(Boolean).join(' · ');
-      m.appendChild(t); m.appendChild(s);   // 票数と各順位の内訳は出さない（2027-01-02）
+      var bd = document.createElement('div'); bd.className = 'bd';   // 内訳は1位の人数だけ出す（票数・2位3位は出さない。2027-01-02）
+      if(it.firsts != null){ var sp1 = document.createElement('span'); sp1.textContent = tr('bd', { r: rankLabel(1), n: it.firsts }); bd.appendChild(sp1); }   // 前の版の記憶（人数なし）では出さない
+      m.appendChild(t); m.appendChild(s); m.appendChild(bd);
       var pt = document.createElement('div'); pt.className = 'pt';
       [[fmtP(it.points), tr('pts')]].forEach(function(x){
         var sp = document.createElement('span'); var b = document.createElement('b'); b.textContent = x[0];
