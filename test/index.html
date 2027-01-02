@@ -196,6 +196,8 @@ html[data-cat="hear"] #cat-tint .h,html[data-cat="love"] #cat-tint .l{opacity:1}
 .req-item{display:flex;gap:14px;align-items:flex-start;background:rgba(13,13,16,.84);border:1px solid rgba(255,220,205,.14);border-radius:18px;padding:14px 16px}
 .req-item .tx{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.7}
 .req-item .dt{display:block;margin-top:4px;font-size:11.5px;color:var(--wine-soft)}
+.req-item .tr-au{margin-left:10px}.req-item .tr-au+.tr-sw{margin-left:5px}
+.req-item .tr-sw{margin-left:10px;padding:0;border:0;background:none;color:var(--wine-soft);font:inherit;font-size:11.5px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .like{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;padding:8px 6px;border-radius:14px;border:1px solid rgba(248,214,200,.3);background:transparent;color:var(--wine-soft);font-weight:700}
 .like .hz{font-size:20px;line-height:1}
 .like .n{font-size:13px;font-variant-numeric:tabular-nums}
@@ -911,7 +913,7 @@ var ADMIN = "";
   var T = {
     ja: {
       cheer:'投票しました', h1:'20周年コンサートで<br class="sp-br">聴きたい曲・好きな曲', wish:'20周年コンサートが開催されますように…', lead:'KARAの曲から「聴きたい曲」と「好きな曲」を10曲ずつ選んで、順位をつけてください。片方だけでも投票できます。', fanNote:'※実際のコンサートとは関係ありません',
-      tabReq:'リクエスト', reqSub:'20周年コンサートへのリクエスト', reqP:'見たい演出、衣装、ユニット曲、欲しいグッズなど、コンサートへのリクエスト（妄想）を自由に書いてください。内容は確認してから一覧に載せます。', reqPh:'例：ジヨンジのステージがもう一度見たい', reqSend:'リクエストを送る', reqSent:'送信しました。確認してから一覧に載ります。', reqPending:'あなたのリクエストのうち、確認待ち：{n}件', reqLeft:'あと{n}件送れます。', reqNoLeft:'今日送れるのは5件までです。また明日送ってください。', reqByLikes:'いいね順', reqByNew:'新着順', reqEmpty:'まだ公開されたリクエストはありません。', reqLike:'いいね', reqUnlike:'いいねを取り消す', reqFail:'送信できませんでした。通信状態を確かめて、もう一度押してください。',
+      tabReq:'リクエスト', reqSub:'20周年コンサートへのリクエスト', reqP:'見たい演出、衣装、ユニット曲、欲しいグッズなど、コンサートへのリクエスト（妄想）を自由に書いてください。内容は確認してから一覧に載せます。', reqPh:'例：ジヨンジのステージがもう一度見たい', reqSend:'リクエストを送る', reqSent:'送信しました。確認してから一覧に載ります。', reqPending:'あなたのリクエストのうち、確認待ち：{n}件', reqLeft:'あと{n}件送れます。', reqNoLeft:'今日送れるのは5件までです。また明日送ってください。', reqByLikes:'いいね順', reqByNew:'新着順', reqEmpty:'まだ公開されたリクエストはありません。', reqLike:'いいね', reqAutoTr:'自動翻訳', reqShowOrig:'原文を見る', reqShowTr:'翻訳を見る', reqUnlike:'いいねを取り消す', reqFail:'送信できませんでした。通信状態を確かめて、もう一度押してください。',
       tabAdmin:'秘密のページ', admEntry:'秘密のページ', admEntryP:'後日解禁される合言葉で、秘密のページにご案内します。', admKeyPh:'合言葉', admOpen:'開く', admBad:'合言葉が違います。', aboutH:'あなたについて', aboutP:'傾向を見るためだけに使います。答えたくない項目は「回答しない」を選んでください。', aNat:'国籍', natTop:'ファンの多い国・地域', natRest:'その他の国・地域（五十音順）', aAge:'年齢', aGender:'性別', aEra:'ファン歴', aPick:'選んでください', needAbout:'国籍・年齢・性別・ファン歴を選んでください（答えたくない項目は「回答しない」）。',
       catAria:'ランキングの種類', catHear:'聴きたい曲', catLove:'好きな曲', votedMark:'✓ 投票済み',
       tabVote:'投票する', tabRank:'ランキング', howSub:'ランキングの決まり方', howMore:'続きを読む（同点のとき・選べる曲など）', howLess:'閉じる',
@@ -949,7 +951,7 @@ var ADMIN = "";
     },
     en: {
       cheer:'Your vote is in', h1:'Songs to Hear at the 20th Concert<br class="sp-br"> &amp; Favorite Songs', wish:"Here's hoping KARA's 20th Anniversary Concert comes true…", lead:"Pick and rank 10 KARA songs for each list: songs to hear and favorite songs. Voting in just one is fine.", fanNote:"*Not affiliated with any actual concert",
-      tabReq:'Requests', reqSub:'Requests for the 20th Anniversary Concert', reqP:'Write any request (or dream!) for the concert — staging, outfits, unit songs, merch you want and more. Requests appear in the list after they are reviewed.', reqPh:'e.g. I want to see the Jiyoung & Youngji stage again', reqSend:'Send request', reqSent:'Sent! It will appear in the list after review.', reqPending:'Your requests waiting for review: {n}', reqLeft:'You can send {n} more.', reqNoLeft:'You can send up to 5 requests a day. Please try again tomorrow.', reqByLikes:'Most liked', reqByNew:'Newest', reqEmpty:'No requests have been published yet.', reqLike:'Like', reqUnlike:'Remove like', reqFail:"Couldn't send. Check your connection and try again.",
+      tabReq:'Requests', reqSub:'Requests for the 20th Anniversary Concert', reqP:'Write any request (or dream!) for the concert — staging, outfits, unit songs, merch you want and more. Requests appear in the list after they are reviewed.', reqPh:'e.g. I want to see the Jiyoung & Youngji stage again', reqSend:'Send request', reqSent:'Sent! It will appear in the list after review.', reqPending:'Your requests waiting for review: {n}', reqLeft:'You can send {n} more.', reqNoLeft:'You can send up to 5 requests a day. Please try again tomorrow.', reqByLikes:'Most liked', reqByNew:'Newest', reqEmpty:'No requests have been published yet.', reqLike:'Like', reqAutoTr:'Auto-translated', reqShowOrig:'See original', reqShowTr:'See translation', reqUnlike:'Remove like', reqFail:"Couldn't send. Check your connection and try again.",
       tabAdmin:'Secret page', admEntry:'Secret page', admEntryP:'A passphrase will be revealed later to unlock the secret page.', admKeyPh:'Passphrase', admOpen:'Open', admBad:'Wrong passphrase.', aboutH:'About you', aboutP:'Used only to see overall trends. Choose “Prefer not to say” for anything you would rather not answer.', aNat:'Nationality', natTop:'Most fans', natRest:'Other countries & regions (A–Z)', aAge:'Age', aGender:'Gender', aEra:'Fan since', aPick:'Select', needAbout:'Please choose your nationality, age, gender and fan since (“Prefer not to say” is OK).',
       catAria:'Ranking type', catHear:'Want to hear', catLove:'Favorites', votedMark:'✓ Voted',
       tabVote:'Vote', tabRank:'Ranking', howSub:'How the ranking works', howMore:'Read more (ties, eligible songs, etc.)', howLess:'Close',
@@ -987,7 +989,7 @@ var ADMIN = "";
     },
     ko: {
       cheer:'투표했어요', h1:'20주년 콘서트에서<br class="sp-br"> 듣고 싶은 곡 · 좋아하는 곡', wish:'20주년 콘서트가 열리기를 바라며…', lead:'KARA의 곡 중에서 "듣고 싶은 곡"과 "좋아하는 곡"을 10곡씩 골라 순위를 매겨 주세요. 한쪽만 투표해도 돼요.', fanNote:'※실제 콘서트와는 관계없습니다',
-      tabReq:'리퀘스트', reqSub:'20주년 콘서트에 바라는 리퀘스트', reqP:'보고 싶은 연출, 의상, 유닛곡, 갖고 싶은 굿즈 등 콘서트에 바라는 리퀘스트(망상)를 자유롭게 적어 주세요. 내용은 확인한 뒤 목록에 올려요.', reqPh:'예: 지영·영지의 무대를 다시 보고 싶어요', reqSend:'리퀘스트 보내기', reqSent:'보냈어요. 확인한 뒤 목록에 올라가요.', reqPending:'확인을 기다리는 내 리퀘스트: {n}건', reqLeft:'{n}건 더 보낼 수 있어요.', reqNoLeft:'하루에 5건까지 보낼 수 있어요. 내일 다시 보내 주세요.', reqByLikes:'좋아요순', reqByNew:'최신순', reqEmpty:'아직 공개된 리퀘스트가 없어요.', reqLike:'좋아요', reqUnlike:'좋아요 취소', reqFail:'보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',
+      tabReq:'리퀘스트', reqSub:'20주년 콘서트에 바라는 리퀘스트', reqP:'보고 싶은 연출, 의상, 유닛곡, 갖고 싶은 굿즈 등 콘서트에 바라는 리퀘스트(망상)를 자유롭게 적어 주세요. 내용은 확인한 뒤 목록에 올려요.', reqPh:'예: 지영·영지의 무대를 다시 보고 싶어요', reqSend:'리퀘스트 보내기', reqSent:'보냈어요. 확인한 뒤 목록에 올라가요.', reqPending:'확인을 기다리는 내 리퀘스트: {n}건', reqLeft:'{n}건 더 보낼 수 있어요.', reqNoLeft:'하루에 5건까지 보낼 수 있어요. 내일 다시 보내 주세요.', reqByLikes:'좋아요순', reqByNew:'최신순', reqEmpty:'아직 공개된 리퀘스트가 없어요.', reqLike:'좋아요', reqAutoTr:'자동 번역', reqShowOrig:'원문 보기', reqShowTr:'번역 보기', reqUnlike:'좋아요 취소', reqFail:'보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',
       tabAdmin:'비밀 페이지', admEntry:'비밀 페이지', admEntryP:'나중에 공개되는 암호로 비밀 페이지에 안내해 드려요.', admKeyPh:'암호', admOpen:'열기', admBad:'암호가 틀렸어요.', aboutH:'당신에 대해', aboutP:'전체 경향을 보는 데만 사용해요. 답하고 싶지 않은 항목은 "응답 안 함"을 골라 주세요.', aNat:'국적', natTop:'팬이 많은 나라·지역', natRest:'기타 나라·지역 (가나다순)', aAge:'나이', aGender:'성별', aEra:'팬 경력', aPick:'선택해 주세요', needAbout:'국적·나이·성별·팬 경력을 골라 주세요 (답하고 싶지 않으면 "응답 안 함").',
       catAria:'랭킹 종류', catHear:'듣고 싶은 곡', catLove:'좋아하는 곡', votedMark:'✓ 투표 완료',
       tabVote:'투표하기', tabRank:'랭킹', howSub:'랭킹 결정 방법', howMore:'더 보기 (동점일 때·선택 가능한 곡 등)', howLess:'닫기',
@@ -1025,7 +1027,7 @@ var ADMIN = "";
     },
     zh: {
       cheer:'已完成投票', h1:'20週年演唱會<br class="sp-br">想聽的歌・最喜歡的歌', wish:'祈願KARA 20週年演唱會能夠舉行…', lead:'請從KARA的歌曲中，「想聽的歌」與「最喜歡的歌」各選10首並排出名次。只投其中一項也可以。', fanNote:'※與實際的演唱會無關',
-      tabReq:'許願', reqSub:'給20週年演唱會的許願', reqP:'想看的舞台演出、服裝、小分隊曲、想要的周邊等，歡迎自由寫下對演唱會的許願（妄想也OK）。內容確認後才會刊登在列表上。', reqPh:'例：想再看一次知英和英知的舞台', reqSend:'送出許願', reqSent:'已送出！確認後會刊登在列表上。', reqPending:'你的許願中，等待確認：{n}則', reqLeft:'還可以送出{n}則。', reqNoLeft:'每天最多可送出5則。請明天再送。', reqByLikes:'依按讚數', reqByNew:'依最新', reqEmpty:'目前還沒有公開的許願。', reqLike:'按讚', reqUnlike:'收回讚', reqFail:'無法送出。請確認網路連線後再按一次。',
+      tabReq:'許願', reqSub:'給20週年演唱會的許願', reqP:'想看的舞台演出、服裝、小分隊曲、想要的周邊等，歡迎自由寫下對演唱會的許願（妄想也OK）。內容確認後才會刊登在列表上。', reqPh:'例：想再看一次知英和英智的舞台', reqSend:'送出許願', reqSent:'已送出！確認後會刊登在列表上。', reqPending:'你的許願中，等待確認：{n}則', reqLeft:'還可以送出{n}則。', reqNoLeft:'每天最多可送出5則。請明天再送。', reqByLikes:'依按讚數', reqByNew:'依最新', reqEmpty:'目前還沒有公開的許願。', reqLike:'按讚', reqAutoTr:'自動翻譯', reqShowOrig:'查看原文', reqShowTr:'查看翻譯', reqUnlike:'收回讚', reqFail:'無法送出。請確認網路連線後再按一次。',
       tabAdmin:'秘密頁面', admEntry:'秘密頁面', admEntryP:'之後會公布通關密語，帶你進入秘密頁面。', admKeyPh:'通關密語', admOpen:'開啟', admBad:'通關密語不正確。', aboutH:'關於你', aboutP:'僅用於了解整體傾向。不想回答的項目請選「不回答」。', aNat:'國籍', natTop:'粉絲較多的國家・地區', natRest:'其他國家・地區', aAge:'年齡', aGender:'性別', aEra:'成為粉絲的時期', aPick:'請選擇', needAbout:'請選擇國籍、年齡、性別和成為粉絲的時期（不想回答的項目可選「不回答」）。',
       catAria:'排行榜種類', catHear:'想聽的歌', catLove:'最喜歡的歌', votedMark:'✓ 已投票',
       tabVote:'投票', tabRank:'排行榜', howSub:'排行榜的計算方式', howMore:'繼續閱讀（同分時・可選的歌曲等）', howLess:'收起',
@@ -2114,7 +2116,7 @@ var ADMIN = "";
 
 
   /* ───────── コンサートへのリクエスト ───────── */
-  var reqData = null, reqSort = 'likes', reqBusy = {};
+  var reqData = null, reqSort = 'likes', reqBusy = {}, reqOrig = {};
   var REQ_KEY = 'kara20-req';
   try{ reqData = JSON.parse(TESTLS.getItem(REQ_KEY) || 'null'); }catch(e){}   // 前回の一覧（タブを開いたらすぐ出し、裏で最新に差し替える）
   function errText(err, fallback){ var em = (err && err.message) ? err.message.replace(/^Error:\s*/, '') : ''; return em ? ((LANG !== 'ja' && ERR[em]) ? ERR[em][LANG] : em) : tr(fallback); }
@@ -2138,8 +2140,13 @@ var ADMIN = "";
     $('req-empty').hidden = items.length > 0;
     items.forEach(function(it){
       var li = document.createElement('li'); li.className = 'req-item';
-      var tx = document.createElement('div'); tx.className = 'tx'; tx.textContent = it.text;
+      var tv = it.tr && it.tr[LANG], orig = !tv || reqOrig[it.id];   // 見ている言語の訳があれば訳を出す（原文に切り替えられる）
+      var tx = document.createElement('div'); tx.className = 'tx'; tx.textContent = orig ? it.text : tv;
       var dt = document.createElement('span'); dt.className = 'dt'; dt.textContent = it.date ? it.date.replace(/-/g, '/') : ''; tx.appendChild(dt);
+      if(tv){ var sw = document.createElement('button'); sw.type = 'button'; sw.className = 'tr-sw'; sw.dataset.id = it.id;
+        sw.textContent = orig ? tr('reqShowTr') : tr('reqShowOrig');
+        if(!orig){ var au = document.createElement('span'); au.className = 'tr-au'; au.textContent = tr('reqAutoTr') + ' ·'; dt.appendChild(au); }
+        dt.appendChild(sw); }
       var on = liked.indexOf(it.id) >= 0;
       var b = document.createElement('button'); b.className = 'like'; b.dataset.id = it.id; b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.setAttribute('aria-label', tr(on ? 'reqUnlike' : 'reqLike') + ' (' + it.likes + ')'); b.disabled = !!reqBusy[it.id];
@@ -2150,6 +2157,7 @@ var ADMIN = "";
     });
   }
   $('req-list').addEventListener('click', function(e){
+    var sw = e.target.closest('.tr-sw'); if(sw){ reqOrig[sw.dataset.id] = !reqOrig[sw.dataset.id]; renderRequests(); return; }
     var b = e.target.closest('.like'); if(!b || !reqData) return;
     var id = b.dataset.id, it = reqData.items.filter(function(x){ return x.id === id; })[0]; if(!it || reqBusy[id]) return;
     // すぐ見た目を変え、サーバーの結果で確定する
@@ -2190,7 +2198,7 @@ var ADMIN = "";
     if(mockReq) return mockReq;
     var t = ['デビュー曲から最新曲までのメドレーが見たい！', 'ミスターのお尻ダンスをKAMILIAと一緒に踊りたい', '日本オリジナル曲のコーナーを作ってほしい', 'ユニット曲（Peek-A-Boo、Dreamlover）をライブで聴きたい',
              'ペンライトの色をパールピーチで統一する演出', 'ファンが歌うパートがある曲を入れてほしい\nサビを一緒に歌いたいです', '衣装はSTEPの頃みたいな白い衣装が見たい', 'ジェットコースターラブでトロッコに乗ってほしい'];
-    mockReq = { left: 5, items: t.map(function(x, i){ return { id:'R' + i, text:x, date:'2026-11-' + (10 + i), likes:[42, 37, 25, 19, 15, 9, 6, 3][i] }; }), liked: [], pending: 0 };
+    mockReq = { left: 5, items: t.map(function(x, i){ return { id:'R' + i, text:x, date:'2026-11-' + (10 + i), likes:[42, 37, 25, 19, 15, 9, 6, 3][i], tr: i === 0 ? { en:'I want to see a medley from the debut song to the latest one!', ko:'데뷔곡부터 최신곡까지 메들리가 보고 싶어요!', zh:'想看從出道曲到最新曲的組曲！' } : i === 1 ? { en:'I want to do the Mister butt dance with KAMILIA' } : {} }; }), liked: [], pending: 0 };   // 訳の見本（1件目は3言語、2件目は英語だけ）
     return mockReq;
   }
 
